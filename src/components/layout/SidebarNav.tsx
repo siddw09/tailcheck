@@ -9,7 +9,8 @@ export function SidebarNav() {
   const isLiveRoute = pathname.startsWith("/live");
   const isCatalogRoute =
     pathname.startsWith("/catalog") || pathname.startsWith("/compare");
-  const isLookupRoute = !isLiveRoute && !isCatalogRoute;
+  const is3DRoute = pathname.startsWith("/3d");
+  const isLookupRoute = !isLiveRoute && !isCatalogRoute && !is3DRoute;
 
   return (
     <nav className="flex flex-col gap-1" aria-label="Primary features">
@@ -64,21 +65,23 @@ export function SidebarNav() {
         </div>
       </Link>
 
-      <button
-        type="button"
-        disabled
-        aria-disabled="true"
-        title="Planned for v4"
-        className="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant/65 cursor-not-allowed opacity-75 text-left"
+      <Link
+        href="/3d"
+        aria-current={is3DRoute ? "page" : undefined}
+        className={
+          is3DRoute
+            ? "flex items-center justify-between px-3 py-2 rounded-lg bg-surface-container text-primary font-semibold border-l-[3px] border-primary transition-colors"
+            : "flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors"
+        }
       >
         <div className="flex items-center gap-2">
           <Box className="w-4 h-4 shrink-0" />
           <span className="text-[13px]">3D Livery Viewer</span>
         </div>
-        <span className="font-mono text-[10px] font-medium uppercase px-1.5 py-0.5 rounded bg-surface-container-low text-on-surface-variant">
-          v4
+        <span className="font-mono text-[10px] font-medium uppercase px-1.5 py-0.5 rounded bg-surface-container-low text-secondary">
+          3D
         </span>
-      </button>
+      </Link>
     </nav>
   );
 }

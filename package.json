@@ -18,7 +18,10 @@
     "db:seed:v4": "tsx src/lib/db/seed-liveries.ts"
   },
   "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
     "@tailwindcss/postcss": "^4.0.0",
+    "@types/three": "^0.187.0",
     "clsx": "^2.1.1",
     "lucide-react": "^1.79.0",
     "maplibre-gl": "^6.20.0",
@@ -28,6 +31,7 @@
     "react-dom": "^19.0.0",
     "tailwind-merge": "^3.0.0",
     "tailwindcss": "^4.0.0",
+    "three": "^0.187.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
