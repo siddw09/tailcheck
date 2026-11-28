@@ -54,6 +54,7 @@ export interface CatalogCompareResponse {
 }
 
 const PAGE_SIZE = 24;
+let dbUnavailableUntil = 0;
 
 function toDto(doc: IAircraftModel): CatalogAircraftDto {
   return {
@@ -71,9 +72,14 @@ function toDto(doc: IAircraftModel): CatalogAircraftDto {
 }
 
 async function loadAllCatalogModels(): Promise<CatalogAircraftDto[]> {
-  if (process.env.MONGODB_URI) {
+  if (process.env.MONGODB_URI && Date.now() > dbUnavailableUntil) {
     try {
-      await connectToDatabase();
+      await Promise.race([
+        connectToDatabase(),
+        new Promise<never>((_, reject) =>
+          setTimeout(() => reject(new Error("Catalog DB timeout")), 800)
+        ),
+      ]);
       const docs = await AircraftModel.find({})
         .sort({ category: 1, name: 1 })
         .lean<IAircraftModel[]>();
@@ -81,7 +87,7 @@ async function loadAllCatalogModels(): Promise<CatalogAircraftDto[]> {
         return docs.map(toDto);
       }
     } catch {
-      // Fall back to deterministic seed dataset if MongoDB is unavailable
+      dbUnavailableUntil = Date.now() + 60_000;
     }
   }
   return SEED_AIRCRAFT_MODELS.map(toDto).sort((a, b) =>

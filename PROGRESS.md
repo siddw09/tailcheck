@@ -85,10 +85,10 @@
 - [x] Write Vitest unit & integration tests and verify `typecheck`, `lint`, `test`
 
 ### Phase 11: v3 Directory & Comparison UI + E2E
-- [ ] Unlock `Search & Compare` in `SidebarNav.tsx` (linking to `/catalog`)
-- [ ] Build `/catalog` (`src/app/catalog/page.tsx`) with name search, category tabs, airline/air-force filters, and `+ Compare` bar
-- [ ] Build `/compare` (`src/app/compare/page.tsx`) with dual pickers, presets, and horizontal cobalt/slate comparison bars + % deltas
-- [ ] Write Playwright E2E tests (`e2e/catalog-compare.spec.ts`) and verify all checks pass
+- [x] Unlock `Search & Compare` in `SidebarNav.tsx` (linking to `/catalog`)
+- [x] Build `/catalog` (`src/app/catalog/page.tsx`) with name search, category tabs, airline/air-force filters, and `+ Compare` bar
+- [x] Build `/compare` (`src/app/compare/page.tsx`) with dual pickers, presets, and horizontal cobalt/slate comparison bars + % deltas
+- [x] Write Playwright E2E tests (`e2e/catalog-compare.spec.ts`) and verify all checks pass
 
 ### Phase 12: v3 Hardening, Verification & Release
 - [ ] Verify Light/Dark contrast, mobile responsive layout, and MongoDB query indexes

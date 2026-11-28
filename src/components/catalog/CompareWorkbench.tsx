@@ -86,7 +86,10 @@ export function CompareWorkbench({
   }, []);
 
   useEffect(() => {
-    void fetchComparison(slugA, slugB);
+    const timer = setTimeout(() => {
+      void fetchComparison(slugA, slugB);
+    }, 0);
+    return () => clearTimeout(timer);
   }, [slugA, slugB, fetchComparison]);
 
   const a = comparison?.aircraftA;
