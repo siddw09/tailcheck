@@ -12,7 +12,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "db:seed": "tsx src/lib/db/seed-prefixes.ts"
+    "db:seed": "tsx src/lib/db/seed-prefixes.ts",
+    "db:seed:v2": "tsx src/lib/db/seed-v2-data.ts"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.0.0",
