@@ -130,5 +130,19 @@ Master encyclopedia collection keyed by `slug` covering commercial airliners (`n
 
 ---
 
-## 6. Future Collection Roadmap (v4 — Do Not Create in v3)
-- **v4 (`livery_assets`):** Maps `icaoTypeCode` → base `.glb` 3D mesh URL + array of airline livery texture packs (`airlineCode`, `liveryName`, `textureUrl`, `previewUrl`) so any airframe can be rendered in any airline's livery.
+## 6. v4 Collection (Active): `livery_assets` (`LiveryAsset`)
+Maps `modelSlug` / `icaoTypeCode` to 3D airframe geometry configuration and airline/air-force livery color & texture packs.
+
+| Field | Mongoose Type | Required | Constraints / Notes |
+|---|---|---|---|
+| `modelSlug` | `String` | Yes | Unique lowercase slug (`airbus-a350-900`, `airbus-a321neo`, `boeing-777-300er`, `dassault-rafale`) |
+| `modelName` | `String` | Yes | Display name (`Airbus A350-900`) |
+| `icaoTypeCode` | `String` | Yes | Uppercase ICAO type (`A359`) |
+| `airframeShape` | `String` | Yes | Enum: `'wide_body' \| 'narrow_body' \| 'fighter'` |
+| `meshUrl` | `String` | No | Optional CDN `.glb` URL |
+| `defaultLiveryId` | `String` | Yes | Default active livery ID |
+| `liveries` | `[Subdocument]` | Yes | `[{ id, airlineName, operatorCode, liveryName, primaryColor, accentColor, tailColor, engineColor, sampleReg, textureUrl, previewUrl }]` |
+
+**Indexes:**
+- `{ modelSlug: 1 }` (`unique: true`)
+- `{ icaoTypeCode: 1 }`

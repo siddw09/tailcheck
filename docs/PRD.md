@@ -3,10 +3,11 @@
 ## 1. Product Vision & Summary
 **Tailcheck.io** is an open-access, zero-authentication web platform for aviation enthusiasts (avgeeks), planespotters, and researchers. Its long-term vision is a one-stop aviation hub covering **commercial airliners, fighter jets, military aircraft, and all types of helicopters**—combining registration/hex lookups, live flight tracking, aircraft comparisons, and interactive 3D airline liveries in a minimal white modular interface.
 
-**v1–v3 Active Scope:**
+**v1–v4 Active Scope:**
 - **v1 (Feature i — Shipped):** Instant **Registration & ICAO24 Mode-S Hex Lookup** backed by free community aviation APIs, a seeded MongoDB ICAO hex-allocation database for military/unlisted airframes, and a clean modular UI.
 - **v2 (Feature ii — Shipped):** **Live Aircraft Tracking & Expanded Airframe Dossier** — real-time ADS-B position on an interactive MapLibre mini-map, airframe age, airline tail logo, live flight progress (origin, destination, current time, ETA), and recent/last flights history.
-- **v3 (Feature iii — Active):** **Universal Aircraft Directory & Side-by-Side Comparison** — searchable encyclopedia covering commercial airliners, fighter jets, military aircraft, and helicopters with Airline & Country Air Force filters and same-body / cross-body comparison.
+- **v3 (Feature iii — Shipped):** **Universal Aircraft Directory & Side-by-Side Comparison** — searchable encyclopedia covering commercial airliners, fighter jets, military aircraft, and helicopters with Airline & Country Air Force filters and same-body / cross-body comparison.
+- **v4 (Feature iv — Active):** **Interactive 3D Aircraft Livery Viewer** — lazy-loaded WebGL 3D studio viewport on `/3d` with camera presets and live airline livery switching.
 
 ## 2. Target Audience & Access Model
 - **Primary Users:** Avgeeks, airport planespotters, ADS-B hobbyists, and aviation researchers.
@@ -21,9 +22,8 @@
 5. **MongoDB Read-Through Cache:** Cache found records for 7 days and negative (`not_found`) lookups for 6 hours to keep response times fast and protect free upstream quotas.
 6. **Client-Side Recent Lookups:** Store the visitor's last 6 successful lookups in `localStorage` as clickable quick-access chips.
 
-### Explicit Non-Goals (Out of Scope for v1–v3 — Do NOT Build Yet)
-- Interactive 3D aircraft viewer with selectable airline liveries (planned for **v4**).
-- User accounts or login walls.
+### Explicit Non-Goals (Out of Scope)
+- User accounts, login walls, or persistent server-side user profiles.
 
 ---
 
@@ -102,6 +102,11 @@
 - **Given** two valid aircraft slugs selected on `/compare` or via the `/catalog` `+ Compare` floating bar (e.g., `airbus-a321neo` vs `airbus-a350-900` cross-body, or `dassault-rafale` vs `lockheed-martin-f-35a` same-body)
 - **When** `GET /api/v1/catalog/compare?a={slugA}&b={slugB}` is requested
 - **Then** the server returns both aircraft specs plus numeric percentage deltas for range, cruise speed, max speed, wingspan/rotor diameter, length, MTOW, service ceiling, and capacity/crew, rendered with horizontal cobalt/slate comparison bars.
+
+### FR-14: Interactive 3D Aircraft Livery Viewer & Switcher (v4)
+- **Given** a visitor navigates to `/3d`
+- **When** the lazy-loaded Three.js studio viewport mounts
+- **Then** they can orbit/zoom the selected aircraft model, switch camera presets (`3/4 Hero`, `Side Profile`, `Top Ortho`, `Nose`), switch aircraft models, and toggle between airline/air-force liveries with live material updates and zero scene reload.
 
 ## 5. Performance & Reliability Targets (v1)
 - **Cached lookup latency:** `< 200ms` p95.

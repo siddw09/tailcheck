@@ -102,9 +102,22 @@
 
 ## Future Roadmap (Locked — Do Not Start Until v3 Ships)
 
-### v4 — Interactive 3D Aircraft Livery Viewer (Feature iv)
-- [ ] Add lazy-loaded WebGL 3D aircraft viewer (Three.js / React Three Fiber) with CDN-hosted `.glb` airframe meshes
-- [ ] Build livery texture switcher to preview any aircraft in its own airline's livery or swap to any other airline's livery
+### Phase 13: v4 Spec Unlock
+- [x] Update `AGENTS.md`, `docs/PRD.md`, `docs/DATABASE.md`, `docs/API_SPEC.md`, `docs/DESIGN.md` (synced with Stitch 3D Livery Viewer), and `docs/DECISIONS.md`
+- [x] Add Phases 13–16 checklist in `PROGRESS.md`
+
+### Phase 14: v4 Livery Asset Schema, Seed & API
+- [ ] Create `src/lib/db/models/LiveryAsset.ts` and idempotent `src/lib/db/seed-liveries.ts`
+- [ ] Build `GET /api/v1/liveries` and `GET /api/v1/liveries/[modelSlug]` with Zod 4 validation and Vitest tests
+
+### Phase 15: v4 3D Studio Viewport & Livery Switcher UI
+- [ ] Install `three`, `@types/three`, `@react-three/fiber`, `@react-three/drei` and unlock `3D Livery Viewer` in `SidebarNav.tsx`
+- [ ] Build lazy-loaded `src/components/viewer3d/Aircraft3DCanvas.tsx` (`ssr: false`) with camera presets and live livery swapping
+- [ ] Build `/3d` (`src/app/3d/page.tsx`) and `e2e/livery-viewer.spec.ts`
+
+### Phase 16: v4 Hardening, Bundle Audit & Release
+- [ ] Verify Three.js chunks are isolated to `/3d` and run full verification gate
+- [ ] Update `PROGRESS.md`, commit, and tag `v4.0.0`
 
 ### Infrastructure Scale-Up (Optional / Traffic-Driven)
 - [ ] Migrate from Vercel to Docker + VPS using Next.js `output: 'standalone'` when traffic or live-tracking polling volume justifies dedicated hosting

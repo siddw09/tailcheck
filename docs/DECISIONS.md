@@ -45,6 +45,12 @@
 - **Decision:** Store the universal aircraft encyclopedia in MongoDB `aircraft_models` (`AircraftModel` with category/bodyType, `airlines[]`, `airForces[]`, and text indexes) with a fast-fail (`800ms` + 60s circuit breaker) fallback to `SEED_AIRCRAFT_MODELS` when MongoDB is unseeded or unavailable locally.
 - **Why:** Ensures `/catalog` and `/compare` work at full speed in production MongoDB Atlas while keeping local development and Playwright E2E deterministic even without a running local `mongod` instance.
 
+### ADR-009: v4 Lazy-Loaded Three.js / React Three Fiber 3D Livery Studio
+- **Decision:** Use `three` + `@react-three/fiber` + `@react-three/drei` strictly inside `src/components/viewer3d/Aircraft3DCanvas.tsx` loaded via `next/dynamic(..., { ssr: false })` on `/3d`, backed by procedural multi-part 3D airframe geometry with live PBR livery material swapping (and optional `.glb` URL support).
+- **Why:** Keeps WebGL/Three.js chunks completely isolated to `/3d` (zero bundle impact on `/`, `/aircraft/[query]`, `/live`, `/catalog`, `/compare`) while guaranteeing instant offline/CDN-independent rendering in both Light and Dark studio themes.
+- **Decision:** Store the universal aircraft encyclopedia in MongoDB `aircraft_models` (`AircraftModel` with category/bodyType, `airlines[]`, `airForces[]`, and text indexes) with a fast-fail (`800ms` + 60s circuit breaker) fallback to `SEED_AIRCRAFT_MODELS` when MongoDB is unseeded or unavailable locally.
+- **Why:** Ensures `/catalog` and `/compare` work at full speed in production MongoDB Atlas while keeping local development and Playwright E2E deterministic even without a running local `mongod` instance.
+
 ---
 
 ## Anti-Pattern & Failed Attempt Log

@@ -148,7 +148,7 @@ Loaded via `next/font/google` in `src/app/layout.tsx`:
      - `Tail & Hex Lookup` (`/`, active on `/` and `/aircraft/*`)
      - `Live Radar Tracker` (`/live`, **unlocked in v2** with emerald live dot `bg-tertiary-fixed-dim`)
      - `Search & Compare` (`/catalog` and `/compare`, **unlocked in v3**)
-     - `3D Livery Viewer` (`v4` badge — disabled/coming soon in v3)
+     - `3D Livery Viewer` (`/3d`, **unlocked in v4**)
    - **Bottom Status Box (`bg-surface-container-low border border-surface-variant rounded-lg p-2.5`):**
      - `OPEN ACCESS · NO LOGIN`
      - `ADS-B LINK: CONNECTED`
@@ -247,3 +247,14 @@ Inside the same `AppShell` (`md:pl-60 pt-14 min-h-screen bg-background`):
     - `md:col-span-3`: Metric label (`font-medium text-on-surface`)
     - `md:col-span-7`: Dual horizontal bars (`h-2.5 rounded-full bg-surface-container-low`) — top bar in Cobalt (`bg-primary-container`), bottom bar in Slate (`bg-inverse-surface`), each paired with right-aligned `JetBrains Mono` `tabular-nums` value.
     - `md:col-span-2`: Percentage delta badge (`bg-tertiary-fixed text-on-tertiary-fixed` or `bg-surface-container text-on-surface-variant`, e.g. `+118.9% RANGE`).
+
+---
+
+## 7. v4 Interactive 3D Aircraft Livery Viewer (Synced with Stitch `Tailcheck.io — 3D Livery Viewer`)
+
+### A. Studio Viewport (`/3d`)
+- **Canvas & Backdrop:** Full-height studio viewport (`h-[calc(100vh-3.5rem)]`) with subtle CAD coordinate grid + radial vignette adapting cleanly to Light (`#FAF8FF` / `#FFFFFF`) and Dark (`#0B1120` / `#0F172A`) themes.
+- **Floating Top-Left Bar:** Aircraft model selector pill (`Airbus A350-900`, `WIDE-BODY · ICAO A359`) + quick telemetry readout.
+- **Floating Top-Right Bar:** Camera Angle Presets segmented tray (`3/4 Hero`, `Side Profile`, `Top Ortho`, `Nose`) where active preset uses `bg-primary-container text-on-primary`.
+- **Lazy-Loaded 3D Viewport (`Aircraft3DCanvas.tsx`):** Strictly loaded via `next/dynamic(..., { ssr: false })` using `three`, `@react-three/fiber`, and `@react-three/drei`. Renders studio-lit 3D aircraft geometry with live PBR livery material switching and OrbitControls.
+- **Floating Bottom Airline Livery Dock:** `LIVERY REPERTORY` pill bar with horizontal scrollable airline livery chips (`Air India`, `Emirates`, `Lufthansa`, `Singapore Airlines`, `British Airways`, `IndiGo`, etc.) showing livery color swatches.

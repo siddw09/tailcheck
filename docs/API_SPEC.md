@@ -171,5 +171,14 @@ Returns both aircraft models and normalized side-by-side spec comparisons with p
 
 ---
 
-## 5. Reserved Future Endpoints (v4 — Do Not Implement in v3)
-- **v4:** `GET /api/v1/liveries/[icaoTypeCode]` — Base 3D `.glb` mesh manifest + list of available airline livery textures.
+## 5. v4 Endpoints (Active)
+
+### `GET /api/v1/liveries`
+Lists all 3D-enabled aircraft models and their available airline/air-force liveries.
+- **200 OK:** `{ "status": "ok", "items": [ { "modelSlug": "airbus-a350-900", "modelName": "Airbus A350-900", "icaoTypeCode": "A359", "airframeShape": "wide_body", "defaultLiveryId": "air-india-vista", "liveries": [...] } ] }`
+
+### `GET /api/v1/liveries/[modelSlug]`
+Returns the 3D mesh manifest and livery palette/texture list for a specific `modelSlug`.
+- **Path Validation (Zod 4):** `modelSlug` matches `/^[a-z0-9-]+$/` (`HTTP 400` on invalid slug).
+- **200 OK:** `{ "status": "ok", "asset": { ... } }`
+- **404 Not Found:** `{ "status": "not_found", "error": "3D livery asset not found for this aircraft model." }`
