@@ -2,8 +2,10 @@
 
 ## Last Session Handoff
 - **Date:** 2026-11-28
-- **Completed:** **Phase 7: v2 Modular UI & E2E Tests** — Installed `maplibre-gl`, unlocked `Live Radar Tracker` (`/live`) in `SidebarNav`, built `LiveMiniMap.tsx` (`ssr: false` via `LiveMiniMapLoader`), `LiveFlightCard.tsx`, `RecentFlightsCard.tsx`, upgraded `IdentityCard.tsx` (airframe age + airline tail logo + live status pill), wired 15s visibility-aware polling via `AircraftLiveDossier`, and verified `9/9` Playwright E2E tests (`e2e/live-tracking.spec.ts` + v1 suite).
-- **Next Action:** Execute Phase 8 (v2 Hardening, full build + test gate, and tag `v2.0.0`).
+- **Completed:** **Phase 8: v2 Hardening, Verification & Release (`v2.0.0`)** — **v2 (Feature ii) is complete and verified**:
+  - Audited `next.config.ts` (`images.remotePatterns` including `images.kiwi.com`, security headers, `output: 'standalone'`), zero client-side upstream fetches, zero `dangerouslySetInnerHTML`, and Light/Dark mode contrast.
+  - Full verification gate passed: `npm run typecheck`, `npm run lint`, `npm run test` (`56/56` Vitest), `npm run build`, and `npm run test:e2e` (`9/9` Playwright).
+- **Next Action:** Review v2 (`v2.0.0`), run `npm run db:seed:v2` against MongoDB Atlas, and unlock v3 (Phase 9) when ready.
 - **Blockers:** None.
 
 ---
@@ -65,9 +67,9 @@
 - [x] Write Playwright E2E tests (`e2e/live-tracking.spec.ts`) and verify all checks pass
 
 ### Phase 8: v2 Hardening, Verification & Release
-- [ ] Audit `next.config.ts`, Light/Dark contrast, mobile responsiveness, and zero client-side upstream fetches
-- [ ] Run full gate: `npm run typecheck && npm run lint && npm run test && npm run build && npm run test:e2e`
-- [ ] Update `PROGRESS.md` and `docs/DECISIONS.md`, commit, and tag `v2.0.0`
+- [x] Audit `next.config.ts`, Light/Dark contrast, mobile responsiveness, and zero client-side upstream fetches
+- [x] Run full gate: `npm run typecheck && npm run lint && npm run test && npm run build && npm run test:e2e`
+- [x] Update `PROGRESS.md` and `docs/DECISIONS.md`, commit, and tag `v2.0.0`
 
 ---
 
