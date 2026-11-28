@@ -1,0 +1,63 @@
+# Database Specification — Tailcheck.io (MongoDB Atlas + Mongoose 9.12.3)
+
+## 1. Serverless Connection Singleton (`src/lib/db/mongoose.ts`)
+Vercel serverless functions spin up concurrent Node.js instances. Opening a fresh connection per request—or calling `mongoose.disconnect()`—will exhaust MongoDB Atlas free/shared tier limits.
+
+**Mandatory Pattern:**
+- Store `{ conn: typeof mongoose | null; promise: Promise<typeof mongoose> | null }` on `globalThis.__mongooseCache`.
+- Connect with `{ maxPoolSize: 10, serverSelectionTimeoutMS: 5000, bufferCommands: false }`.
+- Export `connectToDatabase()` and reuse it across all Route Handlers and Server Components. Never close the connection per request.
+
+## 2. Collection 1 (v1): `aircraft_caches` (`AircraftCache`)
+Acts as a read-through cache for `hexdb.io` + `Planespotters.net` responses with automatic MongoDB TTL expiration.
+
+| Field | Mongoose Type | Required | Constraints / Notes |
+|---|---|---|---|
+| `lookupKey` | `String` | Yes | Unique normalized key (`hex:4010EE` or `reg:G-EZBZ`) |
+| `icaoHex` | `String` | No | Uppercase 6-char hex (`^[0-9A-F]{6}$`) — **join seam for v2 live tracking** |
+| `registration` | `String` | No | Uppercase tail registration (`G-EZBZ`, `VT-ANI`) |
+| `status` | `String` | Yes | Enum: `'found' \| 'partial_hex_match' \| 'not_found'` |
+| `operator` | `String` | No | Airline or Air Force name |
+| `operatorCode` | `String` | No | ICAO 3-letter operator code (e.g., `EZY`, `AIC`) — **join seam for v2 tail logos** |
+| `country` | `String` | No | Country of registry |
+| `countryCode` | `String` | No | ISO 3166-1 alpha-2 (`GB`, `IN`, `US`) |
+| `isMilitary` | `Boolean` | Yes | Default `false` |
+| `manufacturer` | `String` | No | e.g., `Airbus`, `Boeing`, `Lockheed Martin` |
+| `model` | `String` | No | e.g., `A319 111`, `777-36N(ER)` |
+| `icaoTypeCode` | `String` | No | e.g., `A319`, `B77W`, `F16` — **join seam for v3 catalog & v4 3D models** |
+| `photo` | Subdocument | No | `{ thumbnailUrl, largeUrl, link, photographer }` |
+| `source` | `String` | Yes | `'hexdb+planespotters' \| 'icao_prefix_fallback' \| 'none'` |
+| `expiresAt` | `Date` | Yes | `+7 days` (`found`), `+24 hours` (`partial_hex_match`), `+6 hours` (`not_found`) |
+| `createdAt` / `updatedAt` | `Date` | Auto | `timestamps: true` |
+
+**Indexes:**
+- `{ lookupKey: 1 }` (`unique: true`)
+- `{ icaoHex: 1 }` (`sparse: true`)
+- `{ registration: 1 }` (`sparse: true`)
+- `{ expiresAt: 1 }` with `{ expireAfterSeconds: 0 }` (TTL index)
+
+## 3. Collection 2 (v1): `icao_allocation_prefixes` (`IcaoAllocationPrefix`)
+Seeded offline reference table mapping 24-bit ICAO Mode-S address blocks to countries and military allocations so fighter jets, military transports, and unlisted helicopters still return meaningful country/air-force metadata.
+
+| Field | Mongoose Type | Required | Notes |
+|---|---|---|---|
+| `startInt` | `Number` | Yes | `parseInt(startHex, 16)` |
+| `endInt` | `Number` | Yes | `parseInt(endHex, 16)` |
+| `startHex` | `String` | Yes | 6-char uppercase hex |
+| `endHex` | `String` | Yes | 6-char uppercase hex |
+| `country` | `String` | Yes | e.g., `United States`, `India`, `United Kingdom` |
+| `countryCode` | `String` | Yes | ISO alpha-2 (`US`, `IN`, `GB`) |
+| `isMilitary` | `Boolean` | Yes | `true` for known military blocks |
+| `notes` | `String` | No | e.g., `USAF / US Military`, `RAF / UK Military`, `Indian Air Force / India` |
+
+**Index:** `{ startInt: 1, endInt: 1 }`
+
+### Seed Script (`src/lib/db/seed-prefixes.ts`)
+Must be **idempotent** (`bulkWrite` with `updateOne` + `upsert: true` keyed on `{ startInt, endInt }`) and include military-specific blocks (US Mil `ADF7C8–AFFFFF`, UK Mil `43C000–43CFFF`, German Mil `3E8000–3EBFFF`, Australian Mil `7CF800–7CFFFF`) plus major civil country blocks (US, UK, India, Germany, France, Canada, Japan, Australia, UAE, Singapore).
+
+---
+
+## 4. Future Collection Roadmap (v2–v4 — Do Not Create in v1)
+- **v2 (`flight_history_caches` & `airline_assets`):** Cache recent flights per `icaoHex` (departure, destination, timestamps, ETA) and map `operatorCode` to airline tail logos and fleet metadata (including airframe age / delivery year).
+- **v3 (`aircraft_models`):** Master encyclopedia collection keyed by `icaoTypeCode` / `slug` covering commercial airliners (`narrow_body`, `wide_body`, `regional`), `fighter_jet`, `military_transport`, and `helicopter` types, with filterable arrays for `airlines[]` and `airForces[]` plus numeric performance specs (range, cruise speed, wingspan, length, MTOW, capacity) for side-by-side comparison.
+- **v4 (`livery_assets`):** Maps `icaoTypeCode` → base `.glb` 3D mesh URL + array of airline livery texture packs (`airlineCode`, `liveryName`, `textureUrl`, `previewUrl`) so any airframe can be rendered in any airline's livery.

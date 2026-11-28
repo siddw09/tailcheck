@@ -1,0 +1,185 @@
+# Design Specification — Tailcheck.io (`Aero Precision Telemetry`)
+
+Synced from Google Stitch project **Tailcheck Aviation Hub** (`projects/681400839314680233`, Design System: `Aero Precision Telemetry`).
+
+## 1. Visual Philosophy & Local References
+An ultra-precise, mission-critical aviation instrumentation UI inspired by Swiss editorial grids and Dieter Rams' functionalism:
+- **Architectural Substrates:** Laboratory-grade alabaster canvas (`#FAF8FF` light / `#0B1120` dark) layered with pure white (`#FFFFFF`) or deep slate (`#0F172A`) containers and crisp `1px` structural hairlines (`#DAE2FD` / `#1E293B`).
+- **Dual-Role Typography:** `Inter` for structural hierarchy; `JetBrains Mono` with `tabular-nums` for all ICAO24 hex codes, tail registrations, type codes, and telemetry readouts.
+- **Zero-Scroll Desktop Hero:** Fixed `56px` (`h-14`) top navbar + fixed `240px` (`w-60`) left vertical feature sidebar, framing a zero-scroll 12-column split hero on `/`.
+- **Light & Dark Mode:** Class-based `dark` mode (`html.dark`) controlled via the navbar theme toggle button (`light_mode` / `dark_mode`).
+
+### Local Stitch Assets & References
+- **Primary Hero Render:** `public/images/hero-a350-air-india.png` (`1200×896` PNG — Air India Airbus A350-900 isometric studio render)
+- **Secondary Hero Render:** `public/images/hero-jet-hybrid.png` (`1200×896` PNG — Modern commercial/military hybrid jet render)
+- **HTML Reference:** `.stitch/design-screen.html` (and `.stitch/prototype-screen.html`)
+
+---
+
+## 2. Color Tokens (Tailwind CSS v4 `@theme` + `.dark`)
+Place directly in `src/app/globals.css` (do NOT create `tailwind.config.js`):
+
+### Light Mode Tokens (Default)
+```css
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Surfaces & Canvas */
+  --color-background: #FAF8FF;
+  --color-surface: #FAF8FF;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F2F3FF;
+  --color-surface-container: #EAEDFF;
+  --color-surface-container-high: #E2E7FF;
+  --color-surface-container-highest: #DAE2FD;
+  --color-surface-variant: #DAE2FD;
+  --color-surface-dim: #D2D9F4;
+  --color-surface-tint: #4059AA;
+
+  /* Ink & Borders */
+  --color-on-background: #131B2E;
+  --color-on-surface: #131B2E;
+  --color-on-surface-variant: #444651;
+  --color-outline: #757682;
+  --color-outline-variant: #C5C5D3;
+
+  /* Brand & Telemetry Accents */
+  --color-primary: #00236F;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #1E3A8A;
+  --color-on-primary-container: #90A8FF;
+  --color-secondary: #006591;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #39B8FD;
+  --color-on-secondary-container: #004666;
+
+  /* Live / Status Beacons (Emerald) */
+  --color-tertiary: #00311F;
+  --color-tertiary-container: #004A31;
+  --color-on-tertiary-container: #27C38A;
+  --color-tertiary-fixed-dim: #4EDEA3;
+
+  /* Semantic: Military & Error */
+  --color-mil-bg: #FEF3C7;
+  --color-mil-ink: #92400E;
+  --color-mil-border: #FDE68A;
+  --color-error: #BA1A1A;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #93000A;
+
+  /* Typography */
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+```
+
+### Dark Mode Overrides (`html.dark`)
+```css
+.dark {
+  --color-background: #0B1120;
+  --color-surface: #0B1120;
+  --color-surface-container-lowest: #0F172A;
+  --color-surface-container-low: #162036;
+  --color-surface-container: #1E293B;
+  --color-surface-container-high: #283548;
+  --color-surface-container-highest: #334155;
+  --color-surface-variant: #1E293B;
+
+  --color-on-background: #F1F5F9;
+  --color-on-surface: #F1F5F9;
+  --color-on-surface-variant: #94A3B8;
+  --color-outline: #64748B;
+  --color-outline-variant: #475569;
+
+  --color-primary: #60A5FA;
+  --color-on-primary: #0B1120;
+  --color-primary-container: #2563EB;
+  --color-on-primary-container: #DBEAFE;
+  --color-secondary: #38BDF8;
+  --color-secondary-container: #0284C7;
+
+  --color-tertiary-container: #34D399;
+  --color-on-tertiary-container: #10B981;
+  --color-tertiary-fixed-dim: #34D399;
+
+  --color-mil-bg: #451A03;
+  --color-mil-ink: #FDE68A;
+  --color-mil-border: #78350F;
+  --color-error: #F87171;
+  --color-error-container: #450A0A;
+  --color-on-error-container: #FECACA;
+}
+```
+
+---
+
+## 3. Typography Scale (`Inter` + `JetBrains Mono`)
+Loaded via `next/font/google` in `src/app/layout.tsx`:
+
+| Token | Font | Size / Line-Height | Weight | Letter Spacing | Usage |
+|---|---|---|---|---|---|
+| `headline-xl` | Inter | `36px / 44px` | `600` | `-0.03em` | Desktop Hero H1 (`28px/36px` mobile) |
+| `headline-lg` | Inter | `24px / 32px` | `600` | `-0.02em` | Detail Page Hero / Section Headings |
+| `headline-md` | Inter | `18px / 24px` | `600` | `-0.015em` | Card Titles |
+| `headline-sm` | Inter | `15px / 20px` | `600` | `-0.01em` | Wordmark (`Tailcheck.io`), CTA text |
+| `body-lg` | Inter | `15px / 22px` | `400` | `-0.005em` | Hero subtitle |
+| `body-md` | Inter | `13px / 18px` | `400` | `0em` | Sidebar nav items, standard body |
+| `body-sm` | Inter | `12px / 16px` | `400` | `0em` | Chip sublabels, photo attribution |
+| `label-code-lg` | JetBrains Mono | `13px / 18px` | `500` | `-0.01em` | Search bar input |
+| `label-code-md` | JetBrains Mono | `11px / 16px` | `500` | `0.02em` | Chip codes, telemetry values, navbar status |
+| `label-code-sm` | JetBrains Mono | `10px / 14px` | `500` | `0.05em` | Micro-labels, `BETA`, `v2`/`v3`/`v4` pills |
+| `label-meta` | Inter | `11px / 14px` | `500` | `0.04em` | Uppercase card section headers |
+
+---
+
+## 4. App Shell & v1 Page Layouts
+
+### Global App Shell (`AppShell`)
+1. **Top Navbar (`fixed top-0 left-0 w-full z-50 h-14 bg-surface-container-lowest border-b border-surface-variant`):**
+   - **Left:** `32×32` `rounded-lg bg-primary-container` flight icon + `Tailcheck.io` wordmark + `BETA` mono badge (`bg-surface-container`).
+   - **Right:**
+     - Status pill (`FEED ACTIVE · ADS-B / OPEN ACCESS` with pulsing `bg-tertiary-fixed-dim` dot).
+     - Light/Dark mode toggle button (`w-8 h-8 rounded-lg border border-surface-variant`, toggles `dark` class on `<html>` + persists in `localStorage`).
+     - Open-access avatar badge (`w-8 h-8 rounded-full bg-primary`).
+2. **Left Vertical Feature Sidebar (`fixed left-0 top-14 h-[calc(100vh-3.5rem)] w-60 bg-surface-container-lowest border-r border-surface-variant z-40 hidden md:flex flex-col justify-between p-2`):**
+   - **Nav Links** (Active style: `bg-surface-container-high text-primary font-semibold border-l-[3px] border-primary`):
+     - `Tail & Hex Lookup` (`/`, active in v1)
+     - `Live Radar Tracker` (`v2` badge + emerald dot — disabled/coming soon in v1)
+     - `Search & Compare` (`v3` badge — disabled/coming soon in v1)
+     - `3D Livery Viewer` (`v4` badge — disabled/coming soon in v1)
+   - **Bottom Status Box (`bg-surface-container-low border border-surface-variant rounded-lg p-2.5`):**
+     - `OPEN ACCESS · NO LOGIN`
+     - `ADS-B LINK: CONNECTED`
+
+### A. Zero-Scroll Hero Home Page (`/`)
+Desktop container: `md:pl-60 pt-14 min-h-screen lg:h-screen lg:overflow-hidden bg-background flex items-center`:
+- **12-Column Split Grid (`max-w-7xl mx-auto px-6 py-4 grid grid-cols-12 gap-8 items-center`):**
+  1. **Left Column (`col-span-12 lg:col-span-6`) — Airframe Viewport Blueprint Card:**
+     - Header strip (`bg-surface-container-low`): `AIRFRAME VIEWPORT · ORTHO_PROJ v4.1` | `FOV: 38.5° / GRID: ACTIVE 0.25M`.
+     - `aspect-[4/3]` showcase with dot-matrix grid overlay, crosshair hairlines, `LAT 51.4700°N` reticle, local render `/images/hero-a350-air-india.png`, and floating telemetry pills (`REF: #A350-900 · VT-JRA`, `ICAO: 4010EE · LON: 0.4543°W`, `CRUISE · FL360 / 482 KTS`).
+     - 3-column footer strip (`WINGSPAN 35.80 M` | `MTOW 97,000 KG` | `SQUAWK 7700 (NONE)`).
+  2. **Right Column (`col-span-12 lg:col-span-6`) — Search & Decoder:**
+     - Eyebrow pill: `GLOBAL AIRFRAME REGISTRY · COMMERCIAL · MILITARY · CARGO`.
+     - H1: `Search, decode, and compare every aircraft.`
+     - Subtitle: `An open-access workspace for avgeeks and spotters to inspect any airframe by registration or ICAO24 hex code, cross-compare specs across body types, and explore 3D liveries.`
+     - Search Bar (`h-14 bg-surface-container-lowest rounded-xl shadow-md p-1.5 flex items-center`): reticle icon, `JetBrains Mono` input (`Enter tail number (G-EZBZ) or ICAO hex (4010EE)`), clear button, `Lookup →` CTA (`bg-primary hover:bg-primary-container text-on-primary`). Inline error line below input on invalid format.
+     - Hint line: `SYNTAX: [A-Z0-9-]{2,12} · HEX BASE-16 DETECT ENABLED`.
+     - **Popular Live Lookups (4-card grid):**
+       - `G-EZBZ` (`Commercial · A320`)
+       - `40621D` (`Wide-body · B77W`)
+       - `AE01CE` (`USAF · KC-135R`)
+       - `8004A1` (`Air India · A350`)
+     - **Recent Lookups Row:** Shown when `localStorage['tailcheck_recent']` is non-empty (max 6 chips + `Clear` button).
+     - **Telemetry Ticker Bar:** `58,420 ACTIVE TAILS` | `194 ICAO NATIONS` | `LIVE 1090MHZ FEED`.
+
+### B. Aircraft Detail Page (`/aircraft/[query]`)
+Inside the same `AppShell` (`md:pl-60 pt-14 min-h-screen bg-background`):
+- **Sticky Sub-Header (`border-b border-surface-variant bg-surface-container-lowest/95 backdrop-blur px-6 py-3`):** Compact inline `SearchBar` (`h-10`) + back link (`/`).
+- **Modular Bento Grid (`max-w-6xl mx-auto px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-4`):**
+  1. **Identity & Operator Card (`lg:col-span-7`):** `bg-surface-container-lowest border border-surface-variant rounded-xl` displaying hero monospace Registration (or Hex if unlisted), secondary Hex/Reg badge, Civil/Military pill (`bg-mil-bg text-mil-ink border-mil-border`), Airline/Air Force, Country, Manufacturer & Model.
+  2. **Photo Card (`lg:col-span-5`):** `aspect-[16/10]` frame with `next/image` (`object-cover`) + footer `Photo © {photographer}` link (`target="_blank" rel="noopener noreferrer"`); clean vector silhouette placeholder if no photo exists.
+  3. **Technical & Registry Metadata Strip (`lg:col-span-12`):** 4-column segmented grid (`ICAO Type Code`, `Mode-S Hex`, `Operator Code`, `Registry Source`).
+  4. **Military / Unlisted Fallback Card (`status === 'partial_hex_match'`):** Clean banner card showing resolved Country, Allocation Block (`startHex–endHex`), and Military/State badge.
+  5. **Not Found State (`status === 'not_found'`):** Centered modular card showing searched query in monospace, format tips, and clickable sample chips.

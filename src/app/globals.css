@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Surfaces & Canvas (Aero Precision Telemetry) */
+  --color-background: #FAF8FF;
+  --color-surface: #FAF8FF;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F2F3FF;
+  --color-surface-container: #EAEDFF;
+  --color-surface-container-high: #E2E7FF;
+  --color-surface-container-highest: #DAE2FD;
+  --color-surface-variant: #DAE2FD;
+  --color-surface-dim: #D2D9F4;
+  --color-surface-tint: #4059AA;
+
+  /* Ink & Borders */
+  --color-on-background: #131B2E;
+  --color-on-surface: #131B2E;
+  --color-on-surface-variant: #444651;
+  --color-outline: #757682;
+  --color-outline-variant: #C5C5D3;
+
+  /* Brand & Telemetry Accents */
+  --color-primary: #00236F;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #1E3A8A;
+  --color-on-primary-container: #90A8FF;
+  --color-secondary: #006591;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #39B8FD;
+  --color-on-secondary-container: #004666;
+
+  /* Live / Status Beacons (Emerald) */
+  --color-tertiary: #00311F;
+  --color-tertiary-container: #004A31;
+  --color-on-tertiary-container: #27C38A;
+  --color-tertiary-fixed-dim: #4EDEA3;
+
+  /* Semantic: Military & Error */
+  --color-mil-bg: #FEF3C7;
+  --color-mil-ink: #92400E;
+  --color-mil-border: #FDE68A;
+  --color-error: #BA1A1A;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #93000A;
+
+  /* Legacy/Alias tokens for compatibility */
+  --color-canvas: var(--color-surface-container-lowest);
+  --color-border: var(--color-surface-variant);
+  --color-ink-primary: var(--color-on-surface);
+  --color-ink-secondary: var(--color-on-surface-variant);
+  --color-accent: var(--color-primary);
+
+  /* Typography */
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.dark {
+  --color-background: #0B1120;
+  --color-surface: #0B1120;
+  --color-surface-container-lowest: #0F172A;
+  --color-surface-container-low: #162036;
+  --color-surface-container: #1E293B;
+  --color-surface-container-high: #283548;
+  --color-surface-container-highest: #334155;
+  --color-surface-variant: #1E293B;
+
+  --color-on-background: #F1F5F9;
+  --color-on-surface: #F1F5F9;
+  --color-on-surface-variant: #94A3B8;
+  --color-outline: #64748B;
+  --color-outline-variant: #475569;
+
+  --color-primary: #60A5FA;
+  --color-on-primary: #0B1120;
+  --color-primary-container: #2563EB;
+  --color-on-primary-container: #DBEAFE;
+  --color-secondary: #38BDF8;
+  --color-secondary-container: #0284C7;
+
+  --color-tertiary-container: #34D399;
+  --color-on-tertiary-container: #10B981;
+  --color-tertiary-fixed-dim: #34D399;
+
+  --color-mil-bg: #451A03;
+  --color-mil-ink: #FDE68A;
+  --color-mil-border: #78350F;
+  --color-error: #F87171;
+  --color-error-container: #450A0A;
+  --color-on-error-container: #FECACA;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+  font-family: var(--font-sans);
+}
