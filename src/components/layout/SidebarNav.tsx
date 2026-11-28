@@ -7,7 +7,9 @@ import { Crosshair, Radar, ArrowLeftRight, Box } from "lucide-react";
 export function SidebarNav() {
   const pathname = usePathname();
   const isLiveRoute = pathname.startsWith("/live");
-  const isLookupRoute = !isLiveRoute;
+  const isCatalogRoute =
+    pathname.startsWith("/catalog") || pathname.startsWith("/compare");
+  const isLookupRoute = !isLiveRoute && !isCatalogRoute;
 
   return (
     <nav className="flex flex-col gap-1" aria-label="Primary features">
@@ -47,21 +49,20 @@ export function SidebarNav() {
         </div>
       </Link>
 
-      <button
-        type="button"
-        disabled
-        aria-disabled="true"
-        title="Planned for v3"
-        className="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant/65 cursor-not-allowed opacity-75 text-left"
+      <Link
+        href="/catalog"
+        aria-current={isCatalogRoute ? "page" : undefined}
+        className={
+          isCatalogRoute
+            ? "flex items-center justify-between px-3 py-2 rounded-lg bg-surface-container text-primary font-semibold border-l-[3px] border-primary transition-colors"
+            : "flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors"
+        }
       >
         <div className="flex items-center gap-2">
           <ArrowLeftRight className="w-4 h-4 shrink-0" />
           <span className="text-[13px]">Search &amp; Compare</span>
         </div>
-        <span className="font-mono text-[10px] font-medium uppercase px-1.5 py-0.5 rounded bg-surface-container-low text-on-surface-variant">
-          v3
-        </span>
-      </button>
+      </Link>
 
       <button
         type="button"
