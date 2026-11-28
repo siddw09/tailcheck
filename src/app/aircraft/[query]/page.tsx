@@ -2,10 +2,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { SearchBar } from "@/components/aircraft/SearchBar";
-import { IdentityCard } from "@/components/aircraft/IdentityCard";
-import { PhotoCard } from "@/components/aircraft/PhotoCard";
-import { SpecStrip } from "@/components/aircraft/SpecStrip";
-import { MilitaryFallbackCard } from "@/components/aircraft/MilitaryFallbackCard";
+import { AircraftLiveDossier } from "@/components/aircraft/AircraftLiveDossier";
 import { NotFoundCard } from "@/components/aircraft/NotFoundCard";
 import { RecentRecorder } from "@/components/aircraft/RecentRecorder";
 import { normalizeAircraftQuery } from "@/lib/aviation/normalize";
@@ -102,30 +99,12 @@ export default async function AircraftDetailPage({
         ) : (
           <>
             <RecentRecorder query={normalized.data.query} />
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-              {result.status === "partial_hex_match" && (
-                <MilitaryFallbackCard aircraft={result.aircraft} />
-              )}
-
-              <IdentityCard
-                aircraft={result.aircraft}
-                sourceLabel={result.source}
-              />
-
-              <PhotoCard
-                photo={result.aircraft.photo}
-                altLabel={
-                  result.aircraft.registration ??
-                  result.aircraft.icaoHex ??
-                  normalized.data.query
-                }
-              />
-
-              <SpecStrip
-                aircraft={result.aircraft}
-                sourceLabel={result.source}
-              />
-            </div>
+            <AircraftLiveDossier
+              aircraft={result.aircraft}
+              sourceLabel={result.source}
+              isPartialMatch={result.status === "partial_hex_match"}
+              queryLabel={normalized.data.query}
+            />
           </>
         )}
       </main>
