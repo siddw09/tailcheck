@@ -14,7 +14,8 @@
     "test:e2e": "playwright test",
     "db:seed": "tsx src/lib/db/seed-prefixes.ts",
     "db:seed:v2": "tsx src/lib/db/seed-v2-data.ts",
-    "db:seed:v3": "tsx src/lib/db/seed-aircraft-catalog.ts"
+    "db:seed:v3": "tsx src/lib/db/seed-aircraft-catalog.ts",
+    "db:seed:v4": "tsx src/lib/db/seed-liveries.ts"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.0.0",
