@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import maplibregl from "maplibre-gl";
+import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { Radar } from "lucide-react";
 import type { LivePosition, LiveAirportSummary } from "@/lib/aviation/live-service";
@@ -14,31 +14,10 @@ interface LiveMiniMapProps {
   destination: LiveAirportSummary | null;
 }
 
-function buildBasemapStyle(isDark: boolean): maplibregl.StyleSpecification {
-  const tileUrl = isDark
-    ? "https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-    : "https://basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
-
-  return {
-    version: 8,
-    sources: {
-      "carto-tiles": {
-        type: "raster",
-        tiles: [tileUrl],
-        tileSize: 256,
-        attribution: "© OpenStreetMap contributors © CARTO",
-      },
-    },
-    layers: [
-      {
-        id: "carto-basemap",
-        type: "raster",
-        source: "carto-tiles",
-        minzoom: 0,
-        maxzoom: 19,
-      },
-    ],
-  };
+function getBasemapStyleUrl(isDark: boolean): string {
+  return isDark
+    ? "https://tiles.openfreemap.org/styles/dark"
+    : "https://tiles.openfreemap.org/styles/positron";
 }
 
 export function LiveMiniMap({
@@ -57,10 +36,11 @@ export function LiveMiniMap({
       return;
     }
 
+    maplibregl.setWorkerUrl("/maplibre-gl-worker.mjs");
     const isDark = document.documentElement.classList.contains("dark");
     const map = new maplibregl.Map({
       container: containerRef.current,
-      style: buildBasemapStyle(isDark),
+      style: getBasemapStyleUrl(isDark),
       center: [position.lon, position.lat],
       zoom: 5,
       attributionControl: false,
