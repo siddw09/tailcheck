@@ -2,11 +2,10 @@
 
 ## Last Session Handoff
 - **Date:** 2026-11-28
-- **Completed:** **Phase 12: v3 Hardening, Verification & Release (`v3.0.0`)** — **v3 (Feature iii) is complete and verified**:
-  - Unlocked `Search & Compare` (`/catalog` and `/compare`) in `SidebarNav.tsx` and synced `docs/DESIGN.md` with the Stitch **Search & Compare Aircraft** screen.
-  - Seeded 21 commercial, fighter, military transport, and helicopter models in `AircraftModel` + `seed-aircraft-catalog.ts`, with `GET /api/v1/catalog/aircraft` and `GET /api/v1/catalog/compare`.
-  - Full verification gate passed: `npm run typecheck`, `npm run lint`, `npm run test` (`63/63` Vitest), `npm run build`, and `npm run test:e2e` (`11/11` Playwright).
-- **Next Action:** Review v3 (`v3.0.0`), run `npm run db:seed:v3` against MongoDB Atlas, and unlock v4 (Phase 13) when ready.
+- **Completed:** **Phase 16: v4 Hardening, Bundle Audit & Release (`v4.0.0`)** — **All v1–v4 features are complete and verified**:
+  - Built lazy-loaded Three.js / React Three Fiber 3D Livery Studio (`/3d`) with camera presets (`3/4 Hero`, `Side Profile`, `Top Ortho`, `Nose`), model switcher, and horizontal Airline Livery Repertory dock, isolated via `next/dynamic(..., { ssr: false })`.
+  - Full verification gate passed: `npm run typecheck`, `npm run lint`, `npm run test` (`66/66` Vitest), `npm run build`, and `npm run test:e2e` (`12/12` Playwright).
+- **Next Action:** Run `npm run db:seed`, `npm run db:seed:v2`, `npm run db:seed:v3`, and `npm run db:seed:v4` against your MongoDB Atlas production cluster and deploy to Vercel.
 - **Blockers:** None.
 
 ---
@@ -111,13 +110,13 @@
 - [x] Build `GET /api/v1/liveries` and `GET /api/v1/liveries/[modelSlug]` with Zod 4 validation and Vitest tests
 
 ### Phase 15: v4 3D Studio Viewport & Livery Switcher UI
-- [ ] Install `three`, `@types/three`, `@react-three/fiber`, `@react-three/drei` and unlock `3D Livery Viewer` in `SidebarNav.tsx`
-- [ ] Build lazy-loaded `src/components/viewer3d/Aircraft3DCanvas.tsx` (`ssr: false`) with camera presets and live livery swapping
-- [ ] Build `/3d` (`src/app/3d/page.tsx`) and `e2e/livery-viewer.spec.ts`
+- [x] Install `three`, `@types/three`, `@react-three/fiber`, `@react-three/drei` and unlock `3D Livery Viewer` in `SidebarNav.tsx`
+- [x] Build lazy-loaded `src/components/viewer3d/Aircraft3DCanvas.tsx` (`ssr: false`) with camera presets and live livery swapping
+- [x] Build `/3d` (`src/app/3d/page.tsx`) and `e2e/livery-viewer.spec.ts`
 
 ### Phase 16: v4 Hardening, Bundle Audit & Release
-- [ ] Verify Three.js chunks are isolated to `/3d` and run full verification gate
-- [ ] Update `PROGRESS.md`, commit, and tag `v4.0.0`
+- [x] Verify Three.js chunks are isolated to `/3d` and run full verification gate
+- [x] Update `PROGRESS.md`, commit, and tag `v4.0.0`
 
 ### Infrastructure Scale-Up (Optional / Traffic-Driven)
 - [ ] Migrate from Vercel to Docker + VPS using Next.js `output: 'standalone'` when traffic or live-tracking polling volume justifies dedicated hosting
