@@ -2,8 +2,11 @@
 
 ## Last Session Handoff
 - **Date:** 2026-11-28
-- **Completed:** **Phase 10: v3 Aircraft Catalog Schema, Seed Dataset & API** — Created `AircraftModel` Mongoose schema, idempotent `seed-aircraft-catalog.ts` (21 commercial, fighter, military transport, and helicopter models), `catalog-service.ts`, `GET /api/v1/catalog/aircraft`, `GET /api/v1/catalog/compare`, and Vitest unit tests.
-- **Next Action:** Execute Phase 11 (Unlock `Search & Compare` in sidebar, build `/catalog` & `/compare` UI synced with Stitch, and add Playwright E2E tests).
+- **Completed:** **Phase 12: v3 Hardening, Verification & Release (`v3.0.0`)** — **v3 (Feature iii) is complete and verified**:
+  - Unlocked `Search & Compare` (`/catalog` and `/compare`) in `SidebarNav.tsx` and synced `docs/DESIGN.md` with the Stitch **Search & Compare Aircraft** screen.
+  - Seeded 21 commercial, fighter, military transport, and helicopter models in `AircraftModel` + `seed-aircraft-catalog.ts`, with `GET /api/v1/catalog/aircraft` and `GET /api/v1/catalog/compare`.
+  - Full verification gate passed: `npm run typecheck`, `npm run lint`, `npm run test` (`63/63` Vitest), `npm run build`, and `npm run test:e2e` (`11/11` Playwright).
+- **Next Action:** Review v3 (`v3.0.0`), run `npm run db:seed:v3` against MongoDB Atlas, and unlock v4 (Phase 13) when ready.
 - **Blockers:** None.
 
 ---
@@ -91,9 +94,9 @@
 - [x] Write Playwright E2E tests (`e2e/catalog-compare.spec.ts`) and verify all checks pass
 
 ### Phase 12: v3 Hardening, Verification & Release
-- [ ] Verify Light/Dark contrast, mobile responsive layout, and MongoDB query indexes
-- [ ] Run full gate: `npm run typecheck && npm run lint && npm run test && npm run build && npm run test:e2e`
-- [ ] Update `PROGRESS.md` and `docs/DECISIONS.md`, commit, and tag `v3.0.0`
+- [x] Verify Light/Dark contrast, mobile responsive layout, and MongoDB query indexes
+- [x] Run full gate: `npm run typecheck && npm run lint && npm run test && npm run build && npm run test:e2e`
+- [x] Update `PROGRESS.md` and `docs/DECISIONS.md`, commit, and tag `v3.0.0`
 
 ---
 

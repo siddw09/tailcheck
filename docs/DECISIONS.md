@@ -41,6 +41,10 @@
 - **Why:** `adsb.lol` and `adsbdb.com` are free, unauthenticated community APIs; MapLibre GL JS works cleanly with free Carto Positron/Dark-Matter raster/vector styles and supports both Light and Dark themes without API keys.
 - **Gotcha:** Always wrap `maplibre-gl` in `'use client'` + `next/dynamic(..., { ssr: false })` and pause 15s polling when `document.hidden` is true.
 
+### ADR-008: v3 Aircraft Catalog (`AircraftModel` + Deterministic Seed Fallback)
+- **Decision:** Store the universal aircraft encyclopedia in MongoDB `aircraft_models` (`AircraftModel` with category/bodyType, `airlines[]`, `airForces[]`, and text indexes) with a fast-fail (`800ms` + 60s circuit breaker) fallback to `SEED_AIRCRAFT_MODELS` when MongoDB is unseeded or unavailable locally.
+- **Why:** Ensures `/catalog` and `/compare` work at full speed in production MongoDB Atlas while keeping local development and Playwright E2E deterministic even without a running local `mongod` instance.
+
 ---
 
 ## Anti-Pattern & Failed Attempt Log
