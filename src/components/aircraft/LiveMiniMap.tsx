@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { Radar } from "lucide-react";
+import { Radar, Plus, Minus, LocateFixed, Radio, Layers } from "lucide-react";
 import type { LivePosition, LiveAirportSummary } from "@/lib/aviation/live-service";
 
 interface LiveMiniMapProps {
@@ -12,6 +12,8 @@ interface LiveMiniMapProps {
   position: LivePosition | null;
   origin: LiveAirportSummary | null;
   destination: LiveAirportSummary | null;
+  className?: string;
+  heightClassName?: string;
 }
 
 function getBasemapStyleUrl(isDark: boolean): string {
@@ -26,6 +28,8 @@ export function LiveMiniMap({
   position,
   origin,
   destination,
+  className = "lg:col-span-7",
+  heightClassName = "h-72 sm:h-80",
 }: LiveMiniMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
@@ -45,8 +49,6 @@ export function LiveMiniMap({
       zoom: 5,
       attributionControl: false,
     });
-
-    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
 
     const markerEl = document.createElement("div");
     markerEl.setAttribute("aria-label", `Live position for ${icaoHex}`);
@@ -127,13 +129,27 @@ export function LiveMiniMap({
     });
   }, [isLive, position]);
 
+  const handleZoomIn = () => mapRef.current?.zoomIn();
+  const handleZoomOut = () => mapRef.current?.zoomOut();
+  const handleCenter = () => {
+    if (mapRef.current && position) {
+      mapRef.current.flyTo({ center: [position.lon, position.lat], zoom: 5 });
+    }
+  };
+
   return (
-    <section className="lg:col-span-7 rounded-xl bg-surface-container-lowest border border-surface-variant overflow-hidden flex flex-col">
-      <div className="px-4 py-2.5 bg-surface-container-low border-b border-surface-variant flex items-center justify-between">
-        <span className="font-sans text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant">
-          Live ADS-B Mini-Map
-        </span>
-        <span className="font-mono text-[10px] uppercase tracking-wider text-on-surface-variant tabular-nums">
+    <section
+      className={`${className} rounded-xl bg-surface-container-lowest border border-surface-variant overflow-hidden flex flex-col`}
+    >
+      {/* Tactical Radar Micro-Header */}
+      <div className="flex-none px-4 py-2 bg-surface-container-low border-b border-surface-variant flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="w-1.5 h-3 bg-primary rounded-full shrink-0" />
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-on-surface truncate">
+            Tactical Radar · En-Route Flight Path
+          </span>
+        </div>
+        <span className="px-1.5 py-0.5 rounded bg-surface-container font-mono text-[10px] uppercase tracking-wider text-on-surface-variant tabular-nums shrink-0">
           {isLive && position
             ? `${position.lat.toFixed(3)}°, ${position.lon.toFixed(3)}°`
             : "NO ACTIVE SIGNAL"}
@@ -141,27 +157,83 @@ export function LiveMiniMap({
       </div>
 
       {isLive && position ? (
-        <div className="relative h-64 sm:h-72 w-full bg-surface-container">
-          <div ref={containerRef} className="w-full h-full" data-testid="live-minimap-canvas" />
-          <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap gap-1.5">
-            <span className="px-2 py-1 rounded-md bg-surface-container-lowest/90 backdrop-blur border border-surface-variant font-mono text-[10px] font-medium text-on-surface tabular-nums">
-              ALT {position.altFt.toLocaleString()} FT
+        <div className={`relative ${heightClassName} w-full bg-surface-container`}>
+          <div
+            ref={containerRef}
+            className="w-full h-full"
+            data-testid="live-minimap-canvas"
+          />
+
+          {/* Top-Left Floating Telemetry HUD Glass Pills */}
+          <div className="pointer-events-none absolute top-3 left-3 flex flex-wrap gap-1.5 max-w-[85%] z-20">
+            <span className="px-2.5 py-1 rounded-md bg-surface-container-lowest/95 backdrop-blur-md border border-surface-variant shadow-sm font-mono text-[10px] font-medium text-on-surface tabular-nums inline-flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-secondary-container" />
+              <span className="text-on-surface-variant">ALT</span>
+              <span className="font-bold">{position.altFt.toLocaleString()} FT</span>
             </span>
-            <span className="px-2 py-1 rounded-md bg-surface-container-lowest/90 backdrop-blur border border-surface-variant font-mono text-[10px] font-medium text-on-surface tabular-nums">
-              GS {position.groundSpeedKts} KTS
+            <span className="px-2.5 py-1 rounded-md bg-surface-container-lowest/95 backdrop-blur-md border border-surface-variant shadow-sm font-mono text-[10px] font-medium text-on-surface tabular-nums inline-flex items-center gap-1.5">
+              <span className="text-on-surface-variant">GS</span>
+              <span className="font-bold">{position.groundSpeedKts} KTS</span>
             </span>
-            <span className="px-2 py-1 rounded-md bg-surface-container-lowest/90 backdrop-blur border border-surface-variant font-mono text-[10px] font-medium text-on-surface tabular-nums">
-              HDG {position.trackDeg}°
+            <span className="px-2.5 py-1 rounded-md bg-surface-container-lowest/95 backdrop-blur-md border border-surface-variant shadow-sm font-mono text-[10px] font-medium text-on-surface tabular-nums inline-flex items-center gap-1.5">
+              <span className="text-on-surface-variant">HDG</span>
+              <span className="font-bold">{position.trackDeg}°</span>
             </span>
             {position.squawk && (
-              <span className="px-2 py-1 rounded-md bg-surface-container-lowest/90 backdrop-blur border border-surface-variant font-mono text-[10px] font-medium text-on-surface tabular-nums">
-                SQK {position.squawk}
+              <span className="px-2.5 py-1 rounded-md bg-surface-container-lowest/95 backdrop-blur-md border border-surface-variant shadow-sm font-mono text-[10px] font-medium text-on-surface tabular-nums inline-flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim" />
+                <span className="text-on-surface-variant">SQK</span>
+                <span className="font-bold">{position.squawk}</span>
               </span>
             )}
           </div>
+
+          {/* Bottom-Left Beacon Coordinates */}
+          <div className="pointer-events-none absolute bottom-3 left-3 z-20 hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-container-lowest/90 backdrop-blur border border-surface-variant shadow-sm font-mono text-[10px] text-on-surface-variant tabular-nums">
+            <Radio className="w-3.5 h-3.5 text-tertiary-fixed-dim" />
+            <span>
+              BEACON LAT: {position.lat.toFixed(4)}° · LON: {position.lon.toFixed(4)}°
+            </span>
+          </div>
+
+          {/* Bottom-Right Map Utility Controls */}
+          <div className="absolute bottom-3 right-3 z-20 flex items-center gap-1.5">
+            <div className="flex bg-surface-container-lowest/95 backdrop-blur rounded-md border border-surface-variant shadow-sm p-0.5">
+              <button
+                type="button"
+                onClick={handleZoomIn}
+                aria-label="Zoom in"
+                className="w-7 h-7 flex items-center justify-center hover:bg-surface-container rounded text-on-surface transition-colors"
+              >
+                <Plus className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={handleZoomOut}
+                aria-label="Zoom out"
+                className="w-7 h-7 flex items-center justify-center hover:bg-surface-container rounded text-on-surface transition-colors"
+              >
+                <Minus className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={handleCenter}
+                aria-label="Center flight"
+                className="w-7 h-7 flex items-center justify-center hover:bg-surface-container rounded text-on-surface transition-colors"
+              >
+                <LocateFixed className="w-3.5 h-3.5" />
+              </button>
+            </div>
+            <div className="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-surface-container-lowest/95 backdrop-blur border border-surface-variant shadow-sm font-mono text-[10px] font-medium text-on-surface">
+              <Layers className="w-3.5 h-3.5 text-secondary" />
+              <span>ADS-B</span>
+            </div>
+          </div>
         </div>
       ) : (
-        <div className="h-64 sm:h-72 w-full bg-surface-container-low flex flex-col items-center justify-center p-6 text-center gap-2">
+        <div
+          className={`${heightClassName} w-full bg-surface-container-low flex flex-col items-center justify-center p-6 text-center gap-2`}
+        >
           <div className="w-10 h-10 rounded-full bg-surface-container border border-surface-variant flex items-center justify-center text-on-surface-variant">
             <Radar className="w-5 h-5" />
           </div>

@@ -144,9 +144,9 @@ Loaded via `next/font/google` in `src/app/layout.tsx`:
      - Light/Dark mode toggle button (`w-8 h-8 rounded-lg border border-surface-variant`, toggles `dark` class on `<html>` + persists in `localStorage`).
      - Open-access avatar badge (`w-8 h-8 rounded-full bg-primary`).
 2. **Left Vertical Feature Sidebar (`fixed left-0 top-14 h-[calc(100vh-3.5rem)] w-60 bg-surface-container-lowest border-r border-surface-variant z-40 hidden md:flex flex-col justify-between p-2`):**
-   - **Nav Links** (Active style: `bg-surface-container-high text-primary font-semibold border-l-[3px] border-primary`):
-     - `Tail & Hex Lookup` (`/`, active in v1+)
-     - `Live Radar Tracker` (`/live`, **unlocked in v2** with emerald live dot)
+   - **Nav Links** (Active style: `bg-surface-container text-primary font-semibold border-l-[3px] border-primary` with `aria-current="page"`):
+     - `Tail & Hex Lookup` (`/`, active on `/` and `/aircraft/*`)
+     - `Live Radar Tracker` (`/live`, **unlocked in v2** with emerald live dot `bg-tertiary-fixed-dim`)
      - `Search & Compare` (`v3` badge — disabled/coming soon in v2)
      - `3D Livery Viewer` (`v4` badge — disabled/coming soon in v2)
    - **Bottom Status Box (`bg-surface-container-low border border-surface-variant rounded-lg p-2.5`):**
@@ -186,28 +186,38 @@ Inside the same `AppShell` (`md:pl-60 pt-14 min-h-screen bg-background`):
 
 ---
 
-## 5. v2 Live Tracking & Expanded Airframe Dossier UI
+## 5. v2 Live Tracking & Expanded Airframe Dossier UI (Synced with Stitch `Tailcheck.io — Live Radar Tracker`)
 
 ### A. Identity Card Upgrade (`IdentityCard`)
-- Adds **Airframe Age** badge (`Built {year} · {age} yrs`) when `yearBuilt` is available.
-- Adds **Airline Tail Logo** (`32×32` rounded container in `bg-surface-container-low border border-surface-variant`) next to operator name.
-- Adds **Live / Grounded Status Pill** (`LIVE ADS-B` with pulsing `bg-tertiary-fixed-dim` emerald dot when `isLive === true`, or `ON GROUND / NO ADS-B` in `bg-surface-container text-on-surface-variant`).
+- Supports both the full `/aircraft/[query]` Bento view (`lg:col-span-7`) and the compact stacked `/live` right-panel card.
+- Adds **Airframe Age** badge (`Built {year} · {age} yrs`) when `yearBuilt` is available, plus a 4-cell specs breakdown inset (`bg-surface-container-low p-2.5 rounded-lg`) on `/live`.
+- Adds **Airline Tail Logo** (`32×32` rounded container in `bg-surface-container-low border border-surface-variant`, or operator monogram fallback) next to operator name.
+- Adds **Live / Grounded Status Pill** (`Live ADS-B` with pulsing `bg-tertiary-fixed-dim` emerald dot when `isLive === true`, or `On Ground` in `bg-surface-container-low text-on-surface-variant`).
 
-### B. Live Mini-Map Card (`LiveMiniMap`, `lg:col-span-7`)
+### B. Live Mini-Map Card (`LiveMiniMap`)
 - Loaded strictly via `next/dynamic(..., { ssr: false })` inside a `bg-surface-container-lowest border border-surface-variant rounded-xl overflow-hidden` card.
-- **Map Style:** Adapts to `html.dark` — Carto Positron light basemap in Light mode, Carto Dark Matter basemap in Dark mode.
-- **Overlays:** Rotated aircraft heading marker (`trackDeg`), origin-to-destination dashed great-circle arc (`#1D4ED8` light / `#60A5FA` dark), and floating monospace telemetry chips (`ALT`, `GS`, `HDG`, `SQUAWK`).
-- **Grounded State:** Clean radar standby card when `isLive === false` showing last known hex status without an active map error.
+- **Micro-Header (`bg-surface-container-low border-b border-surface-variant`):** Left vertical primary accent pill (`w-1.5 h-3 bg-primary rounded-full`) + `TACTICAL RADAR · EN-ROUTE FLIGHT PATH`; right `PROJ: MERCATOR GEO-LAT/LON` (or live coordinates).
+- **Map Style:** Adapts to `html.dark` — OpenFreeMap `positron` basemap in Light mode, OpenFreeMap `dark` basemap in Dark mode.
+- **Top-Left Floating Telemetry HUD Glass Pills (`bg-surface-container-lowest/95 backdrop-blur-md shadow-sm`):** `ALT` (with `bg-secondary-container` dot), `GS`, `HDG`, and `SQK` (with `bg-tertiary-fixed-dim` dot) in `JetBrains Mono` `tabular-nums`.
+- **Bottom-Left Beacon Coordinates Pill:** `BEACON LAT: ... · LON: ...` with pulsing emerald sensor icon.
+- **Bottom-Right Utility Dock:** Zoom in (`+`), Zoom out (`-`), Center flight button, and `ADS-B` layer pill.
+- **Overlays:** Rotated aircraft heading marker (`trackDeg`), origin-to-destination dashed great-circle arc (`#1D4ED8` light / `#60A5FA` dark).
+- **Grounded State:** Clean radar standby card when `isLive === false` showing `Aircraft On Ground or Out of Coverage`.
 
-### C. Live Flight Progress Card (`LiveFlightCard`, `lg:col-span-5`)
-- Displays **Callsign**, **Departure (`ORIGIN_IATA` / `ORIGIN_ICAO`) ───✈─── Arrival (`DEST_IATA` / `DEST_ICAO`)** progress bar (`progressPct%`), local current time, elapsed time, and **ETA**.
-- Monospace telemetry grid (`JetBrains Mono` `tabular-nums`): Altitude (`ft`), Ground Speed (`kts`), Heading (`°`), Vertical Rate (`fpm`), and Squawk.
+### C. Live Flight Progress Card (`LiveFlightCard`)
+- Displays **Callsign**, **Current Time (UTC)**, **Departure (`ORIGIN_IATA` / `ORIGIN_ICAO`) ───✈─── Arrival (`DEST_IATA` / `DEST_ICAO`)** progress bar (`progressPct%`, elapsed/remaining time, great-circle distance), local departure time, and **ETA**.
+- Monospace telemetry 3-cell / 2×2 inset grid (`bg-surface-container-low`, `JetBrains Mono` `tabular-nums`): Altitude (`ft`), Ground Speed (`kts`), Heading / V/S (`°` / `fpm`), and Squawk.
 - Automatically polls `/api/v1/aircraft/[hex]/live` every `15s` while `document.visibilityState === 'visible'`.
 
-### D. Recent Flights Table (`RecentFlightsCard`, `lg:col-span-12`)
-- Compact 5-row modular table (`bg-surface-container-lowest border border-surface-variant rounded-xl`) with columns: `Date`, `Callsign`, `Route` (`DEP → ARR`), and `Duration`.
-- Clean empty state (`No recent flight legs cached yet`) when `recentFlights` is empty.
+### D. Recent Flights Card (`RecentFlightsCard`)
+- Compact modular list/table (`bg-surface-container-lowest border border-surface-variant rounded-xl`) showing up to 5 recent flight legs (`Callsign`, `DEP → ARR`, `Date (UTC)`, `Duration`, and `EN ROUTE` / `LANDED` status) plus a `MLAT / DUAL 1090MHZ NETWORK` footer.
+- Clean empty state (`No recent flight legs cached yet for this airframe.`) when `recentFlights` is empty.
 
 ### E. Dedicated Live Radar Tracker Page (`/live`)
-- Accessible from the unlocked `Live Radar Tracker` sidebar item.
-- Features a hex-focused `SearchBar` (plus quick-try live/example hex chips) that routes directly to `/aircraft/[hex]` or renders live telemetry inline for a selected hex.
+- Accessible from the unlocked `Live Radar Tracker` sidebar item (`bg-surface-container text-primary font-semibold border-l-[3px] border-primary`).
+- **Top Telemetry Strip & Search Control (`bg-surface-container-low border border-surface-variant rounded-xl`):**
+  - Left: ICAO24 hex search input with `Track Hex` CTA, `HEX {activeHex}` badge, quick-try hex chips, and `Full Dossier ({activeHex})` link.
+  - Right: `LIVE · 15S REFRESH` pulsing pill, `1090 MHz ADS-B ACTIVE` pill, and live UTC clock pill (`bg-primary text-on-primary`).
+- **60% / 40% Split-View Workspace (`lg:flex-row` on desktop, stacked on mobile):**
+  - **Left Panel (`lg:w-[60%]`):** Full-height `LiveMiniMap` tactical radar canvas.
+  - **Right Panel (`lg:w-[40%]`):** Vertically stacked `IdentityCard` (compact mode with tail logo + airframe age), `LiveFlightCard` (route progress + ETA + telemetry grid), and `RecentFlightsCard`.

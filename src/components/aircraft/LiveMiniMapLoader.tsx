@@ -26,6 +26,8 @@ interface LiveMiniMapLoaderProps {
   position: LivePosition | null;
   origin: LiveAirportSummary | null;
   destination: LiveAirportSummary | null;
+  className?: string;
+  heightClassName?: string;
 }
 
 export function LiveMiniMapLoader(props: LiveMiniMapLoaderProps) {

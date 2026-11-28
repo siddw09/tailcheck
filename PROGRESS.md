@@ -2,7 +2,8 @@
 
 ## Last Session Handoff
 - **Date:** 2026-11-28
-- **Completed:** **Phase 8: v2 Hardening, Verification & Release (`v2.0.0`)** — **v2 (Feature ii) is complete and verified**:
+- **Completed:** **Phase 8: v2 Hardening, Verification & Release (`v2.0.0`) + Stitch Live Radar UI Sync** — **v2 (Feature ii) is complete and verified**:
+  - Synced `docs/DESIGN.md` and v2 UI (`LiveMiniMap`, `LiveFlightCard`, `IdentityCard`, `RecentFlightsCard`, `SidebarNav`, and `/live`) with the Stitch **Tailcheck.io — Live Radar Tracker** 60/40 split-view design.
   - Audited `next.config.ts` (`images.remotePatterns` including `images.kiwi.com`, security headers, `output: 'standalone'`), zero client-side upstream fetches, zero `dangerouslySetInnerHTML`, and Light/Dark mode contrast.
   - Full verification gate passed: `npm run typecheck`, `npm run lint`, `npm run test` (`56/56` Vitest), `npm run build`, and `npm run test:e2e` (`9/9` Playwright).
 - **Next Action:** Review v2 (`v2.0.0`), run `npm run db:seed:v2` against MongoDB Atlas, and unlock v3 (Phase 9) when ready.

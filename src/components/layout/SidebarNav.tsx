@@ -13,9 +13,10 @@ export function SidebarNav() {
     <nav className="flex flex-col gap-1" aria-label="Primary features">
       <Link
         href="/"
+        aria-current={isLookupRoute ? "page" : undefined}
         className={
           isLookupRoute
-            ? "flex items-center justify-between px-3 py-2 rounded-lg bg-surface-container-high text-primary font-semibold border-l-[3px] border-primary transition-colors"
+            ? "flex items-center justify-between px-3 py-2 rounded-lg bg-surface-container text-primary font-semibold border-l-[3px] border-primary transition-colors"
             : "flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors"
         }
       >
@@ -27,9 +28,10 @@ export function SidebarNav() {
 
       <Link
         href="/live"
+        aria-current={isLiveRoute ? "page" : undefined}
         className={
           isLiveRoute
-            ? "flex items-center justify-between px-3 py-2 rounded-lg bg-surface-container-high text-primary font-semibold border-l-[3px] border-primary transition-colors"
+            ? "flex items-center justify-between px-3 py-2 rounded-lg bg-surface-container text-primary font-semibold border-l-[3px] border-primary transition-colors"
             : "flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors"
         }
       >

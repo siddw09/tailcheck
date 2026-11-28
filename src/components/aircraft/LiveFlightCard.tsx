@@ -11,6 +11,7 @@ interface LiveFlightCardProps {
   isLive: boolean;
   position: LivePosition | null;
   flight: LiveFlightInfo | null;
+  className?: string;
 }
 
 function formatUtcTime(iso: string | null | undefined, tz?: string | null): string {
@@ -34,13 +35,16 @@ export function LiveFlightCard({
   isLive,
   position,
   flight,
+  className = "lg:col-span-5",
 }: LiveFlightCardProps) {
   const nowIso = new Date().toISOString();
 
   return (
-    <section className="lg:col-span-5 rounded-xl bg-surface-container-lowest border border-surface-variant overflow-hidden flex flex-col justify-between">
+    <section
+      className={`${className} rounded-xl bg-surface-container-lowest border border-surface-variant overflow-hidden flex flex-col justify-between`}
+    >
       {/* Header */}
-      <div className="px-4 py-2.5 bg-surface-container-low border-b border-surface-variant flex items-center justify-between">
+      <div className="px-4 py-2 bg-surface-container-low border-b border-surface-variant flex items-center justify-between">
         <span className="font-sans text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant">
           Live Flight Telemetry
         </span>
@@ -57,7 +61,7 @@ export function LiveFlightCard({
       </div>
 
       {isLive && position ? (
-        <div className="p-5 space-y-5 flex-1 flex flex-col justify-between">
+        <div className="p-4 sm:p-5 space-y-4 flex-1 flex flex-col justify-between">
           {/* Callsign & Route Progress */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
@@ -88,10 +92,10 @@ export function LiveFlightCard({
                       <PlaneTakeoff className="w-3 h-3" />
                       <span>DEP</span>
                     </div>
-                    <div className="font-mono text-lg font-semibold text-on-surface tabular-nums">
+                    <div className="font-mono text-lg font-bold text-on-surface tabular-nums">
                       {flight.origin.iata ?? flight.origin.icao}
                     </div>
-                    <div className="text-[11px] text-on-surface-variant truncate max-w-[110px]">
+                    <div className="text-[11px] text-on-surface-variant truncate max-w-[115px]">
                       {flight.origin.city ?? flight.origin.name}
                     </div>
                   </div>
@@ -101,10 +105,10 @@ export function LiveFlightCard({
                       <span>ARR</span>
                       <PlaneLanding className="w-3 h-3" />
                     </div>
-                    <div className="font-mono text-lg font-semibold text-on-surface tabular-nums">
+                    <div className="font-mono text-lg font-bold text-on-surface tabular-nums">
                       {flight.destination.iata ?? flight.destination.icao}
                     </div>
-                    <div className="text-[11px] text-on-surface-variant truncate max-w-[110px]">
+                    <div className="text-[11px] text-on-surface-variant truncate max-w-[115px]">
                       {flight.destination.city ?? flight.destination.name}
                     </div>
                   </div>
@@ -112,7 +116,7 @@ export function LiveFlightCard({
 
                 {/* Progress Bar */}
                 <div className="space-y-1">
-                  <div className="h-2 w-full rounded-full bg-surface-container-high overflow-hidden">
+                  <div className="h-1.5 w-full rounded-full bg-surface-container-high overflow-hidden">
                     <div
                       className="h-full rounded-full bg-primary transition-all duration-500"
                       style={{ width: `${flight.progressPct ?? 50}%` }}
@@ -138,8 +142,8 @@ export function LiveFlightCard({
             )}
           </div>
 
-          {/* Monospace Telemetry Grid */}
-          <div className="grid grid-cols-2 gap-2.5 pt-3 border-t border-surface-variant">
+          {/* Monospace Telemetry Inset Grid */}
+          <div className="grid grid-cols-2 gap-2 pt-3 border-t border-surface-variant">
             <div className="p-2.5 rounded-lg bg-surface-container-low border border-surface-variant">
               <div className="font-mono text-[10px] uppercase tracking-wider text-on-surface-variant">
                 Altitude
