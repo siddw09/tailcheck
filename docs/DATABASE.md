@@ -105,6 +105,30 @@ Caches recent/last flight legs per `icaoHex` with a 15-minute MongoDB TTL index.
 
 ---
 
-## 5. Future Collection Roadmap (v3–v4 — Do Not Create in v2)
-- **v3 (`aircraft_models`):** Master encyclopedia collection keyed by `icaoTypeCode` / `slug` covering commercial airliners (`narrow_body`, `wide_body`, `regional`), `fighter_jet`, `military_transport`, and `helicopter` types, with filterable arrays for `airlines[]` and `airForces[]` plus numeric performance specs (range, cruise speed, wingspan, length, MTOW, capacity) for side-by-side comparison.
+## 5. v3 Collection (Active): `aircraft_models` (`AircraftModel`)
+Master encyclopedia collection keyed by `slug` covering commercial airliners (`narrow_body`, `wide_body`, `regional`), `fighter_jet`, `military_transport`, and `helicopter` types, with filterable arrays for `airlines[]` and `airForces[]` plus numeric performance specs for side-by-side comparison.
+
+| Field | Mongoose Type | Required | Constraints / Notes |
+|---|---|---|---|
+| `slug` | `String` | Yes | Unique lowercase slug (`airbus-a350-900`, `lockheed-martin-f-35a`) |
+| `name` | `String` | Yes | Display model name (`A350-900`, `F-35A Lightning II`) |
+| `manufacturer` | `String` | Yes | e.g., `Airbus`, `Boeing`, `Lockheed Martin`, `HAL` |
+| `icaoTypeCode` | `String` | Yes | Uppercase ICAO type (`A359`, `F35`, `H64`) |
+| `category` | `String` | Yes | Enum: `'commercial' \| 'fighter' \| 'military_support' \| 'helicopter'` |
+| `bodyType` | `String` | Yes | Enum: `'narrow_body' \| 'wide_body' \| 'regional' \| 'supersonic_fighter' \| 'transport' \| 'rotorcraft'` |
+| `airlines` | `[String]` | Yes | Commercial operators (`['Air India', 'Lufthansa']`) |
+| `airForces` | `[String]` | Yes | Military operators (`['USAF', 'IAF', 'RAF']`) |
+| `specs` | Subdocument | Yes | `{ maxSpeedKts, cruiseSpeedKts, rangeNm, serviceCeilingFt, lengthM, wingspanOrRotorM, mtowKg, capacityOrCrew, engines, firstFlightYear }` |
+| `imageUrl` | `String` | No | Optional local/public preview image path |
+
+**Indexes:**
+- `{ slug: 1 }` (`unique: true`)
+- `{ category: 1, bodyType: 1 }`
+- `{ airlines: 1 }`
+- `{ airForces: 1 }`
+- `{ name: "text", manufacturer: "text", icaoTypeCode: "text" }`
+
+---
+
+## 6. Future Collection Roadmap (v4 — Do Not Create in v3)
 - **v4 (`livery_assets`):** Maps `icaoTypeCode` → base `.glb` 3D mesh URL + array of airline livery texture packs (`airlineCode`, `liveryName`, `textureUrl`, `previewUrl`) so any airframe can be rendered in any airline's livery.

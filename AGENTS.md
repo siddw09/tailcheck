@@ -23,7 +23,7 @@ npm run test:e2e     # Playwright E2E suite (playwright test)
 ```
 
 ## Hard Constraints
-1. **v2 Scope Lock:** Build ONLY Feature (i) (Registration & ICAO24 Hex Lookup + airframe detail view + military/country prefix fallback) and Feature (ii) (Live ADS-B Tracking, Mini-Map, Airframe Age, Airline Tail Logo, Recent Flights, and Live Flight Progress/ETA). Do NOT build aircraft directory/comparison (v3) or 3D liveries (v4) yet.
+1. **v3 Scope Lock:** Build Feature (i) (Registration & ICAO24 Hex Lookup + airframe detail view + military/country prefix fallback), Feature (ii) (Live ADS-B Tracking, Mini-Map, Airframe Age, Airline Tail Logo, Recent Flights, and Live Flight Progress/ETA), and Feature (iii) (Universal Aircraft Directory & Side-by-Side Comparison). Do NOT build 3D liveries (v4) yet.
 2. **No Auth:** Publicly accessible; zero login walls, session cookies, or user accounts.
 3. **Server-Side Upstream Proxy:** Never call `hexdb.io`, `planespotters.net`, `adsb.lol`, or `adsbdb.com` from client components. All upstream fetches run in Next.js Route Handlers or Server Actions and cache in MongoDB.
 4. **Photo Attribution:** Every Planespotters.net image MUST render `Photo © {photographer}` linking to the source photo page.

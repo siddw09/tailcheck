@@ -3,9 +3,10 @@
 ## 1. Product Vision & Summary
 **Tailcheck.io** is an open-access, zero-authentication web platform for aviation enthusiasts (avgeeks), planespotters, and researchers. Its long-term vision is a one-stop aviation hub covering **commercial airliners, fighter jets, military aircraft, and all types of helicopters**—combining registration/hex lookups, live flight tracking, aircraft comparisons, and interactive 3D airline liveries in a minimal white modular interface.
 
-**v1–v2 Active Scope:**
+**v1–v3 Active Scope:**
 - **v1 (Feature i — Shipped):** Instant **Registration & ICAO24 Mode-S Hex Lookup** backed by free community aviation APIs, a seeded MongoDB ICAO hex-allocation database for military/unlisted airframes, and a clean modular UI.
-- **v2 (Feature ii — Active):** **Live Aircraft Tracking & Expanded Airframe Dossier** — real-time ADS-B position on an interactive MapLibre mini-map, airframe age, airline tail logo, live flight progress (origin, destination, current time, ETA), and recent/last flights history.
+- **v2 (Feature ii — Shipped):** **Live Aircraft Tracking & Expanded Airframe Dossier** — real-time ADS-B position on an interactive MapLibre mini-map, airframe age, airline tail logo, live flight progress (origin, destination, current time, ETA), and recent/last flights history.
+- **v3 (Feature iii — Active):** **Universal Aircraft Directory & Side-by-Side Comparison** — searchable encyclopedia covering commercial airliners, fighter jets, military aircraft, and helicopters with Airline & Country Air Force filters and same-body / cross-body comparison.
 
 ## 2. Target Audience & Access Model
 - **Primary Users:** Avgeeks, airport planespotters, ADS-B hobbyists, and aviation researchers.
@@ -20,8 +21,7 @@
 5. **MongoDB Read-Through Cache:** Cache found records for 7 days and negative (`not_found`) lookups for 6 hours to keep response times fast and protect free upstream quotas.
 6. **Client-Side Recent Lookups:** Store the visitor's last 6 successful lookups in `localStorage` as clickable quick-access chips.
 
-### Explicit Non-Goals (Out of Scope for v1–v2 — Do NOT Build Yet)
-- Aircraft directory by name, airline/air-force filters, or side-by-side aircraft comparison (planned for **v3**).
+### Explicit Non-Goals (Out of Scope for v1–v3 — Do NOT Build Yet)
 - Interactive 3D aircraft viewer with selectable airline liveries (planned for **v4**).
 - User accounts or login walls.
 
@@ -87,6 +87,21 @@
 - **Given** an aircraft that is currently on the ground or not transmitting ADS-B
 - **When** `GET /api/v1/aircraft/[hex]/live` returns `isLive: false`
 - **Then** the UI cleanly hides the live flight progress bar, shows an `ON GROUND / NO ADS-B` status pill, and preserves static airframe details and recent flights.
+
+### FR-11: Universal Aircraft Directory Search & Category Filtering (v3)
+- **Given** a visitor on `/catalog`
+- **When** they search by aircraft name (e.g. `A350`, `Rafale`, `Apache`) or select a category tab (`All`, `Commercial`, `Fighter Jets`, `Military`, `Helicopters`)
+- **Then** `GET /api/v1/catalog/aircraft` returns matching `aircraft_models` documents sorted deterministically, and the UI updates the grid without full-page reload.
+
+### FR-12: Airline & Country Air Force Filtering (v3)
+- **Given** a visitor on `/catalog`
+- **When** they filter by an airline (e.g. `Air India`, `Lufthansa`) or a country air force (e.g. `USAF`, `IAF`, `RAF`)
+- **Then** only aircraft operated by that airline or air force are returned and rendered.
+
+### FR-13: Same-Body & Cross-Body Side-by-Side Comparison (v3)
+- **Given** two valid aircraft slugs selected on `/compare` or via the `/catalog` `+ Compare` floating bar (e.g., `airbus-a321neo` vs `airbus-a350-900` cross-body, or `dassault-rafale` vs `lockheed-martin-f-35a` same-body)
+- **When** `GET /api/v1/catalog/compare?a={slugA}&b={slugB}` is requested
+- **Then** the server returns both aircraft specs plus numeric percentage deltas for range, cruise speed, max speed, wingspan/rotor diameter, length, MTOW, service ceiling, and capacity/crew, rendered with horizontal cobalt/slate comparison bars.
 
 ## 5. Performance & Reliability Targets (v1)
 - **Cached lookup latency:** `< 200ms` p95.

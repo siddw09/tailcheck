@@ -2,11 +2,8 @@
 
 ## Last Session Handoff
 - **Date:** 2026-11-28
-- **Completed:** **Phase 8: v2 Hardening, Verification & Release (`v2.0.0`) + Stitch Live Radar UI Sync** — **v2 (Feature ii) is complete and verified**:
-  - Synced `docs/DESIGN.md` and v2 UI (`LiveMiniMap`, `LiveFlightCard`, `IdentityCard`, `RecentFlightsCard`, `SidebarNav`, and `/live`) with the Stitch **Tailcheck.io — Live Radar Tracker** 60/40 split-view design.
-  - Audited `next.config.ts` (`images.remotePatterns` including `images.kiwi.com`, security headers, `output: 'standalone'`), zero client-side upstream fetches, zero `dangerouslySetInnerHTML`, and Light/Dark mode contrast.
-  - Full verification gate passed: `npm run typecheck`, `npm run lint`, `npm run test` (`56/56` Vitest), `npm run build`, and `npm run test:e2e` (`9/9` Playwright).
-- **Next Action:** Review v2 (`v2.0.0`), run `npm run db:seed:v2` against MongoDB Atlas, and unlock v3 (Phase 9) when ready.
+- **Completed:** **Phase 9: v3 Spec Unlock** — Unlocked Feature (iii) (Universal Aircraft Directory & Side-by-Side Comparison) in `AGENTS.md`, `docs/PRD.md`, `docs/DATABASE.md`, `docs/API_SPEC.md`, and synced `docs/DESIGN.md` with the Stitch **Search & Compare** screen.
+- **Next Action:** Execute Phase 10 (`AircraftModel` schema, idempotent catalog seed, `catalog-service.ts`, `/api/v1/catalog/aircraft` & `/api/v1/catalog/compare`, and Vitest tests).
 - **Blockers:** None.
 
 ---
@@ -74,12 +71,33 @@
 
 ---
 
-## Future Roadmap (Locked — Do Not Start Until v2 Ships)
+## v3 Vertical-Slice Roadmap (Active Scope — Feature iii)
 
-### v3 — Universal Aircraft Directory & Comparison Engine (Feature iii)
-- [ ] Seed structured catalog covering commercial airliners, fighter jets, military aircraft, and all helicopter types
-- [ ] Build name-based aircraft search with **Airline** and **Country Air Force** filters
-- [ ] Build side-by-side **Aircraft Comparison** view supporting same-body-type and cross-body-type comparisons (e.g., narrow-body vs. wide-body, fighter vs. fighter)
+### Phase 9: v3 Spec Unlock
+- [x] Update `AGENTS.md` to unlock Feature (iii) (keep v4 locked)
+- [x] Promote v3 specs into `docs/PRD.md`, `docs/DATABASE.md`, `docs/API_SPEC.md`, and `docs/DESIGN.md` (synced with Stitch Search & Compare screen)
+- [x] Add Phases 9–12 checklist in `PROGRESS.md`
+
+### Phase 10: v3 Aircraft Catalog Schema, Seed Dataset & API
+- [ ] Create Mongoose 9 model `src/lib/db/models/AircraftModel.ts`
+- [ ] Create idempotent `src/lib/db/seed-aircraft-catalog.ts` covering commercial, fighter, military transport, and helicopter models
+- [ ] Implement `src/lib/aviation/catalog-service.ts` + `GET /api/v1/catalog/aircraft` + `GET /api/v1/catalog/compare`
+- [ ] Write Vitest unit & integration tests and verify `typecheck`, `lint`, `test`
+
+### Phase 11: v3 Directory & Comparison UI + E2E
+- [ ] Unlock `Search & Compare` in `SidebarNav.tsx` (linking to `/catalog`)
+- [ ] Build `/catalog` (`src/app/catalog/page.tsx`) with name search, category tabs, airline/air-force filters, and `+ Compare` bar
+- [ ] Build `/compare` (`src/app/compare/page.tsx`) with dual pickers, presets, and horizontal cobalt/slate comparison bars + % deltas
+- [ ] Write Playwright E2E tests (`e2e/catalog-compare.spec.ts`) and verify all checks pass
+
+### Phase 12: v3 Hardening, Verification & Release
+- [ ] Verify Light/Dark contrast, mobile responsive layout, and MongoDB query indexes
+- [ ] Run full gate: `npm run typecheck && npm run lint && npm run test && npm run build && npm run test:e2e`
+- [ ] Update `PROGRESS.md` and `docs/DECISIONS.md`, commit, and tag `v3.0.0`
+
+---
+
+## Future Roadmap (Locked — Do Not Start Until v3 Ships)
 
 ### v4 — Interactive 3D Aircraft Livery Viewer (Feature iv)
 - [ ] Add lazy-loaded WebGL 3D aircraft viewer (Three.js / React Three Fiber) with CDN-hosted `.glb` airframe meshes

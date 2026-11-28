@@ -140,7 +140,36 @@ Returns real-time ADS-B telemetry, origin/destination route details, elapsed/ETA
 
 ---
 
-## 4. Reserved Future Endpoints (v3–v4 — Do Not Implement in v2)
-- **v3:** `GET /api/v1/catalog/aircraft?q=&category=&airline=&airForce=` — Search & filter commercial, fighter, military, and helicopter catalog.
-- **v3:** `GET /api/v1/catalog/compare?a={slugA}&b={slugB}` — Normalized side-by-side spec delta payload (same or cross body type).
+## 4. v3 Endpoints (Active)
+
+### `GET /api/v1/catalog/aircraft`
+Searches and filters the `aircraft_models` encyclopedia across commercial airliners, fighter jets, military aircraft, and helicopters.
+- **Query Validation (Zod 4):**
+  - `q`: optional search string (matches `name`, `manufacturer`, `icaoTypeCode`)
+  - `category`: optional `'commercial' | 'fighter' | 'military_support' | 'helicopter'`
+  - `bodyType`: optional `'narrow_body' | 'wide_body' | 'regional' | 'supersonic_fighter' | 'transport' | 'rotorcraft'`
+  - `airline`: optional airline name filter
+  - `airForce`: optional air force filter
+  - `page`: optional integer `>= 1` (default `1`, limit `24` per page)
+- **200 OK:**
+  ```json
+  {
+    "status": "ok",
+    "total": 20,
+    "page": 1,
+    "items": [ { "slug": "airbus-a350-900", "name": "A350-900", "manufacturer": "Airbus", "icaoTypeCode": "A359", "category": "commercial", "bodyType": "wide_body", "airlines": ["Air India", "Lufthansa"], "airForces": [], "specs": { "...": "..." } } ],
+    "facets": { "airlines": ["..."], "airForces": ["..."] }
+  }
+  ```
+
+### `GET /api/v1/catalog/compare?a={slugA}&b={slugB}`
+Returns both aircraft models and normalized side-by-side spec comparisons with percentage deltas (supports both same-body-type and cross-body-type pairs).
+- **Query Validation (Zod 4):** `a` and `b` are lowercase slugs matching `/^[a-z0-9-]+$/`.
+- **200 OK:** `{ "status": "ok", "aircraftA": {...}, "aircraftB": {...}, "isCrossBodyType": true, "metrics": [ { "key": "rangeNm", "label": "Range (NM)", "unit": "NM", "valueA": 3700, "valueB": 8100, "pctA": 45.7, "pctB": 100, "deltaPct": 118.9 } ] }`
+- **400 Bad Request:** `{ "status": "invalid_input", "error": "..." }`
+- **404 Not Found:** `{ "status": "not_found", "error": "One or both aircraft models were not found." }`
+
+---
+
+## 5. Reserved Future Endpoints (v4 — Do Not Implement in v3)
 - **v4:** `GET /api/v1/liveries/[icaoTypeCode]` — Base 3D `.glb` mesh manifest + list of available airline livery textures.

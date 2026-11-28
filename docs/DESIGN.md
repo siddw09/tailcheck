@@ -147,8 +147,8 @@ Loaded via `next/font/google` in `src/app/layout.tsx`:
    - **Nav Links** (Active style: `bg-surface-container text-primary font-semibold border-l-[3px] border-primary` with `aria-current="page"`):
      - `Tail & Hex Lookup` (`/`, active on `/` and `/aircraft/*`)
      - `Live Radar Tracker` (`/live`, **unlocked in v2** with emerald live dot `bg-tertiary-fixed-dim`)
-     - `Search & Compare` (`v3` badge — disabled/coming soon in v2)
-     - `3D Livery Viewer` (`v4` badge — disabled/coming soon in v2)
+     - `Search & Compare` (`/catalog` and `/compare`, **unlocked in v3**)
+     - `3D Livery Viewer` (`v4` badge — disabled/coming soon in v3)
    - **Bottom Status Box (`bg-surface-container-low border border-surface-variant rounded-lg p-2.5`):**
      - `OPEN ACCESS · NO LOGIN`
      - `ADS-B LINK: CONNECTED`
@@ -221,3 +221,29 @@ Inside the same `AppShell` (`md:pl-60 pt-14 min-h-screen bg-background`):
 - **60% / 40% Split-View Workspace (`lg:flex-row` on desktop, stacked on mobile):**
   - **Left Panel (`lg:w-[60%]`):** Full-height `LiveMiniMap` tactical radar canvas.
   - **Right Panel (`lg:w-[40%]`):** Vertically stacked `IdentityCard` (compact mode with tail logo + airframe age), `LiveFlightCard` (route progress + ETA + telemetry grid), and `RecentFlightsCard`.
+
+---
+
+## 6. v3 Universal Aircraft Directory & Side-by-Side Comparison UI (Synced with Stitch `Tailcheck.io — Search & Compare Aircraft`)
+
+### A. Directory Page (`/catalog`)
+- **Top Filter & Search Bar (`bg-surface-container-low border-b border-surface-variant`):**
+  - Name search input (`Search aircraft by name, manufacturer, or ICAO type...`)
+  - **Category Filter Pills:** `All`, `Commercial`, `Fighter Jets`, `Military`, `Helicopters` (active pill: `bg-primary-container text-on-primary shadow-sm`; inactive: `bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container`).
+  - **Operator Dropdowns:** `Airline: All Carriers` and `Air Force: Global` selects (`h-9 rounded-lg bg-surface-container-lowest border border-surface-variant`).
+  - **Quick Preset Strip:** `A321neo vs A350-900 (Cross-Body)`, `Rafale vs F-35A (Fighters)`, `Apache vs Chinook (Helicopters)` linking directly to `/compare?a=...&b=...`.
+- **Modular Aircraft Grid (`grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4`):**
+  - Each card (`bg-surface-container-lowest border border-surface-variant rounded-xl p-4`) shows category & body-type badges, ICAO type code (`JetBrains Mono`), manufacturer + model name, key spec summary (`Range`, `Cruise/Max Speed`, `Capacity`), operator tags, and a `+ Compare` / `Selected` toggle button.
+- **Floating Compare Bar (Sticky bottom when 1–2 aircraft are selected):**
+  - Shows selected A vs B chips and `Compare Now →` CTA navigating to `/compare?a={slugA}&b={slugB}`.
+
+### B. Side-by-Side Comparison Page (`/compare?a={slugA}&b={slugB}`)
+- **Top Filter & Quick Preset Bar:** Same Stitch `Presets` strip + category filter context.
+- **Dual Side-by-Side Comparison Header (`grid-cols-1 lg:grid-cols-2 gap-4`):**
+  - **Left Card (Cobalt Indicator):** Top `h-1.5 bg-primary-container` accent bar, searchable aircraft picker (`Select primary aircraft`), category/body-type pill, manufacturer, ICAO type code, and first-flight year.
+  - **Right Card (Slate Indicator):** Top `h-1.5 bg-inverse-surface` accent bar, searchable aircraft picker (`Select secondary aircraft`), category/body-type pill, manufacturer, ICAO type code, and cross-body indicator badge when body types differ.
+- **12-Column Comparison Matrix (`bg-surface-container-lowest border border-surface-variant rounded-xl p-5 space-y-4`):**
+  - Each metric row (`Range (NM)`, `Cruise Speed (KTS)`, `Max Speed (KTS)`, `MTOW (KG)`, `Wingspan / Rotor (M)`, `Length (M)`, `Service Ceiling (FT)`, `Capacity / Crew`):
+    - `md:col-span-3`: Metric label (`font-medium text-on-surface`)
+    - `md:col-span-7`: Dual horizontal bars (`h-2.5 rounded-full bg-surface-container-low`) — top bar in Cobalt (`bg-primary-container`), bottom bar in Slate (`bg-inverse-surface`), each paired with right-aligned `JetBrains Mono` `tabular-nums` value.
+    - `md:col-span-2`: Percentage delta badge (`bg-tertiary-fixed text-on-tertiary-fixed` or `bg-surface-container text-on-surface-variant`, e.g. `+118.9% RANGE`).
