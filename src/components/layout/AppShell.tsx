@@ -1,12 +1,7 @@
 import Link from "next/link";
-import {
-  Crosshair,
-  Radar,
-  ArrowLeftRight,
-  Box,
-  LockOpen,
-} from "lucide-react";
+import { LockOpen } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
+import { SidebarNav } from "./SidebarNav";
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -58,68 +53,7 @@ export function AppShell({ children }: AppShellProps) {
 
       {/* Left Vertical Modular Feature Bar */}
       <aside className="fixed left-0 top-14 h-[calc(100vh-3.5rem)] w-60 bg-surface-container-lowest border-r border-surface-variant z-40 hidden md:flex flex-col justify-between p-2">
-        <nav className="flex flex-col gap-1" aria-label="Primary features">
-          <Link
-            href="/"
-            className="flex items-center justify-between px-3 py-2 rounded-lg bg-surface-container-high text-primary font-semibold border-l-[3px] border-primary transition-colors"
-          >
-            <div className="flex items-center gap-2">
-              <Crosshair className="w-4 h-4 shrink-0" />
-              <span className="text-[13px]">Tail &amp; Hex Lookup</span>
-            </div>
-          </Link>
-
-          <button
-            type="button"
-            disabled
-            aria-disabled="true"
-            title="Planned for v2"
-            className="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant/65 cursor-not-allowed opacity-75 text-left"
-          >
-            <div className="flex items-center gap-2">
-              <Radar className="w-4 h-4 shrink-0" />
-              <span className="text-[13px]">Live Radar Tracker</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim" />
-              <span className="font-mono text-[10px] font-medium uppercase px-1.5 py-0.5 rounded bg-surface-container-low text-on-surface-variant">
-                v2
-              </span>
-            </div>
-          </button>
-
-          <button
-            type="button"
-            disabled
-            aria-disabled="true"
-            title="Planned for v3"
-            className="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant/65 cursor-not-allowed opacity-75 text-left"
-          >
-            <div className="flex items-center gap-2">
-              <ArrowLeftRight className="w-4 h-4 shrink-0" />
-              <span className="text-[13px]">Search &amp; Compare</span>
-            </div>
-            <span className="font-mono text-[10px] font-medium uppercase px-1.5 py-0.5 rounded bg-surface-container-low text-on-surface-variant">
-              v3
-            </span>
-          </button>
-
-          <button
-            type="button"
-            disabled
-            aria-disabled="true"
-            title="Planned for v4"
-            className="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant/65 cursor-not-allowed opacity-75 text-left"
-          >
-            <div className="flex items-center gap-2">
-              <Box className="w-4 h-4 shrink-0" />
-              <span className="text-[13px]">3D Livery Viewer</span>
-            </div>
-            <span className="font-mono text-[10px] font-medium uppercase px-1.5 py-0.5 rounded bg-surface-container-low text-on-surface-variant">
-              v4
-            </span>
-          </button>
-        </nav>
+        <SidebarNav />
 
         <div className="px-2.5 py-2.5 rounded-lg bg-surface-container-low border border-surface-variant flex flex-col gap-1">
           <div className="flex items-center gap-1.5 text-on-surface-variant">

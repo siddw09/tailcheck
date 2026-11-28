@@ -20,6 +20,10 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "cdn.plnspttrs.net",
       },
+      {
+        protocol: "https",
+        hostname: "images.kiwi.com",
+      },
     ],
   },
   async headers() {
