@@ -2,9 +2,9 @@
 
 ## Last Session Handoff
 - **Date:** 2026-11-28
-- **Completed:** **Phase 5: v2 Spec Unlock & Design Sync** — Unlocked Feature (ii) (Live Aircraft Tracking, Mini-Map, Airframe Age, Tail Logo, Recent Flights & Live Flight Progress/ETA) across `AGENTS.md`, `docs/PRD.md`, `docs/DATABASE.md`, `docs/API_SPEC.md`, `docs/DESIGN.md`, `docs/DECISIONS.md`, and `PROGRESS.md`. Checked StitchMCP for new v2 screens (confirmed `Aero Precision Telemetry` tokens are current).
-- **Next Action:** Execute Phase 6 (v2 Data Models, Live ADS-B Adapters & API).
-- **Blockers:** None (local `mongod` is not installed; use MongoDB Atlas or Docker if seeding/testing against live DB).
+- **Completed:** **Phase 6: v2 Data Models, Live ADS-B Adapters & API** — Created `Airport`, `AirlineAsset`, and `FlightHistoryCache` (15-min TTL) Mongoose models + `src/lib/db/seed-v2-data.ts`, `adsblol.ts` + `adsbdb.ts` Zod 4 adapters, `live-service.ts` (Haversine ETA, route enrichment, E2E fixtures), `GET /api/v1/aircraft/[hex]/live` (60 req/min/IP), and Vitest unit/integration tests (`56/56` passing).
+- **Next Action:** Execute Phase 7 (v2 Modular UI: `maplibre-gl` mini-map, live flight progress, tail logo + airframe age, recent flights, `/live` page, and Playwright E2E tests).
+- **Blockers:** None.
 
 ---
 
@@ -52,11 +52,11 @@
 - [x] Check StitchMCP for v2 screens and sync Light/Dark specs in `docs/DESIGN.md`
 
 ### Phase 6: v2 Data Models, Live ADS-B Adapters & API
-- [ ] Create Mongoose 9 models: `Airport`, `AirlineAsset`, `FlightHistoryCache` (15-min TTL)
-- [ ] Create and run idempotent `src/lib/db/seed-v2-data.ts`
-- [ ] Implement server-only Zod 4 adapters: `adsblol.ts` and `adsbdb.ts`
-- [ ] Implement `src/lib/aviation/live-service.ts` and `GET /api/v1/aircraft/[hex]/live` (60 req/min/IP)
-- [ ] Write Vitest unit & integration tests and verify `typecheck`, `lint`, `test`
+- [x] Create Mongoose 9 models: `Airport`, `AirlineAsset`, `FlightHistoryCache` (15-min TTL)
+- [x] Create and run idempotent `src/lib/db/seed-v2-data.ts`
+- [x] Implement server-only Zod 4 adapters: `adsblol.ts` and `adsbdb.ts`
+- [x] Implement `src/lib/aviation/live-service.ts` and `GET /api/v1/aircraft/[hex]/live` (60 req/min/IP)
+- [x] Write Vitest unit & integration tests and verify `typecheck`, `lint`, `test`
 
 ### Phase 7: v2 Modular UI (Mini-Map, Flight Dossier & E2E)
 - [ ] Install `maplibre-gl` and unlock `Live Radar Tracker` (`/live`) in sidebar
