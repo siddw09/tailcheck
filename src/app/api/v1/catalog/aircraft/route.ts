@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { checkRateLimit, extractClientIp } from "@/lib/rate-limit";
 import { searchCatalog } from "@/lib/aviation/catalog-service";
 
 const CatalogQuerySchema = z.object({
@@ -36,11 +36,8 @@ const CatalogQuerySchema = z.object({
 });
 
 export async function GET(request: NextRequest) {
-  const ip = getClientIp(request);
-  const rate = checkRateLimit(`catalog:${ip}`, {
-    maxRequests: 60,
-    windowMs: 60_000,
-  });
+  const ip = extractClientIp(request.headers);
+  const rate = checkRateLimit(`catalog:${ip}`, 60);
 
   if (!rate.allowed) {
     return NextResponse.json(
@@ -50,7 +47,7 @@ export async function GET(request: NextRequest) {
       },
       {
         status: 429,
-        headers: { "Retry-After": String(rate.retryAfterSeconds) },
+        headers: { "Retry-After": String(Math.ceil(rate.resetMs / 1000)) },
       }
     );
   }

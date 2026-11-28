@@ -2,8 +2,8 @@
 
 ## Last Session Handoff
 - **Date:** 2026-11-28
-- **Completed:** **Phase 9: v3 Spec Unlock** — Unlocked Feature (iii) (Universal Aircraft Directory & Side-by-Side Comparison) in `AGENTS.md`, `docs/PRD.md`, `docs/DATABASE.md`, `docs/API_SPEC.md`, and synced `docs/DESIGN.md` with the Stitch **Search & Compare** screen.
-- **Next Action:** Execute Phase 10 (`AircraftModel` schema, idempotent catalog seed, `catalog-service.ts`, `/api/v1/catalog/aircraft` & `/api/v1/catalog/compare`, and Vitest tests).
+- **Completed:** **Phase 10: v3 Aircraft Catalog Schema, Seed Dataset & API** — Created `AircraftModel` Mongoose schema, idempotent `seed-aircraft-catalog.ts` (21 commercial, fighter, military transport, and helicopter models), `catalog-service.ts`, `GET /api/v1/catalog/aircraft`, `GET /api/v1/catalog/compare`, and Vitest unit tests.
+- **Next Action:** Execute Phase 11 (Unlock `Search & Compare` in sidebar, build `/catalog` & `/compare` UI synced with Stitch, and add Playwright E2E tests).
 - **Blockers:** None.
 
 ---
@@ -79,10 +79,10 @@
 - [x] Add Phases 9–12 checklist in `PROGRESS.md`
 
 ### Phase 10: v3 Aircraft Catalog Schema, Seed Dataset & API
-- [ ] Create Mongoose 9 model `src/lib/db/models/AircraftModel.ts`
-- [ ] Create idempotent `src/lib/db/seed-aircraft-catalog.ts` covering commercial, fighter, military transport, and helicopter models
-- [ ] Implement `src/lib/aviation/catalog-service.ts` + `GET /api/v1/catalog/aircraft` + `GET /api/v1/catalog/compare`
-- [ ] Write Vitest unit & integration tests and verify `typecheck`, `lint`, `test`
+- [x] Create Mongoose 9 model `src/lib/db/models/AircraftModel.ts`
+- [x] Create idempotent `src/lib/db/seed-aircraft-catalog.ts` covering commercial, fighter, military transport, and helicopter models
+- [x] Implement `src/lib/aviation/catalog-service.ts` + `GET /api/v1/catalog/aircraft` + `GET /api/v1/catalog/compare`
+- [x] Write Vitest unit & integration tests and verify `typecheck`, `lint`, `test`
 
 ### Phase 11: v3 Directory & Comparison UI + E2E
 - [ ] Unlock `Search & Compare` in `SidebarNav.tsx` (linking to `/catalog`)
