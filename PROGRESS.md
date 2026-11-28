@@ -107,8 +107,8 @@
 - [x] Add Phases 13–16 checklist in `PROGRESS.md`
 
 ### Phase 14: v4 Livery Asset Schema, Seed & API
-- [ ] Create `src/lib/db/models/LiveryAsset.ts` and idempotent `src/lib/db/seed-liveries.ts`
-- [ ] Build `GET /api/v1/liveries` and `GET /api/v1/liveries/[modelSlug]` with Zod 4 validation and Vitest tests
+- [x] Create `src/lib/db/models/LiveryAsset.ts` and idempotent `src/lib/db/seed-liveries.ts`
+- [x] Build `GET /api/v1/liveries` and `GET /api/v1/liveries/[modelSlug]` with Zod 4 validation and Vitest tests
 
 ### Phase 15: v4 3D Studio Viewport & Livery Switcher UI
 - [ ] Install `three`, `@types/three`, `@react-three/fiber`, `@react-three/drei` and unlock `3D Livery Viewer` in `SidebarNav.tsx`
