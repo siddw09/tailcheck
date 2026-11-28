@@ -81,8 +81,66 @@ Resolves an ICAO24 hex code (6 hex chars) or tail registration number to normali
 
 ---
 
-## 3. Reserved Future Endpoints (v2–v4 — Do Not Implement in v1)
-- **v2:** `GET /api/v1/aircraft/[hex]/live` — Live ADS-B coordinates, altitude, speed, heading, current route (departure → destination, elapsed time, ETA), and recent flight legs.
+## 3. v2 Endpoints & Upstream Adapters (Active)
+
+### `GET /api/v1/aircraft/[hex]/live`
+Returns real-time ADS-B telemetry, origin/destination route details, elapsed/ETA calculation, airline tail logo, airframe age, and recent flights for a valid 6-character ICAO24 hex code.
+- **Rate Limit:** 60 req/min/IP sliding window (`HTTP 429` `{ "status": "rate_limited", "error": "..." }`).
+- **Path Validation (Zod 4):** `hex` trimmed, uppercased, optional `0x` stripped, must match `/^[0-9A-F]{6}$/` (`HTTP 400` on invalid hex).
+- **200 OK (Airborne):**
+```json
+{
+  "status": "ok",
+  "icaoHex": "4010EE",
+  "isLive": true,
+  "checkedAt": "2026-11-28T15:00:00.000Z",
+  "airframe": {
+    "yearBuilt": 2018,
+    "airframeAgeYears": 8,
+    "operatorCode": "EZY",
+    "operatorName": "easyJet Airline",
+    "tailLogoUrl": "https://..."
+  },
+  "position": {
+    "lat": 51.47,
+    "lon": -0.4543,
+    "altFt": 36000,
+    "groundSpeedKts": 452,
+    "trackDeg": 248,
+    "verticalRateFpm": 0,
+    "squawk": "4211"
+  },
+  "flight": {
+    "callsign": "EZY123",
+    "origin": { "icao": "EGLL", "iata": "LHR", "name": "London Heathrow", "city": "London", "lat": 51.4775, "lon": -0.4614, "timezone": "Europe/London" },
+    "destination": { "icao": "KJFK", "iata": "JFK", "name": "John F. Kennedy Intl", "city": "New York", "lat": 40.6398, "lon": -73.7789, "timezone": "America/New_York" },
+    "departureUtc": "2026-11-28T12:00:00.000Z",
+    "etaUtc": "2026-11-28T19:15:00.000Z",
+    "progressPct": 42
+  },
+  "recentFlights": [
+    {
+      "callsign": "EZY122",
+      "originIcao": "LEPA",
+      "originIata": "PMI",
+      "destinationIcao": "EGLL",
+      "destinationIata": "LHR",
+      "departureUtc": "2026-11-28T07:30:00.000Z",
+      "arrivalUtc": "2026-11-28T09:50:00.000Z",
+      "durationMinutes": 140
+    }
+  ]
+}
+```
+- **200 OK (Grounded / Not Transmitting):** `isLive: false`, `position: null`, `flight: null`, with `airframe` and `recentFlights` still populated when available.
+
+### v2 Upstream Adapters (Server-Only, 5s Timeout, `User-Agent: Tailcheck.io/1.0`)
+1. **adsb.lol:** `GET https://api.adsb.lol/v2/hex/{hex}` — Live ADS-B state vector (`ac[0]`: `lat`, `lon`, `alt_baro`, `gs`, `track`, `baro_rate`, `squawk`, `flight`, `year`).
+2. **adsbdb.com:** `GET https://api.adsbdb.com/v0/callsign/{callsign}` — Callsign → `origin` & `destination` ICAO/IATA airport metadata.
+
+---
+
+## 4. Reserved Future Endpoints (v3–v4 — Do Not Implement in v2)
 - **v3:** `GET /api/v1/catalog/aircraft?q=&category=&airline=&airForce=` — Search & filter commercial, fighter, military, and helicopter catalog.
 - **v3:** `GET /api/v1/catalog/compare?a={slugA}&b={slugB}` — Normalized side-by-side spec delta payload (same or cross body type).
 - **v4:** `GET /api/v1/liveries/[icaoTypeCode]` — Base 3D `.glb` mesh manifest + list of available airline livery textures.

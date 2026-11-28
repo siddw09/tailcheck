@@ -3,7 +3,9 @@
 ## 1. Product Vision & Summary
 **Tailcheck.io** is an open-access, zero-authentication web platform for aviation enthusiasts (avgeeks), planespotters, and researchers. Its long-term vision is a one-stop aviation hub covering **commercial airliners, fighter jets, military aircraft, and all types of helicopters**—combining registration/hex lookups, live flight tracking, aircraft comparisons, and interactive 3D airline liveries in a minimal white modular interface.
 
-**v1 builds and ships strictly Feature (i):** instant **Registration & ICAO24 Mode-S Hex Lookup** backed by 100% free community aviation APIs, a seeded MongoDB ICAO hex-allocation database for military/unlisted airframes, and a clean white Bento UI.
+**v1–v2 Active Scope:**
+- **v1 (Feature i — Shipped):** Instant **Registration & ICAO24 Mode-S Hex Lookup** backed by free community aviation APIs, a seeded MongoDB ICAO hex-allocation database for military/unlisted airframes, and a clean modular UI.
+- **v2 (Feature ii — Active):** **Live Aircraft Tracking & Expanded Airframe Dossier** — real-time ADS-B position on an interactive MapLibre mini-map, airframe age, airline tail logo, live flight progress (origin, destination, current time, ETA), and recent/last flights history.
 
 ## 2. Target Audience & Access Model
 - **Primary Users:** Avgeeks, airport planespotters, ADS-B hobbyists, and aviation researchers.
@@ -18,11 +20,10 @@
 5. **MongoDB Read-Through Cache:** Cache found records for 7 days and negative (`not_found`) lookups for 6 hours to keep response times fast and protect free upstream quotas.
 6. **Client-Side Recent Lookups:** Store the visitor's last 6 successful lookups in `localStorage` as clickable quick-access chips.
 
-### Explicit Non-Goals (Out of Scope for v1 — Do NOT Build Yet)
-- Live ADS-B flight tracking, mini-map, or current/last flight telemetry (planned for **v2**).
+### Explicit Non-Goals (Out of Scope for v1–v2 — Do NOT Build Yet)
 - Aircraft directory by name, airline/air-force filters, or side-by-side aircraft comparison (planned for **v3**).
 - Interactive 3D aircraft viewer with selectable airline liveries (planned for **v4**).
-- User accounts, login walls, or dark-mode theme toggle.
+- User accounts or login walls.
 
 ---
 
@@ -66,6 +67,26 @@
 - **Given** a visitor opens `/`
 - **When** the home page renders
 - **Then** 4 clickable sample chips are visible (commercial narrow-body, wide-body hex, US military hex, India registry hex), plus up to 6 `localStorage` recent lookups with a `Clear` button.
+
+### FR-7: Live ADS-B Tracking & Mini-Map (v2)
+- **Given** a valid 6-character ICAO24 hex code of an airborne aircraft
+- **When** `/aircraft/[query]` or `/live` renders and polls `GET /api/v1/aircraft/[hex]/live`
+- **Then** the UI renders the MapLibre mini-map centered on the aircraft's coordinates with its heading icon, displays live altitude, ground speed, heading, and squawk in `JetBrains Mono`, and refreshes telemetry every 15 seconds while the tab is visible.
+
+### FR-8: Live Route Progress, Current Time & ETA (v2)
+- **Given** `adsbdb.com` resolves a callsign to origin and destination airports present in `airports`
+- **When** the aircraft is airborne
+- **Then** the Live Flight Card displays the departure airport, destination airport, great-circle route arc on the mini-map, progress percentage bar, local current time, elapsed time, and calculated ETA.
+
+### FR-9: Airframe Age, Airline Tail Logo & Recent Flights (v2)
+- **Given** an aircraft with `yearBuilt` or `operatorCode` metadata and/or cached flight legs
+- **When** `/aircraft/[query]` renders
+- **Then** `IdentityCard` displays the computed airframe age (`Built {year} · {age} yrs`) and airline tail logo, and `RecentFlightsCard` displays up to 5 recent flight legs (or a clean empty state).
+
+### FR-10: Grounded / Offline Fallback (v2)
+- **Given** an aircraft that is currently on the ground or not transmitting ADS-B
+- **When** `GET /api/v1/aircraft/[hex]/live` returns `isLive: false`
+- **Then** the UI cleanly hides the live flight progress bar, shows an `ON GROUND / NO ADS-B` status pill, and preserves static airframe details and recent flights.
 
 ## 5. Performance & Reliability Targets (v1)
 - **Cached lookup latency:** `< 200ms` p95.

@@ -30,10 +30,16 @@
 - **Decision:** CSS-first Tailwind v4 `@theme` with a white (`#FFFFFF`) canvas, slate borders (`#E2E8F0`), single cobalt accent (`#1D4ED8`), and `JetBrains Mono` for aviation codes.
 - **Rejected:** Dark-mode radar UI or MUI v9 (heavier runtime, Emotion overhead).
 
-### ADR-006: Phased Roadmap Isolation (Strict v1 Lock + Extension Seams)
-- **Decision:** Document v2 (Live Tracking + Mini-Map), v3 (Universal Aircraft Directory + Side-by-Side Comparison), and v4 (3D Livery Viewer) as locked roadmap sections with data/route extension seams (`icaoHex`, `icaoTypeCode`, `operatorCode`, `output: 'standalone'`), while forbidding implementation of v2–v4 code during v1.
-- **Rejected:** Pre-creating empty v2–v4 collections, routes, or Three.js dependencies in v1.
-- **Why:** Prevents scope creep, keeps v1 bundle size and cold starts fast on Vercel, and avoids schema rot before v1 ships.
+### ADR-006: Phased Roadmap Isolation (Strict Scope Locks + Extension Seams)
+- **Decision:** Document v2 (Live Tracking + Mini-Map), v3 (Universal Aircraft Directory + Side-by-Side Comparison), and v4 (3D Livery Viewer) as sequential milestones with data/route extension seams (`icaoHex`, `icaoTypeCode`, `operatorCode`, `output: 'standalone'`), unlocking one version at a time.
+- **Rejected:** Implementing v3/v4 ahead of schedule.
+- **Why:** Prevents scope creep, keeps bundle size and cold starts fast on Vercel, and ensures each version is fully tested and tagged before moving on.
+
+### ADR-007: v2 Live ADS-B Stack (`adsb.lol` + `adsbdb.com` + `OurAirports` + `maplibre-gl`)
+- **Decision:** Use `api.adsb.lol/v2/hex/{hex}` for live ADS-B telemetry, `api.adsbdb.com/v0/callsign/{callsign}` for route enrichment, a seeded MongoDB `airports` collection (OurAirports) for coordinates/timezones, and `maplibre-gl` (`next/dynamic` `ssr: false`) for the interactive mini-map.
+- **Rejected:** Paid ADS-B APIs and SSR-bundled map libraries (Leaflet/Mapbox GL requiring paid tokens).
+- **Why:** `adsb.lol` and `adsbdb.com` are free, unauthenticated community APIs; MapLibre GL JS works cleanly with free Carto Positron/Dark-Matter raster/vector styles and supports both Light and Dark themes without API keys.
+- **Gotcha:** Always wrap `maplibre-gl` in `'use client'` + `next/dynamic(..., { ssr: false })` and pause 15s polling when `document.hidden` is true.
 
 ---
 

@@ -57,7 +57,54 @@ Must be **idempotent** (`bulkWrite` with `updateOne` + `upsert: true` keyed on `
 
 ---
 
-## 4. Future Collection Roadmap (v2–v4 — Do Not Create in v1)
-- **v2 (`flight_history_caches` & `airline_assets`):** Cache recent flights per `icaoHex` (departure, destination, timestamps, ETA) and map `operatorCode` to airline tail logos and fleet metadata (including airframe age / delivery year).
+## 4. v2 Collections (Active)
+
+### Collection 3 (v2): `airports` (`Airport`)
+Seeded reference table from OurAirports for instant ICAO/IATA → coordinates, city, country, and timezone resolution.
+
+| Field | Mongoose Type | Required | Constraints / Notes |
+|---|---|---|---|
+| `icao` | `String` | Yes | Unique uppercase 4-char ICAO code (`KJFK`, `EGLL`, `VIDP`) |
+| `iata` | `String` | No | Uppercase 3-char IATA code (`JFK`, `LHR`, `DEL`) |
+| `name` | `String` | Yes | Airport name |
+| `city` | `String` | No | Municipality / city |
+| `country` | `String` | Yes | ISO 3166-1 alpha-2 or country name |
+| `lat` | `Number` | Yes | Latitude in decimal degrees |
+| `lon` | `Number` | Yes | Longitude in decimal degrees |
+| `timezone` | `String` | No | IANA timezone (e.g., `America/New_York`, `Asia/Kolkata`) |
+
+**Indexes:**
+- `{ icao: 1 }` (`unique: true`)
+- `{ iata: 1 }` (`sparse: true`)
+
+### Collection 4 (v2): `airline_assets` (`AirlineAsset`)
+Maps ICAO 3-letter operator codes to airline display names and tail logo assets.
+
+| Field | Mongoose Type | Required | Constraints / Notes |
+|---|---|---|---|
+| `operatorCode` | `String` | Yes | Unique uppercase ICAO 3-letter code (`AIC`, `EZY`, `BAW`) |
+| `name` | `String` | Yes | Official airline / operator name |
+| `tailLogoUrl` | `String` | No | Public SVG/PNG tail logo URL |
+
+**Indexes:**
+- `{ operatorCode: 1 }` (`unique: true`)
+
+### Collection 5 (v2): `flight_history_caches` (`FlightHistoryCache`)
+Caches recent/last flight legs per `icaoHex` with a 15-minute MongoDB TTL index.
+
+| Field | Mongoose Type | Required | Constraints / Notes |
+|---|---|---|---|
+| `icaoHex` | `String` | Yes | Unique uppercase 6-char hex (`^[0-9A-F]{6}$`) |
+| `flights` | `Array` | Yes | `[{ callsign, originIcao, originIata, originName, destinationIcao, destinationIata, destinationName, departureUtc, arrivalUtc, durationMinutes }]` |
+| `expiresAt` | `Date` | Yes | `now + 15 minutes` |
+| `createdAt` / `updatedAt` | `Date` | Auto | `timestamps: true` |
+
+**Indexes:**
+- `{ icaoHex: 1 }` (`unique: true`)
+- `{ expiresAt: 1 }` with `{ expireAfterSeconds: 0 }` (TTL index)
+
+---
+
+## 5. Future Collection Roadmap (v3–v4 — Do Not Create in v2)
 - **v3 (`aircraft_models`):** Master encyclopedia collection keyed by `icaoTypeCode` / `slug` covering commercial airliners (`narrow_body`, `wide_body`, `regional`), `fighter_jet`, `military_transport`, and `helicopter` types, with filterable arrays for `airlines[]` and `airForces[]` plus numeric performance specs (range, cruise speed, wingspan, length, MTOW, capacity) for side-by-side comparison.
 - **v4 (`livery_assets`):** Maps `icaoTypeCode` → base `.glb` 3D mesh URL + array of airline livery texture packs (`airlineCode`, `liveryName`, `textureUrl`, `previewUrl`) so any airframe can be rendered in any airline's livery.

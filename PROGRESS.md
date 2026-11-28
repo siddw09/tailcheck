@@ -1,16 +1,10 @@
 # Tailcheck.io — Build Progress
 
 ## Last Session Handoff
-- **Date:** 2026-11-25
-- **Completed:** **Phase 4: Hardening & Vercel Deployment Prep** — **v1 (Feature i) is complete and verified**:
-  - Audited and verified IP sliding-window rate limiting (`30 req/min/IP`, `HTTP 429` `{ status: "rate_limited", error: "..." }`) in `src/app/api/v1/aircraft/lookup/route.ts` and `src/lib/rate-limit.ts`.
-  - Audited security headers (`X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`) in `next.config.ts` and `src/proxy.ts`, `output: 'standalone'`, and `images.remotePatterns` (`t.planespotters.net`, `cdn.planespotters.net`).
-  - Eliminated `dangerouslySetInnerHTML` from `src/app/layout.tsx` by moving theme initialization to `public/theme-init.js` via `next/script` (`strategy="beforeInteractive"`).
-  - Extended `src/lib/env.ts` and `.env.example` with `NEXT_PUBLIC_APP_URL` and `UPSTREAM_TIMEOUT_MS` (default `5000`ms), wired into `hexdb.ts` and `planespotters.ts`.
-  - Fixed 375px mobile horizontal overflow on `/` eyebrow badge and added Playwright E2E assertions for security headers, Light/Dark toggle, and mobile responsiveness.
-  - Full verification gate passed: `npm run typecheck`, `npm run lint`, `npm run test` (`43/43` Vitest), `npm run build`, and `npm run test:e2e` (`6/6` Playwright).
-- **Next Action:** Deploy to Vercel with production `MONGODB_URI`, run `npm run db:seed` against Atlas, and execute the post-deploy verification checklist.
-- **Blockers:** None.
+- **Date:** 2026-11-28
+- **Completed:** **Phase 5: v2 Spec Unlock & Design Sync** — Unlocked Feature (ii) (Live Aircraft Tracking, Mini-Map, Airframe Age, Tail Logo, Recent Flights & Live Flight Progress/ETA) across `AGENTS.md`, `docs/PRD.md`, `docs/DATABASE.md`, `docs/API_SPEC.md`, `docs/DESIGN.md`, `docs/DECISIONS.md`, and `PROGRESS.md`. Checked StitchMCP for new v2 screens (confirmed `Aero Precision Telemetry` tokens are current).
+- **Next Action:** Execute Phase 6 (v2 Data Models, Live ADS-B Adapters & API).
+- **Blockers:** None (local `mongod` is not installed; use MongoDB Atlas or Docker if seeding/testing against live DB).
 
 ---
 
@@ -50,12 +44,34 @@
 
 ---
 
-## Future Roadmap (Locked — Do Not Start Until v1 Ships)
+## v2 Vertical-Slice Roadmap (Active Scope — Feature ii)
 
-### v2 — Live Tracking & Full Airframe Dossier (Feature ii)
-- [ ] Integrate live ADS-B position feed by ICAO24 hex (`adsb.lol` / OpenSky) + route enrichment (`adsbdb.com`)
-- [ ] Add interactive mini-map component showing live aircraft position, altitude, speed, and heading
-- [ ] Enrich detail view with airframe age, airline tail logo, last/recent flights log, and live flight progress (origin, destination, current time, ETA)
+### Phase 5: v2 Spec Unlock & Design Sync
+- [x] Update `AGENTS.md` to unlock Feature (ii) (keep v3 & v4 locked)
+- [x] Promote v2 specs into `docs/PRD.md`, `docs/DATABASE.md`, `docs/API_SPEC.md`, `docs/DESIGN.md`, and `docs/DECISIONS.md`
+- [x] Check StitchMCP for v2 screens and sync Light/Dark specs in `docs/DESIGN.md`
+
+### Phase 6: v2 Data Models, Live ADS-B Adapters & API
+- [ ] Create Mongoose 9 models: `Airport`, `AirlineAsset`, `FlightHistoryCache` (15-min TTL)
+- [ ] Create and run idempotent `src/lib/db/seed-v2-data.ts`
+- [ ] Implement server-only Zod 4 adapters: `adsblol.ts` and `adsbdb.ts`
+- [ ] Implement `src/lib/aviation/live-service.ts` and `GET /api/v1/aircraft/[hex]/live` (60 req/min/IP)
+- [ ] Write Vitest unit & integration tests and verify `typecheck`, `lint`, `test`
+
+### Phase 7: v2 Modular UI (Mini-Map, Flight Dossier & E2E)
+- [ ] Install `maplibre-gl` and unlock `Live Radar Tracker` (`/live`) in sidebar
+- [ ] Build `LiveMiniMap.tsx` (`ssr: false`), `LiveFlightCard.tsx`, `RecentFlightsCard.tsx`, and upgrade `IdentityCard` (airframe age + tail logo)
+- [ ] Wire 15s visibility-aware polling on `/aircraft/[query]` and build `/live` page
+- [ ] Write Playwright E2E tests (`e2e/live-tracking.spec.ts`) and verify all checks pass
+
+### Phase 8: v2 Hardening, Verification & Release
+- [ ] Audit `next.config.ts`, Light/Dark contrast, mobile responsiveness, and zero client-side upstream fetches
+- [ ] Run full gate: `npm run typecheck && npm run lint && npm run test && npm run build && npm run test:e2e`
+- [ ] Update `PROGRESS.md` and `docs/DECISIONS.md`, commit, and tag `v2.0.0`
+
+---
+
+## Future Roadmap (Locked — Do Not Start Until v2 Ships)
 
 ### v3 — Universal Aircraft Directory & Comparison Engine (Feature iii)
 - [ ] Seed structured catalog covering commercial airliners, fighter jets, military aircraft, and all helicopter types
