@@ -28,7 +28,7 @@ export function ThemeToggle() {
   );
 
   function toggleTheme() {
-    const nextDark = !isDark;
+    const nextDark = !document.documentElement.classList.contains("dark");
     document.documentElement.classList.toggle("dark", nextDark);
     try {
       localStorage.setItem("tailcheck_theme", nextDark ? "dark" : "light");

@@ -27,15 +27,20 @@
   --color-on-primary: #FFFFFF;
   --color-primary-container: #1E3A8A;
   --color-on-primary-container: #90A8FF;
+  --color-primary-fixed: #DCE1FF;
+  --color-on-primary-fixed: #00164E;
   --color-secondary: #006591;
   --color-on-secondary: #FFFFFF;
   --color-secondary-container: #39B8FD;
   --color-on-secondary-container: #004666;
+  --color-inverse-surface: #283044;
 
   /* Live / Status Beacons (Emerald) */
   --color-tertiary: #00311F;
   --color-tertiary-container: #004A31;
   --color-on-tertiary-container: #27C38A;
+  --color-tertiary-fixed: #6FFBBE;
+  --color-on-tertiary-fixed: #002113;
   --color-tertiary-fixed-dim: #4EDEA3;
 
   /* Semantic: Military & Error */
@@ -58,7 +63,8 @@
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-.dark {
+html.dark {
+  color-scheme: dark;
   --color-background: #0B1120;
   --color-surface: #0B1120;
   --color-surface-container-lowest: #0F172A;
@@ -78,11 +84,16 @@
   --color-on-primary: #0B1120;
   --color-primary-container: #2563EB;
   --color-on-primary-container: #DBEAFE;
+  --color-primary-fixed: #1E3A8A;
+  --color-on-primary-fixed: #DBEAFE;
   --color-secondary: #38BDF8;
   --color-secondary-container: #0284C7;
+  --color-inverse-surface: #64748B;
 
   --color-tertiary-container: #34D399;
   --color-on-tertiary-container: #10B981;
+  --color-tertiary-fixed: #064E3B;
+  --color-on-tertiary-fixed: #6EE7B7;
   --color-tertiary-fixed-dim: #34D399;
 
   --color-mil-bg: #451A03;

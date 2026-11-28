@@ -105,7 +105,14 @@ export function LiveMiniMap({
     mapRef.current = map;
     markerRef.current = marker;
 
+    const handleThemeChange = () => {
+      const darkNow = document.documentElement.classList.contains("dark");
+      map.setStyle(getBasemapStyleUrl(darkNow));
+    };
+    window.addEventListener("tailcheck-theme-change", handleThemeChange);
+
     return () => {
+      window.removeEventListener("tailcheck-theme-change", handleThemeChange);
       marker.remove();
       map.remove();
       mapRef.current = null;
