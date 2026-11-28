@@ -2,8 +2,8 @@
 
 ## Last Session Handoff
 - **Date:** 2026-11-28
-- **Completed:** **Phase 6: v2 Data Models, Live ADS-B Adapters & API** — Created `Airport`, `AirlineAsset`, and `FlightHistoryCache` (15-min TTL) Mongoose models + `src/lib/db/seed-v2-data.ts`, `adsblol.ts` + `adsbdb.ts` Zod 4 adapters, `live-service.ts` (Haversine ETA, route enrichment, E2E fixtures), `GET /api/v1/aircraft/[hex]/live` (60 req/min/IP), and Vitest unit/integration tests (`56/56` passing).
-- **Next Action:** Execute Phase 7 (v2 Modular UI: `maplibre-gl` mini-map, live flight progress, tail logo + airframe age, recent flights, `/live` page, and Playwright E2E tests).
+- **Completed:** **Phase 7: v2 Modular UI & E2E Tests** — Installed `maplibre-gl`, unlocked `Live Radar Tracker` (`/live`) in `SidebarNav`, built `LiveMiniMap.tsx` (`ssr: false` via `LiveMiniMapLoader`), `LiveFlightCard.tsx`, `RecentFlightsCard.tsx`, upgraded `IdentityCard.tsx` (airframe age + airline tail logo + live status pill), wired 15s visibility-aware polling via `AircraftLiveDossier`, and verified `9/9` Playwright E2E tests (`e2e/live-tracking.spec.ts` + v1 suite).
+- **Next Action:** Execute Phase 8 (v2 Hardening, full build + test gate, and tag `v2.0.0`).
 - **Blockers:** None.
 
 ---
@@ -59,10 +59,10 @@
 - [x] Write Vitest unit & integration tests and verify `typecheck`, `lint`, `test`
 
 ### Phase 7: v2 Modular UI (Mini-Map, Flight Dossier & E2E)
-- [ ] Install `maplibre-gl` and unlock `Live Radar Tracker` (`/live`) in sidebar
-- [ ] Build `LiveMiniMap.tsx` (`ssr: false`), `LiveFlightCard.tsx`, `RecentFlightsCard.tsx`, and upgrade `IdentityCard` (airframe age + tail logo)
-- [ ] Wire 15s visibility-aware polling on `/aircraft/[query]` and build `/live` page
-- [ ] Write Playwright E2E tests (`e2e/live-tracking.spec.ts`) and verify all checks pass
+- [x] Install `maplibre-gl` and unlock `Live Radar Tracker` (`/live`) in sidebar
+- [x] Build `LiveMiniMap.tsx` (`ssr: false`), `LiveFlightCard.tsx`, `RecentFlightsCard.tsx`, and upgrade `IdentityCard` (airframe age + tail logo)
+- [x] Wire 15s visibility-aware polling on `/aircraft/[query]` and build `/live` page
+- [x] Write Playwright E2E tests (`e2e/live-tracking.spec.ts`) and verify all checks pass
 
 ### Phase 8: v2 Hardening, Verification & Release
 - [ ] Audit `next.config.ts`, Light/Dark contrast, mobile responsiveness, and zero client-side upstream fetches
