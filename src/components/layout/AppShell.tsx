@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LockOpen } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 import { SidebarNav } from "./SidebarNav";
+import { AppLogo } from "@/components/ui/AppLogo";
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -14,21 +15,7 @@ export function AppShell({ children }: AppShellProps) {
       <header className="fixed top-0 left-0 w-full z-50 h-14 bg-surface-container-lowest border-b border-surface-variant">
         <div className="h-14 w-full px-4 md:px-6 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-white">
-              {/* Geometric aircraft logo */}
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="w-4 h-4"
-                aria-hidden="true"
-              >
-                <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
-              </svg>
-            </div>
+            <AppLogo />
             <div className="flex items-center gap-1.5">
               <span className="text-[15px] font-semibold tracking-tight text-on-surface group-hover:text-primary transition-colors">
                 Tailcheck.io
