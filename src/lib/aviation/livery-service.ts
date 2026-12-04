@@ -13,7 +13,10 @@ function toDto(doc: ILiveryAsset): LiveryAssetDto {
     icaoTypeCode: doc.icaoTypeCode,
     airframeShape: doc.airframeShape,
     specSummary: doc.specSummary,
-    ...(doc.meshUrl ? { meshUrl: doc.meshUrl } : {}),
+    meshUrl: doc.meshUrl || "/models/a350.glb",
+    ...(doc.modelAttribution
+      ? { modelAttribution: doc.modelAttribution }
+      : {}),
     defaultLiveryId: doc.defaultLiveryId,
     liveries: doc.liveries.map((l) => ({ ...l })),
   };

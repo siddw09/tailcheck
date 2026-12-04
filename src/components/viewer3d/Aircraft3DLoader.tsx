@@ -17,9 +17,12 @@ const DynamicAircraft3DCanvas = dynamic(
 );
 
 interface Aircraft3DLoaderProps {
+  meshUrl: string;
   shape: AirframeShape;
   livery: ILiveryOption;
   preset: CameraPreset;
+  wireframe?: boolean;
+  studioBoost?: boolean;
 }
 
 export function Aircraft3DLoader(props: Aircraft3DLoaderProps) {

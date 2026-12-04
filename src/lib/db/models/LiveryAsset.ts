@@ -22,7 +22,8 @@ export interface ILiveryAsset {
   icaoTypeCode: string;
   airframeShape: AirframeShape;
   specSummary: string;
-  meshUrl?: string;
+  meshUrl: string;
+  modelAttribution?: string;
   defaultLiveryId: string;
   liveries: ILiveryOption[];
   createdAt?: Date;
@@ -70,7 +71,8 @@ const LiveryAssetSchema = new Schema<ILiveryAsset>(
       enum: ["wide_body", "narrow_body", "fighter"],
     },
     specSummary: { type: String, required: true, trim: true },
-    meshUrl: { type: String, trim: true },
+    meshUrl: { type: String, required: true, trim: true },
+    modelAttribution: { type: String, trim: true },
     defaultLiveryId: { type: String, required: true, trim: true },
     liveries: { type: [LiveryOptionSchema], default: [] },
   },

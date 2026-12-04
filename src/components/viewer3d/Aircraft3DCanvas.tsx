@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
-import { OrbitControls, ContactShadows } from "@react-three/drei";
+import { OrbitControls, ContactShadows, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import type { AirframeShape, ILiveryOption } from "@/lib/db/models/LiveryAsset";
 
@@ -17,7 +17,7 @@ const CAMERA_POSITIONS: Record<CameraPreset, [number, number, number]> = {
 
 function CameraRig({ preset }: { preset: CameraPreset }) {
   const { camera } = useThree();
-  const targetRef = useRef(new THREE.Vector3(0, 0.2, 0));
+  const targetRef = useRef(new THREE.Vector3(0, 0.35, 0));
 
   useEffect(() => {
     const [x, y, z] = CAMERA_POSITIONS[preset];
@@ -29,260 +29,226 @@ function CameraRig({ preset }: { preset: CameraPreset }) {
   return null;
 }
 
-function ProceduralAircraftMesh({
-  shape,
+function createLiveryMaterial(
+  livery: ILiveryOption,
+  wireframe: boolean,
+  role: "unified" | "primary" | "tail" | "engine" | "accent" | "glass" | "dark" | "chrome"
+): THREE.MeshStandardMaterial {
+  if (role === "glass") {
+    return new THREE.MeshStandardMaterial({
+      color: "#0F172A",
+      metalness: 0.85,
+      roughness: 0.12,
+      wireframe,
+    });
+  }
+  if (role === "dark") {
+    return new THREE.MeshStandardMaterial({
+      color: "#1E293B",
+      metalness: 0.35,
+      roughness: 0.65,
+      wireframe,
+    });
+  }
+  if (role === "chrome") {
+    return new THREE.MeshStandardMaterial({
+      color: "#E2E8F0",
+      metalness: 0.85,
+      roughness: 0.2,
+      wireframe,
+    });
+  }
+  if (role === "tail") {
+    return new THREE.MeshStandardMaterial({
+      color: livery.tailColor,
+      metalness: 0.25,
+      roughness: 0.32,
+      wireframe,
+    });
+  }
+  if (role === "engine") {
+    return new THREE.MeshStandardMaterial({
+      color: livery.engineColor,
+      metalness: 0.35,
+      roughness: 0.3,
+      wireframe,
+    });
+  }
+  if (role === "accent") {
+    return new THREE.MeshStandardMaterial({
+      color: livery.accentColor,
+      metalness: 0.35,
+      roughness: 0.3,
+      wireframe,
+    });
+  }
+
+  return new THREE.MeshStandardMaterial({
+    color: livery.primaryColor,
+    metalness: 0.25,
+    roughness: 0.3,
+    wireframe,
+  });
+}
+
+function classifyNodeRole(
+  nodeName: string,
+  matName: string
+): "primary" | "tail" | "engine" | "accent" | "glass" | "dark" | "chrome" {
+  const n = nodeName.toLowerCase();
+  const m = matName.toLowerCase();
+
+  if (m.includes("glass") || m.includes("transparent") || n.includes("canopy")) {
+    return "glass";
+  }
+  if (m.includes("chrome")) {
+    return "chrome";
+  }
+  if (
+    m.includes("rubber") ||
+    m.includes("flatblack") ||
+    m.includes("dark") ||
+    n.includes("hub") ||
+    n.includes("cockpittub")
+  ) {
+    return "dark";
+  }
+  if (
+    n.includes("tail") ||
+    n.includes("rudder") ||
+    n.includes("elevator") ||
+    m.includes("paint_001")
+  ) {
+    return "tail";
+  }
+  if (n.includes("engine") || n.includes("inlet")) {
+    return "engine";
+  }
+  if (m.includes("paint_002") || m.includes("lettering") || n.includes("slat")) {
+    return "accent";
+  }
+  return "primary";
+}
+
+function RealGlbAircraft({
+  meshUrl,
   livery,
+  wireframe,
 }: {
+  meshUrl: string;
   shape: AirframeShape;
   livery: ILiveryOption;
+  wireframe: boolean;
 }) {
-  const isFighter = shape === "fighter";
-  const isNarrow = shape === "narrow_body";
+  const { scene } = useGLTF(meshUrl);
 
-  const fuselageRadius = isFighter ? 0.34 : isNarrow ? 0.48 : 0.62;
-  const fuselageLen = isFighter ? 5.2 : isNarrow ? 6.4 : 7.8;
-  const wingSpan = isFighter ? 3.8 : isNarrow ? 5.6 : 7.4;
+  const normalizedModel = useMemo(() => {
+    const cloned = scene.clone(true);
 
-  return (
-    <group position={[0, 0.65, 0]}>
-      {/* Main Fuselage */}
-      <mesh rotation={[0, 0, Math.PI / 2]} castShadow receiveShadow>
-        <cylinderGeometry
-          args={[fuselageRadius, fuselageRadius, fuselageLen, 32]}
-        />
-        <meshStandardMaterial
-          color={livery.primaryColor}
-          metalness={0.25}
-          roughness={0.3}
-        />
-      </mesh>
+    // Count meshes to determine if unified single-mesh or multi-part airframe
+    let meshCount = 0;
+    cloned.traverse((obj) => {
+      if ((obj as THREE.Mesh).isMesh) meshCount += 1;
+    });
 
-      {/* Nose Cone */}
-      <mesh
-        position={[fuselageLen / 2 + 0.65, -0.04, 0]}
-        rotation={[0, 0, -Math.PI / 2]}
-        castShadow
-      >
-        <coneGeometry args={[fuselageRadius, 1.3, 32]} />
-        <meshStandardMaterial
-          color={livery.primaryColor}
-          metalness={0.25}
-          roughness={0.3}
-        />
-      </mesh>
+    // Compute bounding box to normalize scale (~8 units span) and center at studio origin
+    const box = new THREE.Box3().setFromObject(cloned);
+    const size = new THREE.Vector3();
+    const center = new THREE.Vector3();
+    box.getSize(size);
+    box.getCenter(center);
 
-      {/* Cockpit Window Mask */}
-      <mesh
-        position={[fuselageLen / 2 + 0.25, fuselageRadius * 0.42, 0]}
-        rotation={[0, 0, -0.35]}
-      >
-        <boxGeometry args={[0.55, 0.22, fuselageRadius * 1.15]} />
-        <meshStandardMaterial
-          color="#0F172A"
-          metalness={0.8}
-          roughness={0.15}
-        />
-      </mesh>
+    const maxDim = Math.max(size.x, size.y, size.z, 0.001);
+    const scale = 8.2 / maxDim;
 
-      {/* Fuselage Accent Stripe / Belly */}
-      <mesh
-        position={[0, -fuselageRadius * 0.35, 0]}
-        rotation={[0, 0, Math.PI / 2]}
-      >
-        <cylinderGeometry
-          args={[
-            fuselageRadius * 0.99,
-            fuselageRadius * 0.99,
-            fuselageLen * 0.96,
-            24,
-          ]}
-        />
-        <meshStandardMaterial
-          color={livery.accentColor}
-          metalness={0.35}
-          roughness={0.35}
-        />
-      </mesh>
+    cloned.traverse((obj) => {
+      const mesh = obj as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
 
-      {/* Tail Cone */}
-      <mesh
-        position={[-fuselageLen / 2 - 0.6, 0.06, 0]}
-        rotation={[0, 0, Math.PI / 2]}
-        castShadow
-      >
-        <coneGeometry args={[fuselageRadius, 1.2, 32]} />
-        <meshStandardMaterial
-          color={livery.tailColor}
-          metalness={0.2}
-          roughness={0.35}
-        />
-      </mesh>
+      const origMat = Array.isArray(mesh.material)
+        ? mesh.material[0]
+        : mesh.material;
+      const matName = origMat?.name ?? "";
 
-      {/* Vertical Tail Fin */}
-      <mesh
-        position={[-fuselageLen / 2 - 0.1, fuselageRadius + 0.85, 0]}
-        rotation={[0, 0, 0.35]}
-        castShadow
-      >
-        <boxGeometry args={[1.35, 1.75, 0.1]} />
-        <meshStandardMaterial
-          color={livery.tailColor}
-          metalness={0.2}
-          roughness={0.35}
-        />
-      </mesh>
+      if (meshCount <= 2) {
+        // Unified airframe mesh (e.g. A320neo / A350): apply livery palette with tail/accent band
+        const mat = createLiveryMaterial(livery, wireframe, "primary");
+        mat.onBeforeCompile = (shader) => {
+          shader.uniforms.uTailColor = {
+            value: new THREE.Color(livery.tailColor),
+          };
+          shader.uniforms.uAccentColor = {
+            value: new THREE.Color(livery.accentColor),
+          };
+          shader.uniforms.uEngineColor = {
+            value: new THREE.Color(livery.engineColor),
+          };
+          shader.vertexShader = shader.vertexShader
+            .replace(
+              "#include <common>",
+              `#include <common>\nvarying vec3 vLocalPos;`
+            )
+            .replace(
+              "#include <begin_vertex>",
+              `#include <begin_vertex>\nvLocalPos = position;`
+            );
+          shader.fragmentShader = shader.fragmentShader
+            .replace(
+              "#include <common>",
+              `#include <common>
+              varying vec3 vLocalPos;
+              uniform vec3 uTailColor;
+              uniform vec3 uAccentColor;
+              uniform vec3 uEngineColor;`
+            )
+            .replace(
+              "#include <color_fragment>",
+              `#include <color_fragment>
+              float tailFactor = smoothstep(${(size.z * 0.18).toFixed(3)}, ${(size.z * 0.34).toFixed(3)}, abs(vLocalPos.z)) * step(${(size.y * 0.08).toFixed(3)}, vLocalPos.y);
+              diffuseColor.rgb = mix(diffuseColor.rgb, uTailColor, tailFactor);
+              float band = smoothstep(0.03, 0.0, abs(vLocalPos.y - ${(center.y).toFixed(3)})) * 0.65;
+              diffuseColor.rgb = mix(diffuseColor.rgb, uAccentColor, band);`
+            );
+        };
+        mat.needsUpdate = true;
+        mesh.material = mat;
+      } else {
+        const role = classifyNodeRole(mesh.name, matName);
+        mesh.material = createLiveryMaterial(livery, wireframe, role);
+      }
+    });
 
-      {/* Tail Accent Fin Strip */}
-      <mesh
-        position={[-fuselageLen / 2 + 0.15, fuselageRadius + 0.95, 0]}
-        rotation={[0, 0, 0.35]}
-      >
-        <boxGeometry args={[0.35, 1.65, 0.11]} />
-        <meshStandardMaterial
-          color={livery.accentColor}
-          metalness={0.3}
-          roughness={0.3}
-        />
-      </mesh>
+    cloned.scale.setScalar(scale);
+    cloned.position.set(
+      -center.x * scale,
+      -box.min.y * scale + 0.15,
+      -center.z * scale
+    );
 
-      {/* Horizontal Stabilizers */}
-      <mesh
-        position={[-fuselageLen / 2 - 0.25, 0.08, 0]}
-        rotation={[0, 0.25, 0]}
-        castShadow
-      >
-        <boxGeometry args={[0.9, 0.08, isFighter ? 2.1 : 2.9]} />
-        <meshStandardMaterial
-          color={livery.tailColor}
-          metalness={0.25}
-          roughness={0.35}
-        />
-      </mesh>
+    return cloned;
+  }, [scene, livery, wireframe]);
 
-      {/* Main Swept Wings */}
-      <mesh
-        position={[0.25, -0.1, wingSpan * 0.26]}
-        rotation={[0, -0.38, 0]}
-        castShadow
-        receiveShadow
-      >
-        <boxGeometry args={[isFighter ? 1.8 : 1.4, 0.1, wingSpan * 0.52]} />
-        <meshStandardMaterial
-          color="#E2E8F0"
-          metalness={0.35}
-          roughness={0.35}
-        />
-      </mesh>
-      <mesh
-        position={[0.25, -0.1, -wingSpan * 0.26]}
-        rotation={[0, 0.38, 0]}
-        castShadow
-        receiveShadow
-      >
-        <boxGeometry args={[isFighter ? 1.8 : 1.4, 0.1, wingSpan * 0.52]} />
-        <meshStandardMaterial
-          color="#E2E8F0"
-          metalness={0.35}
-          roughness={0.35}
-        />
-      </mesh>
-
-      {/* Winglets (Commercial Airliners) */}
-      {!isFighter && (
-        <>
-          <mesh
-            position={[-0.7, 0.2, wingSpan * 0.52]}
-            rotation={[0.2, 0, 0.25]}
-          >
-            <boxGeometry args={[0.45, 0.65, 0.08]} />
-            <meshStandardMaterial
-              color={livery.tailColor}
-              metalness={0.25}
-              roughness={0.35}
-            />
-          </mesh>
-          <mesh
-            position={[-0.7, 0.2, -wingSpan * 0.52]}
-            rotation={[-0.2, 0, 0.25]}
-          >
-            <boxGeometry args={[0.45, 0.65, 0.08]} />
-            <meshStandardMaterial
-              color={livery.tailColor}
-              metalness={0.25}
-              roughness={0.35}
-            />
-          </mesh>
-        </>
-      )}
-
-      {/* Engines */}
-      {isFighter ? (
-        <>
-          <mesh
-            position={[-fuselageLen / 2 - 0.1, -0.05, 0.22]}
-            rotation={[0, 0, Math.PI / 2]}
-          >
-            <cylinderGeometry args={[0.18, 0.2, 0.7, 20]} />
-            <meshStandardMaterial
-              color={livery.engineColor}
-              metalness={0.7}
-              roughness={0.25}
-            />
-          </mesh>
-          <mesh
-            position={[-fuselageLen / 2 - 0.1, -0.05, -0.22]}
-            rotation={[0, 0, Math.PI / 2]}
-          >
-            <cylinderGeometry args={[0.18, 0.2, 0.7, 20]} />
-            <meshStandardMaterial
-              color={livery.engineColor}
-              metalness={0.7}
-              roughness={0.25}
-            />
-          </mesh>
-        </>
-      ) : (
-        <>
-          <mesh
-            position={[0.65, -0.45, wingSpan * 0.22]}
-            rotation={[0, 0, Math.PI / 2]}
-            castShadow
-          >
-            <cylinderGeometry args={[0.3, 0.28, 1.2, 24]} />
-            <meshStandardMaterial
-              color={livery.engineColor}
-              metalness={0.35}
-              roughness={0.3}
-            />
-          </mesh>
-          <mesh
-            position={[0.65, -0.45, -wingSpan * 0.22]}
-            rotation={[0, 0, Math.PI / 2]}
-            castShadow
-          >
-            <cylinderGeometry args={[0.3, 0.28, 1.2, 24]} />
-            <meshStandardMaterial
-              color={livery.engineColor}
-              metalness={0.35}
-              roughness={0.3}
-            />
-          </mesh>
-        </>
-      )}
-    </group>
-  );
+  return <primitive object={normalizedModel} />;
 }
 
 interface Aircraft3DCanvasProps {
+  meshUrl: string;
   shape: AirframeShape;
   livery: ILiveryOption;
   preset: CameraPreset;
+  wireframe?: boolean;
+  studioBoost?: boolean;
 }
 
 export function Aircraft3DCanvas({
+  meshUrl,
   shape,
   livery,
   preset,
+  wireframe = false,
+  studioBoost = false,
 }: Aircraft3DCanvasProps) {
   const [webglSupported] = useState(() => {
     if (typeof document === "undefined") return true;
@@ -320,21 +286,31 @@ export function Aircraft3DCanvas({
         camera={{ position: CAMERA_POSITIONS.hero, fov: 38.5 }}
       >
         <CameraRig preset={preset} />
-        <ambientLight intensity={0.85} />
-        <hemisphereLight intensity={0.6} groundColor="#CBD5E1" />
+        <ambientLight intensity={studioBoost ? 1.35 : 0.9} />
+        <hemisphereLight
+          intensity={studioBoost ? 0.95 : 0.65}
+          groundColor="#CBD5E1"
+        />
         <directionalLight
           position={[8, 12, 6]}
-          intensity={1.5}
+          intensity={studioBoost ? 2.1 : 1.5}
           castShadow
           shadow-mapSize-width={1024}
           shadow-mapSize-height={1024}
         />
-        <directionalLight position={[-6, 4, -6]} intensity={0.45} />
+        <directionalLight position={[-6, 4, -6]} intensity={0.55} />
 
-        <ProceduralAircraftMesh shape={shape} livery={livery} />
+        <Suspense fallback={null}>
+          <RealGlbAircraft
+            meshUrl={meshUrl}
+            shape={shape}
+            livery={livery}
+            wireframe={wireframe}
+          />
+        </Suspense>
 
         <ContactShadows
-          position={[0, -0.05, 0]}
+          position={[0, 0, 0]}
           opacity={0.35}
           scale={16}
           blur={2.4}
@@ -342,7 +318,7 @@ export function Aircraft3DCanvas({
         />
         <OrbitControls
           enablePan={false}
-          minDistance={5}
+          minDistance={4.5}
           maxDistance={18}
           maxPolarAngle={Math.PI / 2 - 0.04}
         />

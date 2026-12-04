@@ -1,7 +1,14 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Palette, Rotate3d, SlidersHorizontal, ChevronDown } from "lucide-react";
+import {
+  Palette,
+  Rotate3d,
+  SlidersHorizontal,
+  ChevronDown,
+  Grid2x2,
+  SunMedium,
+} from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { Aircraft3DLoader } from "@/components/viewer3d/Aircraft3DLoader";
 import type { CameraPreset } from "@/components/viewer3d/Aircraft3DCanvas";
@@ -11,7 +18,7 @@ const CAMERA_PRESETS: Array<{ id: CameraPreset; label: string }> = [
   { id: "hero", label: "3/4 Hero" },
   { id: "side", label: "Side Profile" },
   { id: "top", label: "Top Ortho" },
-  { id: "nose", label: "Nose" },
+  { id: "nose", label: "Nose Head-on" },
 ];
 
 export default function LiveryViewerPage() {
@@ -19,6 +26,8 @@ export default function LiveryViewerPage() {
   const [selectedSlug, setSelectedSlug] = useState("airbus-a350-900");
   const [selectedLiveryId, setSelectedLiveryId] = useState("air-india-vista");
   const [cameraPreset, setCameraPreset] = useState<CameraPreset>("hero");
+  const [wireframe, setWireframe] = useState(false);
+  const [studioBoost, setStudioBoost] = useState(false);
 
   useEffect(() => {
     void (async () => {
@@ -60,16 +69,34 @@ export default function LiveryViewerPage() {
   return (
     <AppShell>
       <main className="relative flex flex-col w-full h-[calc(100vh-3.5rem)] bg-surface overflow-hidden select-none">
-        {/* Subtle CAD Coordinate Grid Backdrop */}
+        {/* CAD Coordinate Grid Backdrop */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none opacity-40"
+          className="absolute inset-0 pointer-events-none opacity-45"
           style={{
             backgroundImage:
               "radial-gradient(var(--color-outline-variant) 1px, transparent 1px)",
             backgroundSize: "32px 32px",
           }}
         />
+
+        {/* Corner Technical Coordinate Readouts */}
+        <div
+          aria-hidden="true"
+          className="hidden lg:flex flex-col gap-0.5 absolute left-6 top-1/4 font-mono text-[10px] text-outline tracking-wider pointer-events-none"
+        >
+          <span>GRID_X: +044.2081</span>
+          <span>GRID_Y: -012.9830</span>
+          <span>AZIMUTH: 312.4°</span>
+        </div>
+        <div
+          aria-hidden="true"
+          className="hidden lg:flex flex-col gap-0.5 items-end absolute right-6 top-1/3 font-mono text-[10px] text-outline tracking-wider pointer-events-none"
+        >
+          <span>DATUM: WGS-84 / STUDIO</span>
+          <span>MESH: GLTF 2.0 BINARY</span>
+          <span>PBR: REAL-TIME WEBGL</span>
+        </div>
 
         {/* Floating Top Bar Controls */}
         <div className="relative z-20 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 pt-4 pointer-events-none">
@@ -98,7 +125,7 @@ export default function LiveryViewerPage() {
               {currentAsset && (
                 <>
                   <div className="h-4 w-px bg-surface-variant" />
-                  <span className="px-2 py-0.5 rounded bg-primary-fixed text-primary font-mono text-[10px] font-semibold uppercase tracking-wider">
+                  <span className="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-mono text-[10px] font-semibold uppercase tracking-wider">
                     {currentAsset.airframeShape.replace("_", "-")} · ICAO{" "}
                     {currentAsset.icaoTypeCode}
                   </span>
@@ -114,22 +141,53 @@ export default function LiveryViewerPage() {
             )}
           </div>
 
-          {/* Top-Right: Camera Angle Presets Segmented Tray */}
-          <div className="bg-surface-container-lowest/95 backdrop-blur-md border border-surface-variant rounded-xl p-1 shadow-sm flex items-center gap-1 pointer-events-auto">
-            {CAMERA_PRESETS.map((preset) => (
+          {/* Top-Right: Camera Angle Presets & Studio Tool Toggles */}
+          <div className="flex items-center gap-2 pointer-events-auto">
+            <div className="bg-surface-container-lowest/95 backdrop-blur-md border border-surface-variant rounded-xl p-1 shadow-sm flex items-center gap-1">
+              {CAMERA_PRESETS.map((preset) => (
+                <button
+                  key={preset.id}
+                  type="button"
+                  onClick={() => setCameraPreset(preset.id)}
+                  className={`px-2.5 sm:px-3 py-1.5 rounded-lg font-mono text-[10px] font-semibold transition-colors ${
+                    cameraPreset === preset.id
+                      ? "bg-primary-container text-on-primary shadow-sm"
+                      : "text-on-surface-variant hover:bg-surface-container"
+                  }`}
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="hidden sm:flex bg-surface-container-lowest/95 backdrop-blur-md border border-surface-variant rounded-xl p-1 shadow-sm items-center gap-1">
               <button
-                key={preset.id}
                 type="button"
-                onClick={() => setCameraPreset(preset.id)}
-                className={`px-2.5 sm:px-3 py-1.5 rounded-lg font-mono text-[10px] font-semibold transition-colors ${
-                  cameraPreset === preset.id
-                    ? "bg-primary-container text-on-primary shadow-sm"
-                    : "text-on-surface-variant hover:bg-surface-container"
+                aria-label="Toggle wireframe"
+                title="Toggle Studio Wireframe"
+                onClick={() => setWireframe((w) => !w)}
+                className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors ${
+                  wireframe
+                    ? "bg-primary-container text-on-primary"
+                    : "text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
                 }`}
               >
-                {preset.label}
+                <Grid2x2 className="w-3.5 h-3.5" />
               </button>
-            ))}
+              <button
+                type="button"
+                aria-label="Toggle studio lighting"
+                title="Toggle High-Key Studio Lighting"
+                onClick={() => setStudioBoost((s) => !s)}
+                className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors ${
+                  studioBoost
+                    ? "bg-primary-container text-on-primary"
+                    : "text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
+                }`}
+              >
+                <SunMedium className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         </div>
 
@@ -137,9 +195,12 @@ export default function LiveryViewerPage() {
         <div className="relative flex-1 min-h-0 w-full">
           {currentAsset && currentLivery ? (
             <Aircraft3DLoader
+              meshUrl={currentAsset.meshUrl ?? "/models/a350.glb"}
               shape={currentAsset.airframeShape}
               livery={currentLivery}
               preset={cameraPreset}
+              wireframe={wireframe}
+              studioBoost={studioBoost}
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center font-mono text-xs text-on-surface-variant">
@@ -172,12 +233,12 @@ export default function LiveryViewerPage() {
             </div>
           )}
 
-          {/* Bottom-Right Studio Readout */}
+          {/* Bottom-Right Studio Readout & Model Attribution */}
           <div className="pointer-events-none hidden md:flex flex-col items-end gap-0.5 absolute bottom-4 right-6 z-10 font-mono text-[10px] text-on-surface-variant">
             <span>FOV: 38.5° · PBR STUDIO</span>
-            <span className="text-on-tertiary-container font-semibold">
-              LAZY WEBGL · ISOLATED CHUNK
-            </span>
+            {currentAsset?.modelAttribution && (
+              <span>3D MESH: {currentAsset.modelAttribution}</span>
+            )}
           </div>
         </div>
 
