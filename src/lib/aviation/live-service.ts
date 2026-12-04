@@ -15,6 +15,25 @@ import {
 const HEX_PATTERN = /^[0-9A-F]{6}$/;
 const FLIGHT_HISTORY_TTL_MS = 15 * 60 * 1000; // 15 minutes
 const EARTH_RADIUS_NM = 3440.065;
+let liveDbUnavailableUntil = 0;
+
+async function tryConnectLiveDb(): Promise<boolean> {
+  if (Date.now() <= liveDbUnavailableUntil) {
+    return false;
+  }
+  try {
+    await Promise.race([
+      connectToDatabase(),
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error("Live DB timeout")), 800)
+      ),
+    ]);
+    return true;
+  } catch {
+    liveDbUnavailableUntil = Date.now() + 60_000;
+    return false;
+  }
+}
 
 export interface LiveAirportSummary {
   icao: string;
@@ -145,21 +164,24 @@ export function computeFlightProgressAndEta(params: {
 }
 
 async function enrichAirport(
-  routeAirport: RouteAirportInfo | null
+  routeAirport: RouteAirportInfo | null,
+  dbConnected: boolean
 ): Promise<LiveAirportSummary | null> {
   if (!routeAirport) return null;
 
-  const dbAirport = await Airport.findOne({ icao: routeAirport.icao }).lean();
-  if (dbAirport) {
-    return {
-      icao: dbAirport.icao,
-      iata: dbAirport.iata ?? routeAirport.iata,
-      name: dbAirport.name,
-      city: dbAirport.city ?? routeAirport.city,
-      lat: dbAirport.lat,
-      lon: dbAirport.lon,
-      timezone: dbAirport.timezone ?? null,
-    };
+  if (dbConnected) {
+    const dbAirport = await Airport.findOne({ icao: routeAirport.icao }).lean();
+    if (dbAirport) {
+      return {
+        icao: dbAirport.icao,
+        iata: dbAirport.iata ?? routeAirport.iata,
+        name: dbAirport.name,
+        city: dbAirport.city ?? routeAirport.city,
+        lat: dbAirport.lat,
+        lon: dbAirport.lon,
+        timezone: dbAirport.timezone ?? null,
+      };
+    }
   }
 
   return {
@@ -295,11 +317,15 @@ export async function getLiveAircraftStatus(
     return fixture;
   }
 
-  await connectToDatabase();
+  const dbConnected = await tryConnectLiveDb();
 
   const [cachedAircraft, historyDoc, telemetry] = await Promise.all([
-    AircraftCache.findOne({ lookupKey: `hex:${icaoHex}` }).lean(),
-    FlightHistoryCache.findOne({ icaoHex }).lean(),
+    dbConnected
+      ? AircraftCache.findOne({ lookupKey: `hex:${icaoHex}` }).lean()
+      : Promise.resolve(null),
+    dbConnected
+      ? FlightHistoryCache.findOne({ icaoHex }).lean()
+      : Promise.resolve(null),
     fetchLiveAdsbByHex(icaoHex),
   ]);
 
@@ -315,8 +341,8 @@ export async function getLiveAircraftStatus(
 
   const [origin, destination] = route
     ? await Promise.all([
-        enrichAirport(route.origin),
-        enrichAirport(route.destination),
+        enrichAirport(route.origin, dbConnected),
+        enrichAirport(route.destination, dbConnected),
       ])
     : [null, null];
 
@@ -327,9 +353,10 @@ export async function getLiveAircraftStatus(
       ? telemetry.callsign.slice(0, 3)
       : null);
 
-  const airlineAsset = operatorCode
-    ? await AirlineAsset.findOne({ operatorCode }).lean()
-    : null;
+  const airlineAsset =
+    dbConnected && operatorCode
+      ? await AirlineAsset.findOne({ operatorCode }).lean()
+      : null;
 
   const yearBuilt = telemetry?.yearBuilt ?? null;
   const airframeAgeYears =
@@ -378,17 +405,19 @@ export async function getLiveAircraftStatus(
 
       recentFlights = deduped;
 
-      await FlightHistoryCache.findOneAndUpdate(
-        { icaoHex },
-        {
-          $set: {
-            icaoHex,
-            flights: deduped,
-            expiresAt: new Date(now.getTime() + FLIGHT_HISTORY_TTL_MS),
+      if (dbConnected) {
+        await FlightHistoryCache.findOneAndUpdate(
+          { icaoHex },
+          {
+            $set: {
+              icaoHex,
+              flights: deduped,
+              expiresAt: new Date(now.getTime() + FLIGHT_HISTORY_TTL_MS),
+            },
           },
-        },
-        { upsert: true }
-      );
+          { upsert: true }
+        );
+      }
     }
   }
 

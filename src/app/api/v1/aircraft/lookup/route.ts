@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export async function GET(request: NextRequest) {
   const clientIp = extractClientIp(request.headers);
-  const rateLimit = checkRateLimit(clientIp, 30, 60_000);
+  const rateLimit = checkRateLimit(`lookup:${clientIp}`, 30, 60_000);
 
   if (!rateLimit.allowed) {
     return NextResponse.json(

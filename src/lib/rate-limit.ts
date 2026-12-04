@@ -45,6 +45,11 @@ export function checkRateLimit(
         requestLog.delete(entryKey);
       }
     }
+    while (requestLog.size > 5000) {
+      const firstKey = requestLog.keys().next().value;
+      if (firstKey === undefined) break;
+      requestLog.delete(firstKey);
+    }
   }
 
   return {
@@ -54,15 +59,17 @@ export function checkRateLimit(
   };
 }
 
+const VALID_IP_CHARS = /^[0-9a-fA-F:.]{3,64}$/;
+
 export function extractClientIp(headers: Headers): string {
   const forwardedFor = headers.get("x-forwarded-for");
   if (forwardedFor) {
     const first = forwardedFor.split(",")[0]?.trim();
-    if (first) return first;
+    if (first && VALID_IP_CHARS.test(first)) return first;
   }
 
   const realIp = headers.get("x-real-ip")?.trim();
-  if (realIp) return realIp;
+  if (realIp && VALID_IP_CHARS.test(realIp)) return realIp;
 
   return "127.0.0.1";
 }

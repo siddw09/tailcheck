@@ -62,8 +62,34 @@ export async function fetchLiveAdsbByHex(
     return null;
   }
 
+  return fetchLiveAdsbFromUrl(
+    `https://api.adsb.lol/v2/hex/${encodeURIComponent(normalizedHex)}`,
+    normalizedHex
+  );
+}
+
+/**
+ * Fetches real-time ADS-B state vector for an aircraft by tail registration from adsb.lol.
+ * Useful for newly delivered airframes (e.g., Indian VT- fleet) not yet indexed by hexdb.io.
+ */
+export async function fetchLiveAdsbByReg(
+  registration: string
+): Promise<LiveAdsbTelemetry | null> {
+  const normalizedReg = registration.trim().toUpperCase();
+  if (!/^[A-Z0-9-]{2,12}$/.test(normalizedReg)) {
+    return null;
+  }
+
+  return fetchLiveAdsbFromUrl(
+    `https://api.adsb.lol/v2/reg/${encodeURIComponent(normalizedReg)}`
+  );
+}
+
+async function fetchLiveAdsbFromUrl(
+  url: string,
+  expectedHex?: string
+): Promise<LiveAdsbTelemetry | null> {
   try {
-    const url = `https://api.adsb.lol/v2/hex/${encodeURIComponent(normalizedHex)}`;
     const response = await fetch(url, {
       signal: AbortSignal.timeout(env.UPSTREAM_TIMEOUT_MS),
       headers: {
@@ -88,6 +114,11 @@ export async function fetchLiveAdsbByHex(
       return null;
     }
 
+    const resolvedHex = (expectedHex ?? ac.hex ?? "").trim().toUpperCase();
+    if (!HEX_PATTERN.test(resolvedHex)) {
+      return null;
+    }
+
     const isOnGround = ac.alt_baro === "ground";
     const altFt =
       typeof ac.alt_baro === "number"
@@ -99,7 +130,7 @@ export async function fetchLiveAdsbByHex(
     const callsign = ac.flight ? ac.flight.trim().toUpperCase() || null : null;
 
     return {
-      icaoHex: normalizedHex,
+      icaoHex: resolvedHex,
       callsign,
       registration: ac.r ? ac.r.trim().toUpperCase() || null : null,
       icaoTypeCode: ac.t ? ac.t.trim().toUpperCase() || null : null,

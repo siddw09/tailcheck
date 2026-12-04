@@ -6,6 +6,7 @@ import {
 import type { NormalizedQuery, QueryType } from "@/lib/aviation/normalize";
 import { resolveHexAllocation } from "@/lib/aviation/hex-allocation";
 import { fetchAircraftFromHexdb } from "@/lib/aviation/adapters/hexdb";
+import { fetchLiveAdsbByReg } from "@/lib/aviation/adapters/adsblol";
 import { fetchPlanespottersPhoto } from "@/lib/aviation/adapters/planespotters";
 
 export const FOUND_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
@@ -240,6 +241,54 @@ export async function lookupAircraft(
       source: "upstream",
       aircraft: mapDocToDto(record),
     };
+  }
+
+  // Fallback for live/newly-delivered registrations (e.g., Indian VT- fleet) missing from hexdb.io
+  if (normalized.queryType === "registration") {
+    const adsbReg = await fetchLiveAdsbByReg(normalized.query);
+    if (adsbReg) {
+      const registration = adsbReg.registration ?? normalized.query;
+      const [photo, allocation] = await Promise.all([
+        fetchPlanespottersPhoto(adsbReg.icaoHex, registration),
+        resolveHexAllocation(adsbReg.icaoHex),
+      ]);
+
+      const operatorCode =
+        adsbReg.callsign && /^[A-Z]{3}/.test(adsbReg.callsign)
+          ? adsbReg.callsign.slice(0, 3)
+          : undefined;
+
+      const record = {
+        lookupKey: normalized.lookupKey,
+        icaoHex: adsbReg.icaoHex,
+        registration,
+        status: "found" as const,
+        operator: allocation?.country
+          ? `${allocation.country} Registry`
+          : undefined,
+        operatorCode,
+        country: allocation?.country ?? undefined,
+        countryCode: allocation?.countryCode ?? undefined,
+        isMilitary: allocation?.isMilitary ?? false,
+        icaoTypeCode: adsbReg.icaoTypeCode ?? undefined,
+        photo: photo ?? undefined,
+        source: "hexdb+planespotters" as const,
+        expiresAt: new Date(Date.now() + FOUND_TTL_MS),
+      };
+
+      await AircraftCache.updateOne(
+        { lookupKey: normalized.lookupKey },
+        { $set: record },
+        { upsert: true }
+      );
+
+      return {
+        status: "found",
+        queryType: normalized.queryType,
+        source: "upstream",
+        aircraft: mapDocToDto(record),
+      };
+    }
   }
 
   // Civil lookup returned nothing: try military/country hex block fallback for hex queries
