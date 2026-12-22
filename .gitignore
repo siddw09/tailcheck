@@ -37,4 +37,6 @@ next-env.d.ts
 /AGENTS.md
 /PROGRESS.md
 /PROMPT.md
+/.agent/
+/.agents/
 
