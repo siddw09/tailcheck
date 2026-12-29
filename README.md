@@ -9,7 +9,7 @@
 [![Vitest 5.1](https://img.shields.io/badge/Vitest-5.1-6E9F18?logo=vitest&logoColor=white)](https://vitest.dev/)
 [![Playwright 1.65](https://img.shields.io/badge/Playwright-1.65-2EAD33?logo=playwright&logoColor=white)](https://playwright.dev/)
 
-> **Project Status:** Currently in **production phase (`v2.0.0`)** — the public production deployment link will be live soon.
+> **Project Status:** Currently in **production phase (`v0.0.4`)** — the public production deployment link will be live soon.
 
 ![Tailcheck.io Live Aircraft Dossier](public/images/screenshot-dark-live.jpg)
 
@@ -44,7 +44,7 @@ It combines:
 
 ## Features
 
-### v1 — Registration & ICAO24 Hex Lookup (Shipped)
+### v0.0.1 — Registration & ICAO24 Hex Lookup (Shipped)
 - **Universal Search & Auto-Normalization:** Accepts both 6-character ICAO24 hex codes (e.g., `4010EE`, `0x4010EE`, `AE01CE`) and tail registrations (e.g., `G-EZBZ`, `VT-JRA`, `N12345`). Inputs are trimmed, uppercased, stripped of `0x`, and validated against strict allowlists (`[0-9A-F]{6}` for hex, `[A-Z0-9-]{2,12}` for registration).
 - **Civil Registry Identification:** Queries `hexdb.io` server-side to resolve registration ↔ hex, airline/operator, ICAO operator code, country of registry, manufacturer, model, and ICAO type code.
 - **Attributed Spotter Photography:** Fetches aircraft photos from `Planespotters.net` (hex lookup first, registration fallback) and renders every photo inside a 16:10 frame with mandatory `Photo © {photographer}` credit linking to the original Planespotters page. Falls back gracefully to a vector silhouette if no photo exists or the upstream times out.
@@ -52,7 +52,7 @@ It combines:
 - **MongoDB Read-Through Cache:** Caches `found` lookups for **7 days**, `partial_hex_match` for **24 hours**, and `not_found` for **6 hours** via MongoDB TTL indexes—keeping cached responses fast and protecting free upstream API quotas.
 - **Recent Lookups History:** Persists the visitor's last 6 lookups locally in `localStorage` (`tailcheck_recent`) with quick-access chips and a one-click `Clear` button.
 
-### v2 — Live ADS-B Tracking & Airframe Dossier (Shipped — `v2.0.0`)
+### v0.0.2 — Live ADS-B Tracking & Airframe Dossier (Shipped — `v0.0.2`)
 - **Interactive Live Mini-Map:** Dynamically loaded (`ssr: false`) MapLibre GL JS map using OpenFreeMap vector styles that automatically adapt to **Light** and **Dark** mode. Displays the rotated aircraft heading marker, origin-to-destination dashed great-circle arc, and floating monospace telemetry chips (`ALT`, `GS`, `HDG`, `SQK`).
 - **Live Flight Progress & ETA:** Enriches active callsigns via `adsbdb.com` and our seeded `airports` collection to display departure/arrival ICAO & IATA codes, city names, elapsed progress percentage bar, current UTC time, and Haversine great-circle ETA.
 - **15-Second Visibility-Aware Polling:** Automatically refreshes live ADS-B telemetry every 15 seconds while `document.visibilityState === "visible"`, and pauses when the tab is hidden.
@@ -61,9 +61,9 @@ It combines:
 - **Recent Flights History:** Stores and displays up to 5 recent flight legs per hex code in MongoDB (`flight_history_caches`, 15-minute TTL).
 - **Grounded / Offline Fallback:** Cleanly switches to an `ON GROUND / NO ADS-B` badge when an aircraft is not transmitting while preserving static airframe details and cached flight history.
 
-### Upcoming Roadmap (Locked for Future Releases)
-- **v3 — Universal Aircraft Directory & Comparison Engine:** Searchable encyclopedia of commercial airliners, fighter jets, military aircraft, and helicopters with Airline / Air Force filters and side-by-side spec comparison.
-- **v4 — Interactive 3D Aircraft Livery Viewer:** Lazy-loaded Three.js / React Three Fiber 3D viewport with swappable airline livery textures.
+### Shipped Modules (v0.0.3 – v0.0.4)
+- **v0.0.3 — Universal Aircraft Directory & Comparison Engine (`v0.0.3`):** Searchable encyclopedia of commercial airliners, fighter jets, military aircraft, and helicopters with Airline / Air Force filters and side-by-side spec comparison.
+- **v0.0.4 — Interactive 3D Aircraft Livery Viewer (`v0.0.4`):** Lazy-loaded Three.js / React Three Fiber 3D viewport with real `.glb` aircraft models and swappable airline/air-force liveries.
 
 ---
 
