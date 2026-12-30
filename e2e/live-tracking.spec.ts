@@ -146,46 +146,12 @@ test.describe("Tailcheck.io v2 Live Tracking & Expanded Dossier", () => {
     await expect(page.getByText("RCH401")).toBeVisible();
   });
 
-  test("navigates to /live radar tracker from sidebar and validates hex input", async ({
+  test("redirects /live to unified / world radar workspace", async ({
     page,
   }) => {
-    await page.route("**/api/v1/aircraft/*/live", (route) =>
-      route.fulfill({
-        status: 200,
-        contentType: "application/json",
-        body: JSON.stringify({
-          status: "ok",
-          icaoHex: "4010EE",
-          isLive: false,
-          checkedAt: "2026-11-28T15:00:00.000Z",
-          airframe: {
-            yearBuilt: null,
-            airframeAgeYears: null,
-            operatorCode: null,
-            operatorName: null,
-            tailLogoUrl: null,
-          },
-          position: null,
-          flight: null,
-          recentFlights: [],
-        }),
-      })
-    );
-
-    await page.goto("/");
-    await page.getByRole("link", { name: /Live Radar Tracker/i }).click();
-    await expect(page).toHaveURL(/\/live$/);
-
-    await expect(
-      page.getByRole("heading", { name: /Track Live Aircraft by ICAO24 Hex/i })
-    ).toBeVisible();
-
-    const hexInput = page.getByLabel("ICAO24 Hex Code");
-    await hexInput.fill("BAD");
-    await page.getByRole("button", { name: "Track Hex" }).click();
-
-    await expect(
-      page.getByText("Enter a valid 6-character ICAO24 hex code (e.g. 4010EE).")
-    ).toBeVisible();
+    await page.goto("/live");
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByLabel("REG or HEX aircraft search")).toBeVisible();
+    await expect(page.getByTestId("world-radar-map")).toBeVisible();
   });
 });

@@ -6,30 +6,31 @@ const TINY_PNG = Buffer.from(
 );
 
 test.describe("Tailcheck.io v1 Lookup Flow", () => {
-  test("home page renders shell, hero showcase, search bar, and sample chips", async ({
+  test("home page renders horizontal navbar, coming soon modal, search bar, and radar feed", async ({
     page,
   }) => {
     await page.goto("/");
 
     await expect(page).toHaveTitle(/Tailcheck\.io/);
     await expect(
-      page.getByRole("heading", {
-        name: /Search, decode, and compare every aircraft\./i,
-      })
+      page.getByRole("link", { name: "Live Radar & Lookup" })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "Search & Compare" })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "3D Liveries" })
     ).toBeVisible();
 
-    // Sidebar items & v1/v2-v4 lock
-    await expect(page.getByText("Tail & Hex Lookup")).toBeVisible();
-    await expect(page.getByText("Live Radar Tracker")).toBeVisible();
-    await expect(page.getByText("OPEN ACCESS · NO LOGIN")).toBeVisible();
-
-    // 4 sample chips
-    for (const chip of ["VT-JRA", "G-EZBZ", "AE01CE", "40621D"]) {
-      await expect(page.getByRole("link", { name: new RegExp(chip) })).toBeVisible();
-    }
+    // Coming Soon modal opens & closes cleanly on Esc
+    await page.getByRole("button", { name: /Airport Feed/i }).click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await expect(page.getByText("Coming Soon")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).not.toBeVisible();
   });
 
-  test("submitting a valid registration navigates to /aircraft/G-EZBZ and renders photo attribution", async ({
+  test("aircraft detail page /aircraft/G-EZBZ renders metadata and photo attribution", async ({
     page,
   }) => {
     await page.route("**/_next/image*", (route) =>
@@ -40,12 +41,7 @@ test.describe("Tailcheck.io v1 Lookup Flow", () => {
       })
     );
 
-    await page.goto("/");
-    const input = page.getByLabel("Aircraft registration or ICAO24 hex code");
-    await input.fill("  g-ezbz ");
-    await page.getByRole("button", { name: "Lookup" }).click();
-
-    await expect(page).toHaveURL(/\/aircraft\/G-EZBZ$/);
+    await page.goto("/aircraft/G-EZBZ");
     await expect(page.getByRole("heading", { name: "G-EZBZ" })).toBeVisible();
     await expect(page.getByText("easyJet Airline")).toBeVisible();
     await expect(page.getByText("Airbus A319 111")).toBeVisible();
@@ -75,13 +71,13 @@ test.describe("Tailcheck.io v1 Lookup Flow", () => {
     ).toBeVisible();
   });
 
-  test("submitting invalid input shows inline validation error", async ({
+  test("submitting invalid input shows inline validation error without leaving /", async ({
     page,
   }) => {
     await page.goto("/");
-    const input = page.getByLabel("Aircraft registration or ICAO24 hex code");
+    const input = page.getByLabel("REG or HEX aircraft search");
     await input.fill("<script>");
-    await page.getByRole("button", { name: "Lookup" }).click();
+    await page.getByRole("button", { name: "Search" }).click();
 
     await expect(
       page.getByText(

@@ -8,7 +8,7 @@ test.describe("Tailcheck.io v4 3D Aircraft Livery Viewer", () => {
     page.on("pageerror", (err) => pageErrors.push(err.message));
 
     await page.goto("/");
-    await page.getByRole("link", { name: /3D Livery Viewer/i }).click();
+    await page.getByRole("link", { name: /3D Liveries/i }).click();
     await expect(page).toHaveURL(/\/3d$/);
 
     // Default model (A350-900) & Air India Vista livery loaded
