@@ -357,7 +357,7 @@ export default function CatalogPage() {
 
         {/* Floating Compare Bar */}
         {selectedForCompare.length > 0 && (
-          <div className="fixed bottom-4 left-4 right-4 md:left-64 z-40">
+          <div className="fixed bottom-4 left-4 right-4 z-40">
             <div className="max-w-3xl mx-auto rounded-xl bg-surface-container-lowest border border-primary/40 shadow-lg px-4 py-3 flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-mono text-[10px] uppercase tracking-wider text-on-surface-variant">
