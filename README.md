@@ -10,9 +10,10 @@ Open-access, zero-login aviation hub for avgeeks, planespotters, and ADS-B enthu
 ## Key Features
 
 - **Interactive 3D Earth Globe Hero & Live World Radar (`/`):**
-  - Lazy-loaded rotating 3D Earth globe (`three` / `@react-three/fiber`) with stylized continents, graticule grid, atmospheric rim glow, and 7 orbiting miniature aircraft along tilted great-circle arcs (adapts to Light & Dark mode without hijacking page scroll).
-  - Scroll down to `#live-radar` (or `/live`, which redirects to `/`) for a unified multi-aircraft world radar feed powered by server-side `adsb.lol` aggregation, interactive MapLibre GL JS markers, route arcs, and a zero-reroute slide-in aircraft dossier showing operator, tail logo, type, departure/destination airport names, ETA, altitude, speed, and heading.
-  - Instant **Tail Number & ICAO24 Mode-S Hex Lookup** (`/aircraft/[query]`) with MongoDB read-through caching, **Planespotters.net photography** with mandatory photographer attribution, and an **ICAO24 hex-allocation prefix fallback** when civil registries return `404` for military or unlisted airframes.
+  - Lazy-loaded photorealistic 3D Earth globe (`three` / `@react-three/fiber`) powered by local NASA Blue Marble / Three.js satellite textures (`earth_atmos_2048.jpg`, `earth_normal_2048.jpg`, `earth_specular_2048.jpg`, and rotating `earth_clouds_1024.png`), thin atmospheric rim, gentle drag-to-rotate (`enableZoom={false}`), and **5 miniature `/models/a320neo.glb` airliners** orbiting along faint great-circle arcs.
+  - Scroll down to `#live-radar` (or `/live`, which redirects to `/`) for a unified multi-aircraft world radar feed powered by server-side `adsb.lol` aggregation, interactive MapLibre GL JS **FlightRadar24-style minimalist aircraft icons** (`#FACC15` yellow / `#F97316` orange-red selected with glowing ring, jet/GA/helicopter silhouettes rotated by live heading), route arcs, preserved zoom on aircraft click, and desktop mouse-wheel zoom locked cleanly inside the map (`overscroll-behavior: contain`).
+  - Clicking any aircraft opens a zero-reroute slide-in dossier (desktop right panel / mobile bottom sheet) showing operator, tail logo, type, departure/destination airport names, ETA, altitude, speed, heading, and a **3-tier cached server-side photo pipeline** (`/api/v1/aircraft/photo` → Planespotters hex → Planespotters registration → MongoDB catalog model fallback with a `Representative {Model} photo` badge), complete with a skeleton loader and mandatory `Photo © {photographer}` attribution.
+  - Instant **Tail Number & ICAO24 Mode-S Hex Lookup** (`/aircraft/[query]`) with MongoDB read-through caching and an **ICAO24 hex-allocation prefix fallback** when civil registries return `404` for military or unlisted airframes.
 - **Universal Aircraft Directory & Side-by-Side Comparison (`/catalog` & `/compare`):**
   - **195 aircraft models** imported from curated CSV datasets in `data/` plus supplemental categories covering **Commercial (Narrow-Body, Wide-Body, Regional)**, **Cargo / Freighters**, **Fighter / Combat Jets**, **Developmental / Upcoming**, **Private Jets**, **Training Planes**, and **Helicopters**.
   - **180/195 real aircraft thumbnails** resolved from Wikipedia/Wikimedia (`upload.wikimedia.org` / `thumb.wikimedia.org`) with clean category SVG silhouette fallbacks for the remaining 15 models.
@@ -23,7 +24,7 @@ Open-access, zero-login aviation hub for avgeeks, planespotters, and ADS-B enthu
   - **5 preloaded realistic liveries per aircraft (25 total)** across **Airbus A320neo**, **Airbus A350-900**, **Airbus A380-800**, **Boeing 777-300ER**, and **Dassault Rafale**, painted onto each airliner's real UV atlas via a procedural 2D Canvas livery painter (`liveryTexture.ts`) with glossy white fuselages, satin grey wings, cockpit masks, cabin windows, airline titles, tail artwork, and painted engine cowlings.
   - Supports automatic drop-in overrides when you place custom assets at `public/textures/<modelSlug>-<liveryId>.png` or `public/models/<modelSlug>-<liveryId>.glb`.
 - **Responsive Light/Dark UI & Upcoming Roadmap:**
-  - Works across desktop, tablet (`768×1024`), and mobile (`390×844`) with a solid horizontal top navbar, `44×44px` mobile hamburger drawer & theme toggle, `100dvh` viewport locks, horizontally scrollable filter/livery strips, and a portaled `ComingSoonModal` for upcoming modules: **Airport Feed**, **Wikipedia**, and **Engines Feed**.
+  - Clean neutral Light (`#FFFFFF` / `#F8FAFC`) and Dark (`#0D1117` / `#131820`) surfaces with hairline borders, responsive across desktop, tablet (`768×1024`), and mobile (`390×844`) with a solid horizontal top navbar, `44×44px` mobile hamburger drawer & theme toggle, `100dvh` viewport locks, horizontally scrollable filter/livery strips, and a portaled `ComingSoonModal` for upcoming modules: **Airport Feed**, **Wikipedia**, and **Engines Feed**.
 - **Public & Server-Proxied:** Zero authentication, zero session cookies, and zero client-side upstream aviation API calls. All external requests run inside Next.js Route Handlers with Zod 4 validation, rate limiting, and security headers via `src/proxy.ts` and `next.config.ts`.
 
 ---
@@ -58,6 +59,7 @@ Exact dependency versions from [package.json](package.json):
 - **[OpenFreeMap](https://openfreemap.org/)** — Free vector basemap styles (`positron` light & `dark` themes) rendered with MapLibre GL JS.
 - **[OurAirports](https://ourairports.com/)** — Open airport coordinates, ICAO/IATA codes, and timezone seed data.
 - **Wikimedia / Wikipedia** — Aircraft catalog thumbnails hosted on `upload.wikimedia.org` / `thumb.wikimedia.org`.
+- **NASA Blue Marble / Three.js Planet Textures (`public/textures/earth/`):** Public-domain Earth albedo, normal, specular, and cloud maps bundled locally for zero external hotlink dependency.
 - **3D Aircraft Meshes (`public/models/`):**
   - `a320neo.glb`, `a350.glb`, `a380.glb` — `amvlab/aircraft-models` (**CC BY 4.0**)
   - `b777.glb` — `Flightradar24/fr24-3d-models` (`b773.glb`, converted to glTF 2.0 via `gltf-pipeline`, **GPL-2.0**)
@@ -74,6 +76,7 @@ tailcheck/
 ├── public/
 │   ├── images/                  # Static branding & aircraft image folder (public/images/aircraft/)
 │   ├── models/                  # glTF 2.0 aircraft meshes (a320neo, a350, a380, b777, rafale)
+│   ├── textures/earth/          # Local NASA Blue Marble / Three.js Earth & cloud textures
 │   ├── maplibre-gl-worker.mjs   # Self-hosted MapLibre Web Worker
 │   └── theme-init.js            # Pre-hydration Light/Dark theme initializer
 ├── src/
@@ -87,7 +90,7 @@ tailcheck/
 │   │   ├── 3d/page.tsx          # Interactive 3D aircraft livery viewer
 │   │   └── api/v1/              # Server-side Route Handlers
 │   │       ├── health/          # GET /api/v1/health
-│   │       ├── aircraft/        # lookup, live-feed, [hex]/live
+│   │       ├── aircraft/        # lookup, live-feed, photo, [hex]/live
 │   │       ├── catalog/         # aircraft, compare
 │   │       └── liveries/        # list & [modelSlug]
 │   ├── components/
@@ -99,10 +102,11 @@ tailcheck/
 │   │   ├── layout/              # AppShell, TopNav, ThemeToggle, ComingSoonModal, Footer
 │   │   └── ui/                  # AppLogo
 │   └── lib/
-│       ├── aviation/            # Lookup/live/feed/catalog/livery services & upstream adapters
+│       ├── aviation/            # Lookup/live/feed/photo/catalog/livery services & upstream adapters
 │       ├── db/
-│       │   ├── models/          # Mongoose 9 schemas (AircraftCache, IcaoAllocationPrefix, Airport,
-│       │   │                    #   AirlineAsset, FlightHistoryCache, AircraftModel, LiveryAsset)
+│       │   ├── models/          # Mongoose 9 schemas (AircraftCache, AircraftPhotoCache,
+│       │   │                    #   IcaoAllocationPrefix, Airport, AirlineAsset,
+│       │   │                    #   FlightHistoryCache, AircraftModel, LiveryAsset)
 │       │   ├── mongoose.ts      # globalThis cached connection singleton
 │       │   ├── seed-*.ts        # Idempotent MongoDB seed scripts
 │       │   └── *.json           # Generated aircraft catalog & resolved Wikipedia image map
@@ -125,6 +129,7 @@ tailcheck/
 | `GET /api/v1/health` | Health check endpoint reporting app and MongoDB status |
 | `GET /api/v1/aircraft/lookup?q=<reg\|hex>` | Lookup by tail registration or 6-char ICAO24 hex with cache & prefix fallback |
 | `GET /api/v1/aircraft/live-feed` | Multi-hub global airborne ADS-B feed (server-cached) |
+| `GET /api/v1/aircraft/photo?hex=...&reg=...&type=...` | 3-tier cached photo lookup (Planespotters hex → reg → catalog model fallback) |
 | `GET /api/v1/aircraft/[hex]/live` | Live telemetry, route enrichment, airport coords, ETA & airframe details |
 | `GET /api/v1/catalog/aircraft` | Search/filter/paginate the 195-model aircraft directory |
 | `GET /api/v1/catalog/compare?a=<slug>&b=<slug>` | Side-by-side attributes, numeric metrics, and `%` deltas |
