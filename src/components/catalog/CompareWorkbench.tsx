@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowLeftRight, ChevronDown } from "lucide-react";
+import { AircraftThumbnail } from "./AircraftThumbnail";
 import type {
   CatalogAircraftDto,
   CatalogCompareResponse,
@@ -17,24 +18,20 @@ interface CompareWorkbenchProps {
 const PRESETS = [
   {
     label: "A321neo vs A350-900 (Cross-Body)",
-    a: "airbus-a321neo",
-    b: "airbus-a350-900",
+    a: "a321neo",
+    b: "a350-900",
   },
   {
-    label: "Rafale vs F-35A (Fighters)",
+    label: "Rafale vs F-35 (Fighters)",
     a: "dassault-rafale",
-    b: "lockheed-martin-f-35a",
+    b: "lockheed-martin-f-35-lightning-ii",
   },
   {
     label: "Apache vs Chinook (Helicopters)",
-    a: "boeing-ah-64e",
-    b: "boeing-ch-47",
+    a: "boeing-ah-64e-apache",
+    b: "boeing-ch-47-chinook",
   },
 ];
-
-function formatBodyType(bodyType: string): string {
-  return bodyType.replace(/_/g, " ").toUpperCase();
-}
 
 export function CompareWorkbench({
   initialSlugA,
@@ -143,7 +140,7 @@ export function CompareWorkbench({
                   setSlugA(preset.a);
                   setSlugB(preset.b);
                 }}
-                className={`px-2.5 py-1 rounded font-mono text-[11px] transition-colors ${
+                className={`px-2.5 py-1 rounded font-mono text-[11px] transition-colors cursor-pointer ${
                   active
                     ? "bg-primary-fixed text-on-primary-fixed font-semibold"
                     : "bg-surface-container-lowest border border-surface-variant text-on-surface-variant hover:text-primary"
@@ -169,7 +166,7 @@ export function CompareWorkbench({
                 </span>
                 {a && (
                   <span className="px-2 py-0.5 rounded bg-surface-container border border-surface-variant font-mono text-[10px] uppercase text-on-surface-variant">
-                    {formatBodyType(a.bodyType)}
+                    {a.bodyType}
                   </span>
                 )}
               </div>
@@ -186,7 +183,7 @@ export function CompareWorkbench({
                   )}
                   {catalog.map((item) => (
                     <option key={item.slug} value={item.slug}>
-                      {item.manufacturer} {item.name} ({item.icaoTypeCode})
+                      {item.name} ({item.icaoTypeCode})
                     </option>
                   ))}
                 </select>
@@ -194,32 +191,12 @@ export function CompareWorkbench({
               </div>
 
               {a && (
-                <div className="grid grid-cols-3 gap-2 p-3 rounded-lg bg-surface-container-low border border-surface-variant text-xs">
-                  <div>
-                    <div className="font-mono text-[9px] uppercase text-on-surface-variant">
-                      ICAO Type
-                    </div>
-                    <div className="font-mono font-semibold text-primary">
-                      {a.icaoTypeCode}
-                    </div>
-                  </div>
-                  <div>
-                    <div className="font-mono text-[9px] uppercase text-on-surface-variant">
-                      First Flight
-                    </div>
-                    <div className="font-mono font-semibold text-on-surface">
-                      {a.specs.firstFlightYear}
-                    </div>
-                  </div>
-                  <div>
-                    <div className="font-mono text-[9px] uppercase text-on-surface-variant">
-                      Powerplant
-                    </div>
-                    <div className="font-medium text-on-surface truncate">
-                      {a.specs.engines}
-                    </div>
-                  </div>
-                </div>
+                <AircraftThumbnail
+                  src={a.imageUrl}
+                  alt={a.name}
+                  category={a.category}
+                  className="aspect-[16/9] w-full"
+                />
               )}
             </div>
           </div>
@@ -234,7 +211,7 @@ export function CompareWorkbench({
                 </span>
                 {b && (
                   <span className="px-2 py-0.5 rounded bg-surface-container border border-surface-variant font-mono text-[10px] uppercase text-on-surface-variant">
-                    {formatBodyType(b.bodyType)}
+                    {b.bodyType}
                   </span>
                 )}
               </div>
@@ -251,7 +228,7 @@ export function CompareWorkbench({
                   )}
                   {catalog.map((item) => (
                     <option key={item.slug} value={item.slug}>
-                      {item.manufacturer} {item.name} ({item.icaoTypeCode})
+                      {item.name} ({item.icaoTypeCode})
                     </option>
                   ))}
                 </select>
@@ -259,39 +236,62 @@ export function CompareWorkbench({
               </div>
 
               {b && (
-                <div className="grid grid-cols-3 gap-2 p-3 rounded-lg bg-surface-container-low border border-surface-variant text-xs">
-                  <div>
-                    <div className="font-mono text-[9px] uppercase text-on-surface-variant">
-                      ICAO Type
-                    </div>
-                    <div className="font-mono font-semibold text-on-surface">
-                      {b.icaoTypeCode}
-                    </div>
-                  </div>
-                  <div>
-                    <div className="font-mono text-[9px] uppercase text-on-surface-variant">
-                      First Flight
-                    </div>
-                    <div className="font-mono font-semibold text-on-surface">
-                      {b.specs.firstFlightYear}
-                    </div>
-                  </div>
-                  <div>
-                    <div className="font-mono text-[9px] uppercase text-on-surface-variant">
-                      Powerplant
-                    </div>
-                    <div className="font-medium text-on-surface truncate">
-                      {b.specs.engines}
-                    </div>
-                  </div>
-                </div>
+                <AircraftThumbnail
+                  src={b.imageUrl}
+                  alt={b.name}
+                  category={b.category}
+                  className="aspect-[16/9] w-full"
+                />
               )}
             </div>
           </div>
         </div>
       </section>
 
-      {/* 12-Column Comparison Matrix */}
+      {/* CSV Attribute Comparison Table */}
+      {comparison && (
+        <section className="px-4 sm:px-6 pt-5">
+          <div className="rounded-xl bg-surface-container-lowest border border-surface-variant overflow-hidden">
+            <div className="px-5 py-3 bg-surface-container-low border-b border-surface-variant">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
+                Overview &amp; Attributes
+              </h2>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr className="border-b border-surface-variant font-mono text-[10px] uppercase text-on-surface-variant">
+                    <th className="py-2.5 px-5 w-1/5">Attribute</th>
+                    <th className="py-2.5 px-5 w-2/5 text-primary">
+                      {comparison.aircraftA.name}
+                    </th>
+                    <th className="py-2.5 px-5 w-2/5">
+                      {comparison.aircraftB.name}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-surface-variant">
+                  {comparison.attributes.map((row) => (
+                    <tr key={row.label}>
+                      <td className="py-2.5 px-5 font-medium text-on-surface-variant">
+                        {row.label}
+                      </td>
+                      <td className="py-2.5 px-5 text-on-surface">
+                        {row.valueA}
+                      </td>
+                      <td className="py-2.5 px-5 text-on-surface">
+                        {row.valueB}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 12-Column Numeric Performance Comparison Matrix */}
       <section className="px-4 sm:px-6 pt-5">
         <div className="rounded-xl bg-surface-container-lowest border border-surface-variant p-5 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-surface-variant">
@@ -322,6 +322,11 @@ export function CompareWorkbench({
           ) : !comparison ? (
             <p className="font-mono text-xs text-error py-6 text-center">
               Unable to load comparison for the selected aircraft.
+            </p>
+          ) : comparison.metrics.length === 0 ? (
+            <p className="font-mono text-xs text-on-surface-variant py-4 text-center">
+              Numeric dimension metrics are not yet indexed for this pair — see
+              Overview &amp; Attributes above.
             </p>
           ) : (
             <div className="space-y-4">
@@ -370,8 +375,8 @@ export function CompareWorkbench({
                           row.deltaPct > 0
                             ? "bg-tertiary-fixed text-on-tertiary-fixed"
                             : row.deltaPct < 0
-                            ? "bg-surface-container text-on-surface-variant"
-                            : "bg-surface-container-low text-on-surface-variant"
+                              ? "bg-surface-container text-on-surface-variant"
+                              : "bg-surface-container-low text-on-surface-variant"
                         }`}
                       >
                         {row.deltaPct > 0 ? "+" : ""}

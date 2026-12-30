@@ -9,8 +9,8 @@ interface ComparePageProps {
 
 export default async function ComparePage({ searchParams }: ComparePageProps) {
   const sp = await searchParams;
-  const initialSlugA = sp.a?.trim().toLowerCase() || "airbus-a321neo";
-  const initialSlugB = sp.b?.trim().toLowerCase() || "airbus-a350-900";
+  const initialSlugA = sp.a?.trim().toLowerCase() || "a321neo";
+  const initialSlugB = sp.b?.trim().toLowerCase() || "a350-900";
 
   return (
     <AppShell>
