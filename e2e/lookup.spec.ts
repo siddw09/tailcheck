@@ -25,7 +25,7 @@ test.describe("Tailcheck.io v1 Lookup Flow", () => {
     // Coming Soon modal opens & closes cleanly on Esc
     await page.getByRole("button", { name: /Airport Feed/i }).click();
     await expect(page.getByRole("dialog")).toBeVisible();
-    await expect(page.getByText("Coming Soon")).toBeVisible();
+    await expect(page.getByText("Coming Soon", { exact: true })).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).not.toBeVisible();
   });
