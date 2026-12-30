@@ -365,7 +365,10 @@ export function LiveRadarWorkspace() {
       <div className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-x-hidden lg:overflow-hidden">
         {/* Default State Live Aircraft List (Mobile: below map with collapsible bar; Desktop: left column) */}
         {!isSelected && (
-          <aside className="order-2 lg:order-1 flex-none w-full lg:w-80 bg-surface-container-lowest border-t lg:border-t-0 lg:border-r border-surface-variant flex flex-col lg:h-full overflow-hidden">
+          <aside
+            key="feed-panel"
+            className="order-2 lg:order-1 flex-none w-full lg:w-80 bg-surface-container-lowest border-t lg:border-t-0 lg:border-r border-surface-variant flex flex-col lg:h-full overflow-hidden"
+          >
             {/* Mobile Toggle + Refresh Bar */}
             <div className="px-3 sm:px-4 py-2 bg-surface-container-low border-b border-surface-variant flex items-center justify-between gap-2">
               <button
@@ -444,6 +447,7 @@ export function LiveRadarWorkspace() {
 
         {/* World Radar Map Canvas */}
         <div
+          key="world-radar-map-slot"
           className={`order-1 lg:order-2 w-full lg:flex-1 min-w-0 relative ${
             isSelected
               ? "h-[40dvh] min-h-[240px] lg:h-full"
@@ -463,6 +467,7 @@ export function LiveRadarWorkspace() {
         {/* Selected State Right-Side Info Column (Mobile: Slide-Up Sheet / Full-Width Card) */}
         {isSelected && (
           <aside
+            key="detail-panel"
             data-testid="selected-aircraft-panel"
             className="order-3 flex-none w-full lg:w-[400px] xl:w-[420px] -mt-3 lg:mt-0 relative z-20 rounded-t-2xl lg:rounded-none bg-surface-container-lowest border-t lg:border-t-0 lg:border-l border-surface-variant shadow-xl lg:shadow-none flex flex-col lg:h-full overflow-hidden"
           >

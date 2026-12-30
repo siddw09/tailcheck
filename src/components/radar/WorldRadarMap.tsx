@@ -113,16 +113,18 @@ export function WorldRadarMap({
   destination,
   onSelectAircraft,
 }: WorldRadarMapProps) {
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markersRef = useRef<Map<string, maplibregl.Marker>>(new Map());
   const onSelectRef = useRef(onSelectAircraft);
+  const lastCenteredHexRef = useRef<string | null>(null);
 
   useEffect(() => {
     onSelectRef.current = onSelectAircraft;
   }, [onSelectAircraft]);
 
-  // Initialize MapLibre once
+  // Initialize MapLibre strictly once
   useEffect(() => {
     if (!containerRef.current) return;
 
@@ -134,7 +136,7 @@ export function WorldRadarMap({
       center: [35, 28],
       zoom: 2.1,
       minZoom: 1.2,
-      cooperativeGestures: true,
+      scrollZoom: true,
       attributionControl: false,
     });
 
@@ -164,7 +166,21 @@ export function WorldRadarMap({
     };
   }, []);
 
-  // Resize map smoothly when left/right panels expand or collapse
+  // Lock desktop mouse-wheel scrolling strictly to the map (never scrolls outer page, even at min/max zoom)
+  useEffect(() => {
+    const wrapper = wrapperRef.current;
+    if (!wrapper) return;
+
+    const handleWheel = (e: WheelEvent) => {
+      e.preventDefault();
+    };
+    wrapper.addEventListener("wheel", handleWheel, { passive: false });
+    return () => {
+      wrapper.removeEventListener("wheel", handleWheel);
+    };
+  }, []);
+
+  // Resize map smoothly when left/right panels expand or collapse (never resets zoom or center)
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -298,17 +314,16 @@ export function WorldRadarMap({
     };
 
     if (selectedHex && selectedPosition) {
-      map.flyTo({
-        center: [selectedPosition.lon, selectedPosition.lat],
-        zoom: 5.0,
-        duration: 700,
-      });
+      if (lastCenteredHexRef.current !== selectedHex) {
+        lastCenteredHexRef.current = selectedHex;
+        // Preserve the user's exact current zoom level — never zoom out or call fitBounds
+        map.easeTo({
+          center: [selectedPosition.lon, selectedPosition.lat],
+          duration: 350,
+        });
+      }
     } else if (!selectedHex) {
-      map.flyTo({
-        center: [35, 28],
-        zoom: 2.1,
-        duration: 600,
-      });
+      lastCenteredHexRef.current = null;
     }
 
     if (map.isStyleLoaded()) {
@@ -319,7 +334,11 @@ export function WorldRadarMap({
   }, [selectedHex, selectedPosition, origin, destination]);
 
   return (
-    <div className="relative w-full h-full min-h-[240px] bg-surface-container">
+    <div
+      ref={wrapperRef}
+      style={{ overscrollBehavior: "contain" }}
+      className="relative w-full h-full min-h-[240px] bg-surface-container overscroll-contain"
+    >
       <div
         ref={containerRef}
         className="w-full h-full"

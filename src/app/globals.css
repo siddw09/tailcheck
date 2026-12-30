@@ -3,55 +3,55 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Surfaces & Canvas (Aero Precision Telemetry) */
-  --color-background: #FAF8FF;
-  --color-surface: #FAF8FF;
+  /* Surfaces & Canvas (Clean Light Mode) */
+  --color-background: #F8FAFC;
+  --color-surface: #F8FAFC;
   --color-surface-container-lowest: #FFFFFF;
-  --color-surface-container-low: #F2F3FF;
-  --color-surface-container: #EAEDFF;
-  --color-surface-container-high: #E2E7FF;
-  --color-surface-container-highest: #DAE2FD;
-  --color-surface-variant: #DAE2FD;
-  --color-surface-dim: #D2D9F4;
-  --color-surface-tint: #4059AA;
+  --color-surface-container-low: #F1F5F9;
+  --color-surface-container: #E2E8F0;
+  --color-surface-container-high: #CBD5E1;
+  --color-surface-container-highest: #CBD5E1;
+  --color-surface-variant: #E2E8F0;
+  --color-surface-dim: #CBD5E1;
+  --color-surface-tint: #1D4ED8;
 
   /* Ink & Borders */
-  --color-on-background: #131B2E;
-  --color-on-surface: #131B2E;
-  --color-on-surface-variant: #444651;
-  --color-outline: #757682;
-  --color-outline-variant: #C5C5D3;
+  --color-on-background: #0F172A;
+  --color-on-surface: #0F172A;
+  --color-on-surface-variant: #475569;
+  --color-outline: #64748B;
+  --color-outline-variant: #CBD5E1;
 
-  /* Brand & Telemetry Accents */
-  --color-primary: #00236F;
+  /* Brand & Accents */
+  --color-primary: #1D4ED8;
   --color-on-primary: #FFFFFF;
   --color-primary-container: #1E3A8A;
-  --color-on-primary-container: #90A8FF;
-  --color-primary-fixed: #DCE1FF;
-  --color-on-primary-fixed: #00164E;
-  --color-secondary: #006591;
+  --color-on-primary-container: #DBEAFE;
+  --color-primary-fixed: #DBEAFE;
+  --color-on-primary-fixed: #1E3A8A;
+  --color-secondary: #0369A1;
   --color-on-secondary: #FFFFFF;
-  --color-secondary-container: #39B8FD;
-  --color-on-secondary-container: #004666;
-  --color-inverse-surface: #283044;
+  --color-secondary-container: #0284C7;
+  --color-on-secondary-container: #E0F2FE;
+  --color-inverse-surface: #334155;
 
-  /* Live / Status Beacons (Emerald) */
-  --color-tertiary: #00311F;
-  --color-tertiary-container: #004A31;
-  --color-on-tertiary-container: #27C38A;
-  --color-tertiary-fixed: #6FFBBE;
-  --color-on-tertiary-fixed: #002113;
-  --color-tertiary-fixed-dim: #4EDEA3;
+  /* Live / Status Accents */
+  --color-tertiary: #064E3B;
+  --color-tertiary-container: #047857;
+  --color-on-tertiary-container: #A7F3D0;
+  --color-tertiary-fixed: #D1FAE5;
+  --color-on-tertiary-fixed: #064E3B;
+  --color-tertiary-fixed-dim: #10B981;
 
   /* Semantic: Military & Error */
   --color-mil-bg: #FEF3C7;
   --color-mil-ink: #92400E;
   --color-mil-border: #FDE68A;
-  --color-error: #BA1A1A;
-  --color-error-container: #FFDAD6;
-  --color-on-error-container: #93000A;
+  --color-error: #B91C1C;
+  --color-error-container: #FEE2E2;
+  --color-on-error-container: #7F1D1D;
 
-  /* Legacy/Alias tokens for compatibility */
+  /* Compatibility Aliases */
   --color-canvas: var(--color-surface-container-lowest);
   --color-border: var(--color-surface-variant);
   --color-ink-primary: var(--color-on-surface);
@@ -65,36 +65,36 @@
 
 html.dark {
   color-scheme: dark;
-  --color-background: #0B1120;
-  --color-surface: #0B1120;
-  --color-surface-container-lowest: #0F172A;
-  --color-surface-container-low: #162036;
-  --color-surface-container: #1E293B;
-  --color-surface-container-high: #283548;
-  --color-surface-container-highest: #334155;
-  --color-surface-variant: #1E293B;
+  --color-background: #0D1117;
+  --color-surface: #0D1117;
+  --color-surface-container-lowest: #131820;
+  --color-surface-container-low: #171D26;
+  --color-surface-container: #1F2631;
+  --color-surface-container-high: #28313E;
+  --color-surface-container-highest: #323D4D;
+  --color-surface-variant: rgba(255, 255, 255, 0.08);
 
-  --color-on-background: #F1F5F9;
-  --color-on-surface: #F1F5F9;
+  --color-on-background: #F8FAFC;
+  --color-on-surface: #F8FAFC;
   --color-on-surface-variant: #94A3B8;
   --color-outline: #64748B;
-  --color-outline-variant: #475569;
+  --color-outline-variant: rgba(255, 255, 255, 0.14);
 
-  --color-primary: #60A5FA;
-  --color-on-primary: #0B1120;
+  --color-primary: #3B82F6;
+  --color-on-primary: #FFFFFF;
   --color-primary-container: #2563EB;
   --color-on-primary-container: #DBEAFE;
-  --color-primary-fixed: #1E3A8A;
+  --color-primary-fixed: #1E3A5F;
   --color-on-primary-fixed: #DBEAFE;
   --color-secondary: #38BDF8;
   --color-secondary-container: #0284C7;
   --color-inverse-surface: #64748B;
 
-  --color-tertiary-container: #34D399;
-  --color-on-tertiary-container: #10B981;
+  --color-tertiary-container: #10B981;
+  --color-on-tertiary-container: #34D399;
   --color-tertiary-fixed: #064E3B;
   --color-on-tertiary-fixed: #6EE7B7;
-  --color-tertiary-fixed-dim: #34D399;
+  --color-tertiary-fixed-dim: #10B981;
 
   --color-mil-bg: #451A03;
   --color-mil-ink: #FDE68A;

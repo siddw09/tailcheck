@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowDown, ChevronDown, Compass, Box } from "lucide-react";
+import { ArrowDown, ChevronDown } from "lucide-react";
 import { RotatingGlobeLoader } from "./RotatingGlobeLoader";
 
 export function LandingHero() {
@@ -16,85 +16,59 @@ export function LandingHero() {
   return (
     <section
       aria-label="Tailcheck.io hero"
-      className="relative min-h-[calc(100dvh-56px)] w-full flex flex-col justify-between overflow-x-hidden bg-background"
+      className="relative min-h-[calc(100dvh-56px)] w-full flex flex-col justify-between overflow-x-hidden bg-white dark:bg-[#0D1117]"
     >
-      {/* Subtle aero coordinate dot backdrop */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-45"
-        style={{
-          backgroundImage:
-            "radial-gradient(var(--color-outline-variant) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-        }}
-      />
-
-      {/* Soft ambient radial highlight behind globe */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/4 -translate-x-1/2 w-[520px] h-[520px] rounded-full bg-primary-fixed/45 dark:bg-primary-fixed/20 blur-3xl"
-      />
-
-      <div className="relative z-10 flex-1 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-12 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10">
-        {/* Left / Visual Side: Rotating 3D Earth Globe */}
-        <div className="lg:col-span-6 w-full h-[300px] sm:h-[400px] lg:h-[520px] flex items-center justify-center">
+      <div className="flex-1 w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12">
+        {/* Left / Visual Side: Realistic 3D Earth Globe */}
+        <div className="lg:col-span-6 w-full h-[320px] sm:h-[420px] lg:h-[540px] flex items-center justify-center">
           <RotatingGlobeLoader />
         </div>
 
-        {/* Right / Copy Side: Punchy Headline & Scroll CTA */}
-        <div className="lg:col-span-6 flex flex-col items-center text-center lg:items-start lg:text-left space-y-5 sm:space-y-6">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest border border-surface-variant font-mono text-[9.5px] sm:text-[11px] font-semibold uppercase tracking-wide sm:tracking-wider text-primary shadow-xs whitespace-nowrap">
-            <span className="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim animate-pulse shrink-0" />
-            <span>Open-Access Hub · Live ADS-B · 3D Liveries</span>
-          </span>
-
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-on-surface leading-[1.06]">
-            Every sky. Every tail.{" "}
-            <span className="text-primary">Decoded live.</span>
+        {/* Right / Copy Side: Clean, Punchy Headline & Primary CTA */}
+        <div className="lg:col-span-6 flex flex-col items-center text-center lg:items-start lg:text-left space-y-5">
+          <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-tight text-slate-900 dark:text-[#F8FAFC] leading-[1.08]">
+            Every sky. Every tail. Decoded live.
           </h1>
 
-          <p className="text-sm sm:text-base text-on-surface-variant max-w-xl leading-relaxed">
-            Scroll down to explore real-time global traffic on an interactive
-            world radar, look up any registration or ICAO24 hex, compare 195+
-            aircraft, and inspect 3D airline liveries.
+          <p className="text-base sm:text-lg text-slate-600 dark:text-[#94A3B8] max-w-lg leading-relaxed">
+            Track global ADS-B traffic, look up any registration or ICAO24 hex,
+            compare 195+ aircraft, and inspect 3D liveries — no login required.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
             <a
               href="#live-radar"
               onClick={scrollToRadar}
-              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-container text-on-primary text-sm font-semibold shadow-sm transition-colors"
+              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-[#0F172A] hover:bg-[#1E293B] text-white dark:bg-white dark:hover:bg-slate-200 dark:text-[#0D1117] text-sm font-semibold transition-colors"
             >
               <span>Explore Live Radar</span>
               <ArrowDown className="w-4 h-4" />
             </a>
             <Link
               href="/catalog"
-              className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-xl bg-surface-container-lowest hover:bg-surface-container border border-surface-variant text-on-surface text-sm font-medium transition-colors"
+              className="inline-flex items-center min-h-[44px] px-4 py-2.5 rounded-lg border border-[#E2E8F0] dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/5 text-slate-700 dark:text-[#F8FAFC] text-sm font-medium transition-colors"
             >
-              <Compass className="w-4 h-4 text-primary" />
-              <span>Catalog</span>
+              Aircraft Catalog
             </Link>
             <Link
               href="/3d"
-              className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-xl bg-surface-container-lowest hover:bg-surface-container border border-surface-variant text-on-surface text-sm font-medium transition-colors"
+              className="inline-flex items-center min-h-[44px] px-4 py-2.5 rounded-lg border border-[#E2E8F0] dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/5 text-slate-700 dark:text-[#F8FAFC] text-sm font-medium transition-colors"
             >
-              <Box className="w-4 h-4 text-primary" />
-              <span>3D Liveries</span>
+              3D Liveries
             </Link>
           </div>
         </div>
       </div>
 
-      {/* Subtle animated scroll indicator at bottom of hero */}
-      <div className="relative z-10 pb-4 flex justify-center">
+      {/* Subtle Scroll Cue */}
+      <div className="pb-5 flex justify-center">
         <a
           href="#live-radar"
           onClick={scrollToRadar}
           aria-label="Scroll down to Live World Radar"
-          className="inline-flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors font-mono text-[10px] uppercase tracking-widest"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-[#94A3B8] hover:text-slate-900 dark:hover:text-white transition-colors"
         >
-          <span>Scroll to Radar</span>
+          <span>Live World Radar</span>
           <ChevronDown className="w-4 h-4 animate-bounce" />
         </a>
       </div>

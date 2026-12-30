@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { Suspense, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Line } from "@react-three/drei";
+import { Line, OrbitControls, useGLTF, useTexture } from "@react-three/drei";
 import * as THREE from "three";
 
-const GLOBE_RADIUS = 1.9;
+const GLOBE_RADIUS = 1.88;
+const AIRLINER_GLB_URL = "/models/a320neo.glb";
 
 interface OrbitConfig {
   id: string;
@@ -19,43 +20,11 @@ interface OrbitConfig {
 }
 
 const ORBITS: OrbitConfig[] = [
-  { id: "o1", radius: 2.18, tiltX: 0.42, tiltZ: 0.25, speed: 0.34, phase: 0.2, bankRad: 0.14, direction: 1 },
-  { id: "o2", radius: 2.24, tiltX: -0.62, tiltZ: 0.55, speed: 0.28, phase: 1.7, bankRad: -0.12, direction: 1 },
-  { id: "o3", radius: 2.16, tiltX: 0.98, tiltZ: -0.35, speed: 0.39, phase: 3.1, bankRad: 0.1, direction: -1 },
-  { id: "o4", radius: 2.28, tiltX: -0.28, tiltZ: -0.82, speed: 0.25, phase: 4.4, bankRad: -0.14, direction: 1 },
-  { id: "o5", radius: 2.21, tiltX: 0.18, tiltZ: 1.05, speed: 0.32, phase: 5.2, bankRad: 0.12, direction: -1 },
-  { id: "o6", radius: 2.31, tiltX: -0.88, tiltZ: -0.22, speed: 0.29, phase: 2.4, bankRad: 0.08, direction: 1 },
-  { id: "o7", radius: 2.19, tiltX: 0.68, tiltZ: 0.72, speed: 0.36, phase: 0.9, bankRad: -0.1, direction: -1 },
-];
-
-// Simplified world continent polygons in [lon, lat] degrees
-const CONTINENTS: Array<Array<[number, number]>> = [
-  // North America
-  [[-168,66],[-158,70],[-140,70],[-124,71],[-108,72],[-95,70],[-82,68],[-78,62],[-65,58],[-55,50],[-66,44],[-75,38],[-81,31],[-81,25],[-84,29],[-91,29],[-97,26],[-96,19],[-88,18],[-84,11],[-79,9],[-85,11],[-94,16],[-105,21],[-111,29],[-117,33],[-124,40],[-125,49],[-135,57],[-148,61],[-162,56]],
-  // Greenland
-  [[-52,61],[-44,60],[-24,69],[-19,77],[-28,82],[-52,82],[-66,76],[-58,68]],
-  // South America
-  [[-79,9],[-73,11],[-62,10],[-50,2],[-35,-6],[-38,-14],[-42,-23],[-50,-30],[-57,-38],[-65,-46],[-69,-55],[-74,-49],[-73,-36],[-71,-20],[-81,-5],[-79,2]],
-  // Europe
-  [[-9,37],[-9,43],[-3,47],[2,51],[7,54],[10,59],[5,62],[15,69],[28,70],[38,67],[48,64],[56,60],[54,50],[43,46],[34,46],[27,42],[24,38],[16,40],[12,44],[5,43],[-5,36]],
-  // UK & Ireland
-  [[-6,50],[-1,51],[1,53],[-2,58],[-6,58],[-5,53]],
-  // Africa
-  [[-17,15],[-13,28],[-6,35],[4,37],[11,37],[12,33],[22,32],[32,31],[37,22],[43,12],[51,11],[45,2],[40,-10],[35,-24],[28,-33],[18,-34],[14,-24],[12,-12],[9,3],[2,5],[-8,5],[-14,9]],
-  // Madagascar
-  [[44,-25],[47,-25],[50,-14],[47,-13],[44,-20]],
-  // Asia + India + Middle East + SE Asia
-  [[27,41],[36,37],[36,32],[42,20],[52,16],[59,22],[52,29],[60,26],[67,25],[72,21],[77,8],[80,14],[88,22],[92,22],[98,16],[102,4],[104,1],[106,10],[109,15],[110,21],[120,24],[122,31],[124,38],[129,36],[131,42],[136,45],[141,53],[155,58],[162,65],[175,66],[168,70],[140,72],[112,75],[85,73],[64,71],[54,66],[48,60],[44,48],[35,44]],
-  // Japan
-  [[130,32],[134,34],[140,36],[142,40],[145,44],[141,44],[137,37],[132,33]],
-  // Indonesia / Philippines stylized
-  [[96,5],[105,-5],[114,-7],[118,-3],[110,1],[102,2]],
-  // Australia
-  [[114,-22],[122,-17],[132,-12],[139,-14],[142,-11],[149,-20],[153,-28],[149,-37],[140,-38],[132,-32],[123,-34],[115,-34],[113,-27]],
-  // New Zealand
-  [[167,-46],[174,-41],[178,-37],[175,-36],[170,-42]],
-  // Antarctica subtle polar rim
-  [[-180,-73],[-140,-75],[-95,-72],[-50,-67],[-10,-72],[40,-69],[95,-67],[145,-68],[180,-73],[180,-90],[-180,-90]],
+  { id: "o1", radius: 2.15, tiltX: 0.44, tiltZ: 0.22, speed: 0.24, phase: 0.3, bankRad: 0.14, direction: 1 },
+  { id: "o2", radius: 2.21, tiltX: -0.58, tiltZ: 0.52, speed: 0.21, phase: 2.1, bankRad: -0.12, direction: 1 },
+  { id: "o3", radius: 2.17, tiltX: 0.96, tiltZ: -0.34, speed: 0.27, phase: 3.6, bankRad: 0.11, direction: -1 },
+  { id: "o4", radius: 2.24, tiltX: -0.25, tiltZ: -0.78, speed: 0.19, phase: 4.9, bankRad: -0.13, direction: 1 },
+  { id: "o5", radius: 2.19, tiltX: 0.28, tiltZ: 1.02, speed: 0.23, phase: 1.2, bankRad: 0.12, direction: -1 },
 ];
 
 function subscribeTheme(callback: () => void) {
@@ -75,103 +44,50 @@ function getServerThemeSnapshot(): boolean {
   return false;
 }
 
-function createEarthTexture(isDark: boolean): THREE.CanvasTexture {
-  const W = 2048;
-  const H = 1024;
+/**
+ * Converts a specular map (white oceans, dark land) into a PBR roughness map
+ * so oceans catch subtle sunlight while landmasses stay matte and crisp.
+ */
+function buildRoughnessMapFromSpecular(
+  specularTex: THREE.Texture
+): THREE.CanvasTexture | null {
+  const img = specularTex.image as HTMLImageElement | ImageBitmap | undefined;
+  if (!img || typeof document === "undefined") return null;
+
+  const w = 512;
+  const h = 256;
   const canvas = document.createElement("canvas");
-  canvas.width = W;
-  canvas.height = H;
+  canvas.width = w;
+  canvas.height = h;
   const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
 
-  if (ctx) {
-    // Ocean gradient
-    const grad = ctx.createLinearGradient(0, 0, 0, H);
-    if (isDark) {
-      grad.addColorStop(0, "#132E52");
-      grad.addColorStop(0.5, "#0E2340");
-      grad.addColorStop(1, "#132E52");
-    } else {
-      grad.addColorStop(0, "#BFDBFE");
-      grad.addColorStop(0.5, "#DBEAFE");
-      grad.addColorStop(1, "#BFDBFE");
-    }
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, H);
-
-    // Subtle lat/lon aviation graticule
-    ctx.strokeStyle = isDark ? "rgba(56, 189, 248, 0.22)" : "rgba(29, 78, 216, 0.14)";
-    ctx.lineWidth = 1.6;
-    for (let lon = -180; lon <= 180; lon += 15) {
-      const x = ((lon + 180) / 360) * W;
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, H);
-      ctx.stroke();
-    }
-    for (let lat = -75; lat <= 75; lat += 15) {
-      const y = ((90 - lat) / 180) * H;
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(W, y);
-      ctx.stroke();
-    }
-
-    // Stylized continents
-    ctx.fillStyle = isDark ? "#2563EB" : "#1D4ED8";
-    ctx.strokeStyle = isDark ? "rgba(125, 211, 252, 0.7)" : "rgba(147, 197, 253, 0.6)";
-    ctx.lineWidth = 2;
-
-    for (const poly of CONTINENTS) {
-      ctx.beginPath();
-      poly.forEach(([lon, lat], idx) => {
-        const x = ((lon + 180) / 360) * W;
-        const y = ((90 - lat) / 180) * H;
-        if (idx === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      });
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-    }
-
-    // Subtle aviation hub beacon dots (LHR, JFK, DXB, DEL, SIN, HND, SYD, GRU)
-    const hubs: Array<[number, number]> = [
-      [-0.45, 51.47],
-      [-73.78, 40.64],
-      [55.36, 25.25],
-      [77.1, 28.56],
-      [103.99, 1.36],
-      [139.78, 35.55],
-      [151.18, -33.95],
-      [-46.47, -23.43],
-    ];
-    for (const [lon, lat] of hubs) {
-      const x = ((lon + 180) / 360) * W;
-      const y = ((90 - lat) / 180) * H;
-      ctx.fillStyle = isDark ? "rgba(52, 211, 153, 0.35)" : "rgba(16, 185, 129, 0.35)";
-      ctx.beginPath();
-      ctx.arc(x, y, 10, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = isDark ? "#6EE7B7" : "#10B981";
-      ctx.beginPath();
-      ctx.arc(x, y, 4.5, 0, Math.PI * 2);
-      ctx.fill();
-    }
+  ctx.drawImage(img as CanvasImageSource, 0, 0, w, h);
+  const imageData = ctx.getImageData(0, 0, w, h);
+  const data = imageData.data;
+  for (let i = 0; i < data.length; i += 4) {
+    // High specular (ocean ~255) -> low roughness (~0.32 -> 82)
+    // Low specular (land ~0)    -> high roughness (~0.90 -> 230)
+    const spec = data[i] / 255;
+    const rough = Math.round((0.9 - spec * 0.56) * 255);
+    data[i] = rough;
+    data[i + 1] = rough;
+    data[i + 2] = rough;
+    data[i + 3] = 255;
   }
+  ctx.putImageData(imageData, 0, 0);
 
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 4;
-  texture.needsUpdate = true;
-  return texture;
+  const roughTex = new THREE.CanvasTexture(canvas);
+  roughTex.needsUpdate = true;
+  return roughTex;
 }
 
-function AtmosphereHalo({ isDark }: { isDark: boolean }) {
-  const outerGlowMat = useMemo(() => {
+function ThinAtmosphere({ isDark }: { isDark: boolean }) {
+  const rimMat = useMemo(() => {
     return new THREE.ShaderMaterial({
       uniforms: {
-        uColor: { value: new THREE.Color(isDark ? "#38BDF8" : "#3B82F6") },
-        uIntensity: { value: isDark ? 0.55 : 0.35 },
+        uColor: { value: new THREE.Color(isDark ? "#60A5FA" : "#93C5FD") },
+        uOpacity: { value: isDark ? 0.34 : 0.24 },
       },
       vertexShader: `
         varying vec3 vNormal;
@@ -185,104 +101,90 @@ function AtmosphereHalo({ isDark }: { isDark: boolean }) {
       `,
       fragmentShader: `
         uniform vec3 uColor;
-        uniform float uIntensity;
+        uniform float uOpacity;
         varying vec3 vNormal;
         varying vec3 vViewDir;
         void main() {
-          float facing = max(dot(-vNormal, vViewDir), 0.0);
-          float glow = pow(facing, 4.2) * uIntensity;
-          gl_FragColor = vec4(uColor, clamp(glow, 0.0, 0.65));
+          float rim = pow(1.0 - max(dot(vNormal, vViewDir), 0.0), 4.0);
+          gl_FragColor = vec4(uColor, clamp(rim * uOpacity, 0.0, 0.4));
         }
       `,
-      side: THREE.BackSide,
+      transparent: true,
+      depthWrite: false,
       blending: isDark ? THREE.AdditiveBlending : THREE.NormalBlending,
-      transparent: true,
-      depthWrite: false,
-    });
-  }, [isDark]);
-
-  const innerRimMat = useMemo(() => {
-    return new THREE.ShaderMaterial({
-      uniforms: {
-        uColor: { value: new THREE.Color(isDark ? "#7DD3FC" : "#60A5FA") },
-        uIntensity: { value: isDark ? 0.48 : 0.3 },
-      },
-      vertexShader: `
-        varying vec3 vNormal;
-        varying vec3 vViewDir;
-        void main() {
-          vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
-          vNormal = normalize(normalMatrix * normal);
-          vViewDir = normalize(-mvPos.xyz);
-          gl_Position = projectionMatrix * mvPos;
-        }
-      `,
-      fragmentShader: `
-        uniform vec3 uColor;
-        uniform float uIntensity;
-        varying vec3 vNormal;
-        varying vec3 vViewDir;
-        void main() {
-          float fresnel = pow(1.0 - max(dot(vNormal, vViewDir), 0.0), 3.2);
-          gl_FragColor = vec4(uColor, clamp(fresnel * uIntensity, 0.0, 0.65));
-        }
-      `,
-      transparent: true,
-      depthWrite: false,
     });
   }, [isDark]);
 
   return (
-    <>
-      <mesh>
-        <sphereGeometry args={[GLOBE_RADIUS * 1.18, 48, 48]} />
-        <primitive object={outerGlowMat} attach="material" />
-      </mesh>
-      <mesh>
-        <sphereGeometry args={[GLOBE_RADIUS * 1.006, 48, 48]} />
-        <primitive object={innerRimMat} attach="material" />
-      </mesh>
-    </>
+    <mesh>
+      <sphereGeometry args={[GLOBE_RADIUS * 1.018, 64, 64]} />
+      <primitive object={rimMat} attach="material" />
+    </mesh>
   );
 }
 
-function MiniJet({ color, beaconColor }: { color: string; beaconColor: string }) {
-  return (
-    <group scale={0.105}>
-      {/* Fuselage along +Z (nose at +Z) */}
-      <mesh rotation={[Math.PI / 2, 0, 0]}>
-        <capsuleGeometry args={[0.24, 1.5, 6, 12]} />
-        <meshStandardMaterial color={color} roughness={0.3} metalness={0.2} />
-      </mesh>
-      {/* Swept main wings */}
-      <mesh position={[0, -0.02, 0.02]}>
-        <boxGeometry args={[2.5, 0.06, 0.55]} />
-        <meshStandardMaterial color={color} roughness={0.35} metalness={0.25} />
-      </mesh>
-      {/* Horizontal stabilizers */}
-      <mesh position={[0, 0.05, -0.82]}>
-        <boxGeometry args={[1.05, 0.05, 0.28]} />
-        <meshStandardMaterial color={color} roughness={0.35} metalness={0.25} />
-      </mesh>
-      {/* Vertical tail fin */}
-      <mesh position={[0, 0.34, -0.78]} rotation={[-0.35, 0, 0]}>
-        <boxGeometry args={[0.07, 0.62, 0.42]} />
-        <meshStandardMaterial color={beaconColor} roughness={0.35} metalness={0.2} />
-      </mesh>
-      {/* Tiny navigation beacon glow */}
-      <mesh position={[0, 0.62, -0.9]}>
-        <sphereGeometry args={[0.09, 8, 8]} />
-        <meshBasicMaterial color={beaconColor} />
-      </mesh>
-    </group>
-  );
+function MiniatureAirliner({ scene }: { scene: THREE.Group }) {
+  const cloned = useMemo(() => {
+    const copy = scene.clone(true);
+    const box = new THREE.Box3().setFromObject(copy);
+    const size = new THREE.Vector3();
+    const center = new THREE.Vector3();
+    box.getSize(size);
+    box.getCenter(center);
+
+    const maxDim = Math.max(size.x, size.y, size.z, 0.001);
+    const scale = 0.26 / maxDim;
+
+    copy.traverse((obj) => {
+      const mesh = obj as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      mesh.castShadow = false;
+      mesh.receiveShadow = false;
+
+      // Crisp glossy white airliner body with subtle slate/navy tail highlight
+      const mat = new THREE.MeshStandardMaterial({
+        color: "#F8FAFC",
+        roughness: 0.28,
+        metalness: 0.12,
+      });
+      mat.onBeforeCompile = (shader) => {
+        shader.uniforms.uTailColor = { value: new THREE.Color("#1D4ED8") };
+        shader.vertexShader = shader.vertexShader
+          .replace("#include <common>", "#include <common>\nvarying vec3 vObjPos;")
+          .replace(
+            "#include <begin_vertex>",
+            "#include <begin_vertex>\nvObjPos = position;"
+          );
+        shader.fragmentShader = shader.fragmentShader
+          .replace(
+            "#include <common>",
+            "#include <common>\nvarying vec3 vObjPos;\nuniform vec3 uTailColor;"
+          )
+          .replace(
+            "#include <color_fragment>",
+            `#include <color_fragment>
+            float tailBand = step(${(size.y * -0.45).toFixed(2)}, -vObjPos.y) * step(${(size.z * 0.05).toFixed(2)}, -vObjPos.z);
+            diffuseColor.rgb = mix(diffuseColor.rgb, uTailColor, tailBand * 0.72);`
+          );
+      };
+      mesh.material = mat;
+    });
+
+    copy.scale.setScalar(scale);
+    copy.position.set(-center.x * scale, -center.y * scale, -center.z * scale);
+    return copy;
+  }, [scene]);
+
+  return <primitive object={cloned} />;
 }
 
-function OrbitingAircraft({
+function OrbitingAirliner({
   config,
+  airlinerScene,
   isDark,
 }: {
   config: OrbitConfig;
+  airlinerScene: THREE.Group;
   isDark: boolean;
 }) {
   const planeRef = useRef<THREE.Group>(null);
@@ -290,9 +192,9 @@ function OrbitingAircraft({
   const posVec = useMemo(() => new THREE.Vector3(), []);
   const fwdVec = useMemo(() => new THREE.Vector3(), []);
   const upVec = useMemo(() => new THREE.Vector3(), []);
-  const rightVec = useMemo(() => new THREE.Vector3(), []);
+  const leftVec = useMemo(() => new THREE.Vector3(), []);
   const bankQuat = useMemo(() => new THREE.Quaternion(), []);
-  const zAxis = useMemo(() => new THREE.Vector3(0, 0, 1), []);
+  const noseAxis = useMemo(() => new THREE.Vector3(1, 0, 0), []);
 
   const arcPoints = useMemo(() => {
     const pts: Array<[number, number, number]> = [];
@@ -310,24 +212,27 @@ function OrbitingAircraft({
 
   useFrame(({ clock }) => {
     if (!planeRef.current) return;
-    const t = clock.getElapsedTime() * config.speed * config.direction + config.phase;
+    const t =
+      clock.getElapsedTime() * config.speed * config.direction + config.phase;
     const r = config.radius;
 
-    // Position in local orbital plane (XZ circle)
+    // Position on local XZ great circle
     posVec.set(Math.cos(t) * r, 0, Math.sin(t) * r);
-    // Exact forward tangent along motion (+Z of jet points along fwdVec)
+    // Tangent velocity vector (nose of a320neo.glb points along +X)
     fwdVec
       .set(-Math.sin(t) * config.direction, 0, Math.cos(t) * config.direction)
       .normalize();
+    // Surface normal points radially outward (+Y of a320neo.glb)
     upVec.copy(posVec).normalize();
-    rightVec.crossVectors(upVec, fwdVec).normalize();
+    // Right-handed left wing axis (+Z of a320neo.glb)
+    leftVec.crossVectors(fwdVec, upVec).normalize();
 
-    basisMat.makeBasis(rightVec, upVec, fwdVec);
+    basisMat.makeBasis(fwdVec, upVec, leftVec);
     planeRef.current.position.copy(posVec);
     planeRef.current.quaternion.setFromRotationMatrix(basisMat);
 
-    // Subtle realistic bank into flight arc
-    bankQuat.setFromAxisAngle(zAxis, config.bankRad);
+    // Subtle realistic wing-up banking angle around the nose axis (+X)
+    bankQuat.setFromAxisAngle(noseAxis, config.bankRad);
     planeRef.current.quaternion.multiply(bankQuat);
   });
 
@@ -335,70 +240,124 @@ function OrbitingAircraft({
     <group rotation={[config.tiltX, 0, config.tiltZ]}>
       <Line
         points={arcPoints}
-        color={isDark ? "#38BDF8" : "#1D4ED8"}
-        lineWidth={1}
+        color={isDark ? "#94A3B8" : "#64748B"}
+        lineWidth={0.85}
         transparent
-        opacity={isDark ? 0.34 : 0.24}
-        dashed
-        dashSize={0.14}
-        gapSize={0.12}
+        opacity={isDark ? 0.25 : 0.2}
       />
       <group ref={planeRef}>
-        <MiniJet
-          color={isDark ? "#F1F5F9" : "#FFFFFF"}
-          beaconColor={isDark ? "#34D399" : "#1D4ED8"}
-        />
+        <MiniatureAirliner scene={airlinerScene} />
       </group>
     </group>
   );
 }
 
-function GlobeScene({ isDark }: { isDark: boolean }) {
-  const globeRef = useRef<THREE.Group>(null);
-  const earthTex = useMemo(() => createEarthTexture(isDark), [isDark]);
+function EarthScene({ isDark }: { isDark: boolean }) {
+  const earthRef = useRef<THREE.Mesh>(null);
+  const cloudsRef = useRef<THREE.Mesh>(null);
+  const orbitsRef = useRef<THREE.Group>(null);
+
+  const [colorMap, normalMap, specularMap, cloudsMap] = useTexture([
+    "/textures/earth/earth_atmos_2048.jpg",
+    "/textures/earth/earth_normal_2048.jpg",
+    "/textures/earth/earth_specular_2048.jpg",
+    "/textures/earth/earth_clouds_1024.png",
+  ]);
+
+  const { scene: airlinerScene } = useGLTF(AIRLINER_GLB_URL);
+
+  const colorTexture = useMemo(() => {
+    const tex = colorMap.clone();
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    tex.needsUpdate = true;
+    return tex;
+  }, [colorMap]);
+
+  const roughnessMap = useMemo(
+    () => buildRoughnessMapFromSpecular(specularMap),
+    [specularMap]
+  );
 
   useFrame((_, delta) => {
-    if (globeRef.current) {
-      globeRef.current.rotation.y += delta * 0.14;
+    if (earthRef.current) {
+      earthRef.current.rotation.y += delta * 0.08;
+    }
+    if (cloudsRef.current) {
+      cloudsRef.current.rotation.y += delta * 0.11;
+    }
+    if (orbitsRef.current) {
+      orbitsRef.current.rotation.y += delta * 0.04;
     }
   });
 
   return (
     <>
-      <ambientLight intensity={isDark ? 1.25 : 1.35} />
+      {/* Realistic directional sunlight + soft ambient fill */}
+      <ambientLight intensity={isDark ? 0.65 : 0.95} color="#FFFFFF" />
       <directionalLight
-        position={[6, 5, 6]}
-        intensity={isDark ? 1.7 : 1.45}
-        color="#FFFFFF"
+        position={[6, 3.5, 6]}
+        intensity={isDark ? 2.4 : 2.1}
+        color="#FFFDF8"
       />
       <directionalLight
-        position={[-6, -2, 3]}
-        intensity={isDark ? 0.85 : 0.65}
-        color={isDark ? "#7DD3FC" : "#DBEAFE"}
+        position={[-6, -2, -4]}
+        intensity={isDark ? 0.45 : 0.55}
+        color="#CBD5E1"
       />
 
-      <group ref={globeRef}>
-        <mesh>
-          <sphereGeometry args={[GLOBE_RADIUS, 64, 64]} />
-          <meshStandardMaterial
-            map={earthTex}
-            emissive={isDark ? "#0C213E" : "#EFF6FF"}
-            emissiveIntensity={isDark ? 0.55 : 0.32}
-            roughness={isDark ? 0.52 : 0.6}
-            metalness={isDark ? 0.14 : 0.05}
-          />
-        </mesh>
+      {/* High-segment satellite Earth */}
+      <mesh ref={earthRef} rotation={[0.18, -1.2, 0]}>
+        <sphereGeometry args={[GLOBE_RADIUS, 64, 64]} />
+        <meshStandardMaterial
+          map={colorTexture}
+          normalMap={normalMap}
+          normalScale={new THREE.Vector2(0.85, 0.85)}
+          roughnessMap={roughnessMap ?? undefined}
+          roughness={roughnessMap ? 1.0 : 0.7}
+          metalness={0.04}
+        />
+      </mesh>
 
-        {/* Orbiting aircraft along great-circle arcs */}
+      {/* Subtle translucent cloud layer rotating slightly faster than Earth */}
+      <mesh ref={cloudsRef} rotation={[0.18, -1.2, 0]}>
+        <sphereGeometry args={[GLOBE_RADIUS * 1.011, 64, 64]} />
+        <meshStandardMaterial
+          map={cloudsMap}
+          transparent
+          opacity={isDark ? 0.34 : 0.42}
+          depthWrite={false}
+          roughness={0.9}
+        />
+      </mesh>
+
+      <ThinAtmosphere isDark={isDark} />
+
+      {/* Real miniature glTF airliners along faint great-circle arcs */}
+      <group ref={orbitsRef}>
         {ORBITS.map((cfg) => (
-          <OrbitingAircraft key={cfg.id} config={cfg} isDark={isDark} />
+          <OrbitingAirliner
+            key={cfg.id}
+            config={cfg}
+            airlinerScene={airlinerScene as THREE.Group}
+            isDark={isDark}
+          />
         ))}
       </group>
 
-      <AtmosphereHalo isDark={isDark} />
+      {/* Gentle drag-to-rotate; enableZoom=false lets vertical wheel scroll past hero effortlessly */}
+      <OrbitControls
+        enableZoom={false}
+        enablePan={false}
+        enableDamping
+        dampingFactor={0.06}
+        rotateSpeed={0.5}
+      />
     </>
   );
 }
+
+useGLTF.preload(AIRLINER_GLB_URL);
 
 function GlobeFallback({ isDark }: { isDark: boolean }) {
   return (
@@ -406,41 +365,13 @@ function GlobeFallback({ isDark }: { isDark: boolean }) {
       data-testid="globe-hero-fallback"
       className="w-full h-full flex items-center justify-center"
     >
-      <svg
-        viewBox="0 0 320 320"
-        className="w-64 h-64 sm:w-80 sm:h-80"
-        aria-hidden="true"
-      >
-        <defs>
-          <radialGradient id="globeGrad" cx="35%" cy="35%" r="65%">
-            <stop offset="0%" stopColor={isDark ? "#1E3A8A" : "#DBEAFE"} />
-            <stop offset="100%" stopColor={isDark ? "#0B1120" : "#1E3A8A"} />
-          </radialGradient>
-        </defs>
-        <circle cx="160" cy="160" r="112" fill="url(#globeGrad)" opacity="0.9" />
-        <ellipse
-          cx="160"
-          cy="160"
-          rx="145"
-          ry="52"
-          fill="none"
-          stroke={isDark ? "#38BDF8" : "#1D4ED8"}
-          strokeDasharray="6 6"
-          strokeOpacity="0.45"
-          transform="rotate(-22 160 160)"
-        />
-        <ellipse
-          cx="160"
-          cy="160"
-          rx="142"
-          ry="46"
-          fill="none"
-          stroke={isDark ? "#34D399" : "#2563EB"}
-          strokeDasharray="5 6"
-          strokeOpacity="0.4"
-          transform="rotate(30 160 160)"
-        />
-      </svg>
+      <div
+        className={`w-64 h-64 sm:w-80 sm:h-80 rounded-full border ${
+          isDark
+            ? "border-white/10 bg-[#131820]"
+            : "border-[#E2E8F0] bg-[#E2E8F0]/50"
+        }`}
+      />
     </div>
   );
 }
@@ -469,21 +400,27 @@ export function RotatingGlobeHero() {
   return (
     <div
       data-testid="rotating-globe-hero"
-      className="w-full h-full relative"
-      style={{ pointerEvents: "none", touchAction: "pan-y" }}
+      className="w-full h-full relative cursor-grab active:cursor-grabbing"
+      style={{ touchAction: "pan-y" }}
     >
       <Canvas
         dpr={[1, 2]}
-        camera={{ position: [0, 1.35, 6.1], fov: 40 }}
-        gl={{ antialias: true, alpha: true }}
+        camera={{ position: [0, 1.15, 5.75], fov: 40 }}
+        gl={{
+          antialias: true,
+          alpha: true,
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 1.05,
+        }}
         style={{
           width: "100%",
           height: "100%",
-          pointerEvents: "none",
           touchAction: "pan-y",
         }}
       >
-        <GlobeScene isDark={isDark} />
+        <Suspense fallback={null}>
+          <EarthScene isDark={isDark} />
+        </Suspense>
       </Canvas>
     </div>
   );
