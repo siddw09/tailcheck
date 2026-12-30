@@ -5,12 +5,12 @@ import {
   Palette,
   Rotate3d,
   SlidersHorizontal,
-  ChevronDown,
   Grid2x2,
   SunMedium,
 } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { Aircraft3DLoader } from "@/components/viewer3d/Aircraft3DLoader";
+import { ModelSelectorDropdown } from "@/components/viewer3d/ModelSelectorDropdown";
 import type { CameraPreset } from "@/components/viewer3d/Aircraft3DCanvas";
 import type { LiveryAssetDto } from "@/lib/aviation/livery-service";
 
@@ -103,31 +103,17 @@ export default function LiveryViewerPage() {
           {/* Top-Left: Model Switcher & Telemetry Badge */}
           <div className="flex flex-wrap items-center gap-2.5 pointer-events-auto">
             <div className="bg-surface-container-lowest/95 backdrop-blur-md border border-surface-variant rounded-xl px-3 py-1.5 shadow-sm flex items-center gap-2.5">
-              <div className="relative">
-                <select
-                  aria-label="Select 3D aircraft model"
-                  value={selectedSlug}
-                  onChange={(e) => handleModelChange(e.target.value)}
-                  className="appearance-none pr-6 bg-transparent text-sm font-semibold text-on-surface cursor-pointer focus:outline-none"
-                >
-                  {assets.length === 0 && (
-                    <option value="airbus-a350-900">Airbus A350-900</option>
-                  )}
-                  {assets.map((asset) => (
-                    <option key={asset.modelSlug} value={asset.modelSlug}>
-                      {asset.modelName}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="w-3.5 h-3.5 text-on-surface-variant absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none" />
-              </div>
+              <ModelSelectorDropdown
+                assets={assets}
+                selectedSlug={selectedSlug}
+                onSelect={handleModelChange}
+              />
 
               {currentAsset && (
                 <>
                   <div className="h-4 w-px bg-surface-variant" />
                   <span className="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-mono text-[10px] font-semibold uppercase tracking-wider">
-                    {currentAsset.airframeShape.replace("_", "-")} · ICAO{" "}
-                    {currentAsset.icaoTypeCode}
+                    {currentAsset.airframeShape.replace("_", "-")}
                   </span>
                 </>
               )}

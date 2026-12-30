@@ -24,22 +24,22 @@ test.describe("Tailcheck.io v4 3D Aircraft Livery Viewer", () => {
     await page.getByLabel("Toggle wireframe").click();
     await page.getByLabel("Toggle studio lighting").click();
 
-    // Switch to Airbus A320neo
-    await page
-      .getByLabel("Select 3D aircraft model")
-      .selectOption("airbus-a320neo");
+    // Switch to Airbus A320neo via grouped category dropdown
+    await page.getByLabel("Select 3D aircraft model").click();
+    await expect(page.getByText("Fighter Jets", { exact: true })).toBeVisible();
+    await expect(page.getByText("Narrow-Body", { exact: true })).toBeVisible();
+    await expect(page.getByText("Wide-Body", { exact: true })).toBeVisible();
+    await page.getByRole("option", { name: /Airbus A320neo/i }).click();
     await expect(page.getByText(/INDIGO · LIVERY REF VT-IXF/i)).toBeVisible();
 
     // Switch to Boeing 777-300ER
-    await page
-      .getByLabel("Select 3D aircraft model")
-      .selectOption("boeing-777-300er");
+    await page.getByLabel("Select 3D aircraft model").click();
+    await page.getByRole("option", { name: /Boeing 777-300ER/i }).click();
     await expect(page.getByText(/EMIRATES · LIVERY REF A6-EGO/i)).toBeVisible();
 
     // Switch aircraft model to Dassault Rafale
-    await page
-      .getByLabel("Select 3D aircraft model")
-      .selectOption("dassault-rafale");
+    await page.getByLabel("Select 3D aircraft model").click();
+    await page.getByRole("option", { name: /Dassault Rafale/i }).click();
     await expect(
       page.getByText(/INDIAN AIR FORCE · LIVERY REF BS-001/i)
     ).toBeVisible();
