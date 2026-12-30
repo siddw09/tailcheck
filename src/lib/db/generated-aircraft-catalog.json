@@ -1,0 +1,4613 @@
+[
+  {
+    "slug": "a220-100",
+    "name": "A220-100",
+    "family": "Airbus A220",
+    "manufacturer": "Airbus (Canada/EU)",
+    "icaoTypeCode": "BCS1",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "active",
+    "seatRange": "100-135",
+    "engines": "2x Turbofan (PW1500G)",
+    "notes": "In Production / Active",
+    "airlines": [
+      "Delta Air Lines",
+      "SWISS",
+      "JetBlue",
+      "Qantas"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 135,
+      "engines": "2x Turbofan (PW1500G)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Airbus_A220-300.jpg/500px-Airbus_A220-300.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "a220-300",
+    "name": "A220-300",
+    "family": "Airbus A220",
+    "manufacturer": "Airbus (Canada/EU)",
+    "icaoTypeCode": "BCS3",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "active",
+    "seatRange": "120-160",
+    "engines": "2x Turbofan (PW1500G)",
+    "notes": "In Production / Active; replacing older A318/A319/717 fleets",
+    "airlines": [
+      "Delta Air Lines",
+      "Air France",
+      "airBaltic",
+      "JetBlue",
+      "Breeze Airways"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 160,
+      "engines": "2x Turbofan (PW1500G)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Airbus_A220-300.jpg/500px-Airbus_A220-300.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "a318-100",
+    "name": "A318-100",
+    "family": "Airbus A320ceo",
+    "manufacturer": "Airbus (France/EU)",
+    "icaoTypeCode": "A318",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "phasing_out",
+    "seatRange": "107-132",
+    "engines": "2x Turbofan (CFM56-5B / PW6000)",
+    "notes": "Out of Production / Phasing Out (Air France retiring by Mar 2027)",
+    "airlines": [
+      "4 aircraft)"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 132,
+      "engines": "2x Turbofan (CFM56-5B / PW6000)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/F-GUGI_CDG_%2849806325246%29.jpg/500px-F-GUGI_CDG_%2849806325246%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "a319-100",
+    "name": "A319-100 (A319ceo)",
+    "family": "Airbus A320ceo",
+    "manufacturer": "Airbus (France/EU)",
+    "icaoTypeCode": "A319",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "active",
+    "seatRange": "124-156",
+    "engines": "2x Turbofan (CFM56-5B / V2500)",
+    "notes": "Out of Production / Active",
+    "airlines": [
+      "American Airlines",
+      "Delta Air Lines",
+      "United Airlines",
+      "easyJet",
+      "Air Canada"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 156,
+      "engines": "2x Turbofan (CFM56-5B / V2500)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/United_Airbus_A319_%2813942617705%29.jpg/500px-United_Airbus_A319_%2813942617705%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "a319neo",
+    "name": "A319neo",
+    "family": "Airbus A320neo",
+    "manufacturer": "Airbus (France/EU)",
+    "icaoTypeCode": "A19N",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "active",
+    "seatRange": "120-160",
+    "engines": "2x Turbofan (LEAP-1A / PW1100G)",
+    "notes": "In Production / Active (low-volume variant)",
+    "airlines": [
+      "China Southern Airlines",
+      "Air China",
+      "Tibet Airlines"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 160,
+      "engines": "2x Turbofan (LEAP-1A / PW1100G)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/IndiGo_Airbus_A320neo_F-WWDG_%28to_VT-ITI%29_%2828915135713%29.jpg/500px-IndiGo_Airbus_A320neo_F-WWDG_%28to_VT-ITI%29_%2828915135713%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "a320-200",
+    "name": "A320-200 (A320ceo)",
+    "family": "Airbus A320ceo",
+    "manufacturer": "Airbus (France/EU)",
+    "icaoTypeCode": "A320",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "active",
+    "seatRange": "140-180",
+    "engines": "2x Turbofan (CFM56-5B / V2500)",
+    "notes": "Out of Production / Active; A320 family passed 737 deliveries in Sep 2025",
+    "airlines": [
+      "Delta Air Lines",
+      "easyJet",
+      "JetBlue",
+      "LATAM",
+      "China Eastern"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 180,
+      "engines": "2x Turbofan (CFM56-5B / V2500)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Airbus_A320-214%2C_Airbus_Industrie_JP7617615.jpg/500px-Airbus_A320-214%2C_Airbus_Industrie_JP7617615.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "a320neo",
+    "name": "A320neo",
+    "family": "Airbus A320neo",
+    "manufacturer": "Airbus (France/EU)",
+    "icaoTypeCode": "A20N",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "active",
+    "seatRange": "150-194",
+    "engines": "2x Turbofan (LEAP-1A / PW1100G)",
+    "notes": "In Production / Active",
+    "airlines": [
+      "IndiGo",
+      "China Eastern",
+      "Lufthansa",
+      "Frontier Airlines",
+      "Viva"
+    ],
+    "airForces": [],
+    "specs": {
+      "maxSpeedKts": 470,
+      "cruiseSpeedKts": 454,
+      "rangeNm": 3400,
+      "serviceCeilingFt": 39800,
+      "lengthM": 37.57,
+      "wingspanOrRotorM": 35.8,
+      "mtowKg": 79000,
+      "capacityOrCrew": 194,
+      "firstFlightYear": 2014,
+      "engines": "2x Turbofan (LEAP-1A / PW1100G)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/IndiGo_Airbus_A320neo_F-WWDG_%28to_VT-ITI%29_%2828915135713%29.jpg/500px-IndiGo_Airbus_A320neo_F-WWDG_%28to_VT-ITI%29_%2828915135713%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "a321-100-200",
+    "name": "A321-100 / -200 (A321ceo)",
+    "family": "Airbus A320ceo",
+    "manufacturer": "Airbus (France/EU)",
+    "icaoTypeCode": "A321",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "active",
+    "seatRange": "185-220",
+    "engines": "2x Turbofan (CFM56-5B / V2500)",
+    "notes": "Out of Production / Active",
+    "airlines": [
+      "American Airlines",
+      "Delta Air Lines",
+      "Turkish Airlines",
+      "Lufthansa",
+      "JetBlue"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 220,
+      "engines": "2x Turbofan (CFM56-5B / V2500)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Airbus_A321-231%28w%29_%E2%80%98N915US%E2%80%99_American_Airlines_%2828442733186%29.jpg/500px-Airbus_A321-231%28w%29_%E2%80%98N915US%E2%80%99_American_Airlines_%2828442733186%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "a321neo",
+    "name": "A321neo (incl. A321LR)",
+    "family": "Airbus A320neo",
+    "manufacturer": "Airbus (France/EU)",
+    "icaoTypeCode": "A21N",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "active",
+    "seatRange": "180-244",
+    "engines": "2x Turbofan (LEAP-1A / PW1100G)",
+    "notes": "In Production / Active; A321LR shares A21N code",
+    "airlines": [
+      "IndiGo",
+      "Wizz Air",
+      "Delta Air Lines",
+      "American Airlines",
+      "JetBlue"
+    ],
+    "airForces": [],
+    "specs": {
+      "maxSpeedKts": 470,
+      "cruiseSpeedKts": 454,
+      "rangeNm": 4000,
+      "serviceCeilingFt": 39800,
+      "lengthM": 44.51,
+      "wingspanOrRotorM": 35.8,
+      "mtowKg": 97000,
+      "capacityOrCrew": 244,
+      "firstFlightYear": 2016,
+      "engines": "2x Turbofan (LEAP-1A / PW1100G)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/HA-LVA%40PEK_%2820200403093313%29.jpg/500px-HA-LVA%40PEK_%2820200403093313%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "a321xlr",
+    "name": "A321XLR",
+    "family": "Airbus A320neo",
+    "manufacturer": "Airbus (France/EU)",
+    "icaoTypeCode": "A21N",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "active",
+    "seatRange": "180-244",
+    "engines": "2x Turbofan (LEAP-1A / PW1100G)",
+    "notes": "In Production / Active; rapid 2025-2026 rollout (also Qantas, IndiGo, MEA)",
+    "airlines": [
+      "Iberia",
+      "Aer Lingus",
+      "American Airlines",
+      "Air Canada",
+      "United Airlines"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 244,
+      "engines": "2x Turbofan (LEAP-1A / PW1100G)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/HA-LVA%40PEK_%2820200403093313%29.jpg/500px-HA-LVA%40PEK_%2820200403093313%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "717-200",
+    "name": "717-200",
+    "family": "Boeing 717",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B712",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "active",
+    "seatRange": "106-134",
+    "engines": "2x Turbofan (BR715)",
+    "notes": "Out of Production (ended 2006) / Active",
+    "airlines": [
+      "Delta Air Lines",
+      "Hawaiian Airlines",
+      "QantasLink"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 134,
+      "engines": "2x Turbofan (BR715)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Delta_Air_Lines%2C_N991AT%2C_Boeing_717-23S_%2849593115578%29.jpg/500px-Delta_Air_Lines%2C_N991AT%2C_Boeing_717-23S_%2849593115578%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "737-300",
+    "name": "737-300",
+    "family": "Boeing 737 Classic",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B733",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "active",
+    "seatRange": "126-149",
+    "engines": "2x Turbofan (CFM56-3)",
+    "notes": "Out of Production / Active (mostly freighter conversions)",
+    "airlines": [
+      "Niche regional/charter pax & cargo operators"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 149,
+      "engines": "2x Turbofan (CFM56-3)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Classic_Colors_Southwest_Airlines_N648SW_Boeing_737-3H4_SJC.jpg/500px-Classic_Colors_Southwest_Airlines_N648SW_Boeing_737-3H4_SJC.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "737-400",
+    "name": "737-400",
+    "family": "Boeing 737 Classic",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B734",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "active",
+    "seatRange": "146-168",
+    "engines": "2x Turbofan (CFM56-3)",
+    "notes": "Out of Production / Active (mostly freighter conversions)",
+    "airlines": [
+      "Niche charter/regional pax & cargo operators"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 168,
+      "engines": "2x Turbofan (CFM56-3)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Classic_Colors_Southwest_Airlines_N648SW_Boeing_737-3H4_SJC.jpg/500px-Classic_Colors_Southwest_Airlines_N648SW_Boeing_737-3H4_SJC.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "737-500",
+    "name": "737-500",
+    "family": "Boeing 737 Classic",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B735",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "active",
+    "seatRange": "108-132",
+    "engines": "2x Turbofan (CFM56-3)",
+    "notes": "Out of Production / Active (declining fleet)",
+    "airlines": [
+      "UTair",
+      "SCAT Airlines",
+      "smaller regional/charter operators"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 132,
+      "engines": "2x Turbofan (CFM56-3)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Classic_Colors_Southwest_Airlines_N648SW_Boeing_737-3H4_SJC.jpg/500px-Classic_Colors_Southwest_Airlines_N648SW_Boeing_737-3H4_SJC.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "737-600",
+    "name": "737-600",
+    "family": "Boeing 737 NG",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B736",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "active",
+    "seatRange": "108-132",
+    "engines": "2x Turbofan (CFM56-7B)",
+    "notes": "Out of Production (69 built) / Active",
+    "airlines": [
+      "Air Algérie",
+      "Janet",
+      "niche charter"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 132,
+      "engines": "2x Turbofan (CFM56-7B)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Delta_Boeing_737-800_N371DA_departing_Boston_June_2025.jpg/500px-Delta_Boeing_737-800_N371DA_departing_Boston_June_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "737-700",
+    "name": "737-700",
+    "family": "Boeing 737 NG",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B737",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "active",
+    "seatRange": "126-149",
+    "engines": "2x Turbofan (CFM56-7B)",
+    "notes": "Out of Production / Active",
+    "airlines": [
+      "Southwest Airlines",
+      "WestJet",
+      "United Airlines",
+      "Alaska Airlines",
+      "Aeroméxico"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 149,
+      "engines": "2x Turbofan (CFM56-7B)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Delta_Boeing_737-800_N371DA_departing_Boston_June_2025.jpg/500px-Delta_Boeing_737-800_N371DA_departing_Boston_June_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "737-800",
+    "name": "737-800",
+    "family": "Boeing 737 NG",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B738",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "active",
+    "seatRange": "162-189",
+    "engines": "2x Turbofan (CFM56-7B)",
+    "notes": "Out of Production / Active",
+    "airlines": [
+      "Ryanair",
+      "Southwest Airlines",
+      "American Airlines",
+      "United Airlines",
+      "Delta Air Lines"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 189,
+      "engines": "2x Turbofan (CFM56-7B)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Delta_Boeing_737-800_N371DA_departing_Boston_June_2025.jpg/500px-Delta_Boeing_737-800_N371DA_departing_Boston_June_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "737-900-900er",
+    "name": "737-900 / -900ER",
+    "family": "Boeing 737 NG",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B739",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "active",
+    "seatRange": "177-215",
+    "engines": "2x Turbofan (CFM56-7B)",
+    "notes": "Out of Production / Active",
+    "airlines": [
+      "Delta Air Lines",
+      "United Airlines",
+      "Alaska Airlines",
+      "Lion Air",
+      "Korean Air"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 215,
+      "engines": "2x Turbofan (CFM56-7B)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Delta_Boeing_737-800_N371DA_departing_Boston_June_2025.jpg/500px-Delta_Boeing_737-800_N371DA_departing_Boston_June_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "737-max-8",
+    "name": "737 MAX 8",
+    "family": "Boeing 737 MAX",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B38M",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "active",
+    "seatRange": "162-210",
+    "engines": "2x Turbofan (LEAP-1B)",
+    "notes": "In Production / Active",
+    "airlines": [
+      "Southwest Airlines",
+      "United Airlines",
+      "American Airlines",
+      "Alaska Airlines",
+      "flydubai"
+    ],
+    "airForces": [],
+    "specs": {
+      "maxSpeedKts": 455,
+      "cruiseSpeedKts": 453,
+      "rangeNm": 3550,
+      "serviceCeilingFt": 41000,
+      "lengthM": 39.52,
+      "wingspanOrRotorM": 35.92,
+      "mtowKg": 82190,
+      "capacityOrCrew": 210,
+      "firstFlightYear": 2016,
+      "engines": "2x Turbofan (LEAP-1B)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Alaska_737_Max_9.jpg/500px-Alaska_737_Max_9.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "737-max-8-200",
+    "name": "737 MAX 8-200",
+    "family": "Boeing 737 MAX",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B38M",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "active",
+    "seatRange": "197-210",
+    "engines": "2x Turbofan (LEAP-1B)",
+    "notes": "In Production / Active; high-density MAX 8 sharing B38M",
+    "airlines": [
+      "Ryanair",
+      "Akasa Air",
+      "Allegiant Air",
+      "Arajet",
+      "Buzz / Malta Air"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 210,
+      "engines": "2x Turbofan (LEAP-1B)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Alaska_737_Max_9.jpg/500px-Alaska_737_Max_9.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "737-max-9",
+    "name": "737 MAX 9",
+    "family": "Boeing 737 MAX",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B39M",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "active",
+    "seatRange": "178-220",
+    "engines": "2x Turbofan (LEAP-1B)",
+    "notes": "In Production / Active",
+    "airlines": [
+      "United Airlines",
+      "Alaska Airlines",
+      "Copa Airlines",
+      "Aeroméxico",
+      "Turkish Airlines"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 220,
+      "engines": "2x Turbofan (LEAP-1B)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Alaska_737_Max_9.jpg/500px-Alaska_737_Max_9.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "757-200",
+    "name": "757-200",
+    "family": "Boeing 757",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B752",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "active",
+    "seatRange": "160-239",
+    "engines": "2x Turbofan (RB211 / PW2000)",
+    "notes": "Out of Production / Active",
+    "airlines": [
+      "Delta Air Lines",
+      "United Airlines",
+      "Icelandair",
+      "Condor"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 239,
+      "engines": "2x Turbofan (RB211 / PW2000)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Delta_757-200_N713TW_on_final_approach_to_Boston_Dec_2024_2.jpg/500px-Delta_757-200_N713TW_on_final_approach_to_Boston_Dec_2024_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "757-300",
+    "name": "757-300",
+    "family": "Boeing 757",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B753",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "active",
+    "seatRange": "234-295",
+    "engines": "2x Turbofan (RB211 / PW2000)",
+    "notes": "Out of Production / Active",
+    "airlines": [
+      "Delta Air Lines",
+      "United Airlines",
+      "Icelandair"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 295,
+      "engines": "2x Turbofan (RB211 / PW2000)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Delta_757-200_N713TW_on_final_approach_to_Boston_Dec_2024_2.jpg/500px-Delta_757-200_N713TW_on_final_approach_to_Boston_Dec_2024_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "c919",
+    "name": "C919 (STD & ER)",
+    "family": "COMAC C919",
+    "manufacturer": "COMAC (China)",
+    "icaoTypeCode": "C919",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "active",
+    "seatRange": "158-192",
+    "engines": "2x Turbofan (LEAP-1C)",
+    "notes": "In Production / Active; first international service Aug 13, 2026",
+    "airlines": [
+      "China Eastern Airlines",
+      "Air China",
+      "China Southern Airlines"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 192,
+      "engines": "2x Turbofan (LEAP-1C)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/B-919A%40PEK_%2820221226151722%29.jpg/500px-B-919A%40PEK_%2820221226151722%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "tu-204-tu-214",
+    "name": "Tu-204 / Tu-214",
+    "family": "Tupolev Tu-204/214",
+    "manufacturer": "UAC / Tupolev (Russia)",
+    "icaoTypeCode": "T204",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "active",
+    "seatRange": "172-215",
+    "engines": "2x Turbofan (PS-90A / RB211)",
+    "notes": "Limited Production / Active (import-substituted deliveries began Jun 2026)",
+    "airlines": [
+      "Red Wings Airlines",
+      "Air Koryo",
+      "Aviastar-TU"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 215,
+      "engines": "2x Turbofan (PS-90A / RB211)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Air_Koryo%2C_Tupolev_Tu-204-100B%2C_P-633_%282%29.jpg/500px-Air_Koryo%2C_Tupolev_Tu-204-100B%2C_P-633_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "a300-600-600r",
+    "name": "A300-600 / -600R",
+    "family": "Airbus A300",
+    "manufacturer": "Airbus (France/EU)",
+    "icaoTypeCode": "A306",
+    "category": "commercial_wide",
+    "bodyType": "Wide-body",
+    "status": "active",
+    "seatRange": "247-285",
+    "engines": "2x Turbofan (CF6-80C2 / PW4000)",
+    "notes": "Out of Production / Very Limited Pax (primary global use is cargo)",
+    "airlines": [
+      "Iran Air",
+      "Mahan Air",
+      "Qeshm Air"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 285,
+      "engines": "2x Turbofan (CF6-80C2 / PW4000)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Iran_Air_Airbus_A300-605R%3B_EP-IBD%40FRA%3B06.07.2011_603ks_%285915220574%29.jpg/500px-Iran_Air_Airbus_A300-605R%3B_EP-IBD%40FRA%3B06.07.2011_603ks_%285915220574%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "a310-300",
+    "name": "A310-300",
+    "family": "Airbus A310",
+    "manufacturer": "Airbus (France/EU)",
+    "icaoTypeCode": "A310",
+    "category": "commercial_wide",
+    "bodyType": "Wide-body",
+    "status": "active",
+    "seatRange": "190-240",
+    "engines": "2x Turbofan (CF6-80C2 / PW4000)",
+    "notes": "Out of Production / Very Limited Pax",
+    "airlines": [
+      "Niche Iranian operators"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 240,
+      "engines": "2x Turbofan (CF6-80C2 / PW4000)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Air_Transat_A310_%28C-GTSF%29_%40_LHR%2C_Aug_2009.jpg/500px-Air_Transat_A310_%28C-GTSF%29_%40_LHR%2C_Aug_2009.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "a330-200",
+    "name": "A330-200",
+    "family": "Airbus A330ceo",
+    "manufacturer": "Airbus (France/EU)",
+    "icaoTypeCode": "A332",
+    "category": "commercial_wide",
+    "bodyType": "Wide-body",
+    "status": "active",
+    "seatRange": "210-253",
+    "engines": "2x Turbofan (Trent 700 / CF6-80E1 / PW4000)",
+    "notes": "Out of Production / Active",
+    "airlines": [
+      "Delta Air Lines",
+      "Air France",
+      "KLM",
+      "Qantas",
+      "Hawaiian Airlines"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 253,
+      "engines": "2x Turbofan (Trent 700 / CF6-80E1 / PW4000)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Delta_Air_Lines_Airbus_A330-300_N830NW_departing_Boston_July_2026_1.jpg/500px-Delta_Air_Lines_Airbus_A330-300_N830NW_departing_Boston_July_2026_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "a330-300",
+    "name": "A330-300",
+    "family": "Airbus A330ceo",
+    "manufacturer": "Airbus (France/EU)",
+    "icaoTypeCode": "A333",
+    "category": "commercial_wide",
+    "bodyType": "Wide-body",
+    "status": "active",
+    "seatRange": "250-300",
+    "engines": "2x Turbofan (Trent 700 / CF6-80E1 / PW4000)",
+    "notes": "Out of Production / Active",
+    "airlines": [
+      "Cathay Pacific",
+      "Delta Air Lines",
+      "Turkish Airlines",
+      "Lufthansa",
+      "Singapore Airlines"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 300,
+      "engines": "2x Turbofan (Trent 700 / CF6-80E1 / PW4000)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Delta_Air_Lines_Airbus_A330-300_N830NW_departing_Boston_July_2026_1.jpg/500px-Delta_Air_Lines_Airbus_A330-300_N830NW_departing_Boston_July_2026_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "a330-800neo",
+    "name": "A330-800neo",
+    "family": "Airbus A330neo",
+    "manufacturer": "Airbus (France/EU)",
+    "icaoTypeCode": "A338",
+    "category": "commercial_wide",
+    "bodyType": "Wide-body",
+    "status": "active",
+    "seatRange": "220-260",
+    "engines": "2x Turbofan (Trent 7000)",
+    "notes": "In Production / Active (3 operators)",
+    "airlines": [
+      "Kuwait Airways",
+      "Uganda Airlines",
+      "Air Greenland"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 260,
+      "engines": "2x Turbofan (Trent 7000)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Airbus_A330neo_F-WTTN_37.jpg/500px-Airbus_A330neo_F-WTTN_37.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "a330-900neo",
+    "name": "A330-900neo",
+    "family": "Airbus A330neo",
+    "manufacturer": "Airbus (France/EU)",
+    "icaoTypeCode": "A339",
+    "category": "commercial_wide",
+    "bodyType": "Wide-body",
+    "status": "active",
+    "seatRange": "260-310",
+    "engines": "2x Turbofan (Trent 7000)",
+    "notes": "In Production / Active",
+    "airlines": [
+      "Delta Air Lines",
+      "TAP Air Portugal",
+      "Condor",
+      "Cebu Pacific",
+      "ITA Airways"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 310,
+      "engines": "2x Turbofan (Trent 7000)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Airbus_A330neo_F-WTTN_37.jpg/500px-Airbus_A330neo_F-WTTN_37.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "a340-200",
+    "name": "A340-200",
+    "family": "Airbus A340",
+    "manufacturer": "Airbus (France/EU)",
+    "icaoTypeCode": "A342",
+    "category": "commercial_wide",
+    "bodyType": "Wide-body",
+    "status": "active",
+    "seatRange": "210-250",
+    "engines": "4x Turbofan (CFM56-5C)",
+    "notes": "Out of Production / Very Limited Active",
+    "airlines": [
+      "Conviasa (sole commercial pax operator",
+      "others VIP/gov't)"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 250,
+      "engines": "4x Turbofan (CFM56-5C)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Frankfurt_Airport_Lufthansa_Airbus_A340-313_D-AIGY_%28DSC02566%29.jpg/500px-Frankfurt_Airport_Lufthansa_Airbus_A340-313_D-AIGY_%28DSC02566%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "a340-300",
+    "name": "A340-300",
+    "family": "Airbus A340",
+    "manufacturer": "Airbus (France/EU)",
+    "icaoTypeCode": "A343",
+    "category": "commercial_wide",
+    "bodyType": "Wide-body",
+    "status": "phasing_out",
+    "seatRange": "260-295",
+    "engines": "4x Turbofan (CFM56-5C)",
+    "notes": "Out of Production / Declining (Lufthansa retiring in 2027)",
+    "airlines": [
+      "Lufthansa",
+      "SWISS",
+      "Edelweiss Air",
+      "Mahan Air"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 295,
+      "engines": "4x Turbofan (CFM56-5C)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Frankfurt_Airport_Lufthansa_Airbus_A340-313_D-AIGY_%28DSC02566%29.jpg/500px-Frankfurt_Airport_Lufthansa_Airbus_A340-313_D-AIGY_%28DSC02566%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "a340-600",
+    "name": "A340-600",
+    "family": "Airbus A340",
+    "manufacturer": "Airbus (France/EU)",
+    "icaoTypeCode": "A346",
+    "category": "commercial_wide",
+    "bodyType": "Wide-body",
+    "status": "active",
+    "seatRange": "320-380",
+    "engines": "4x Turbofan (Trent 500)",
+    "notes": "Out of Production / Declining (~71 total A340s active in 2026)",
+    "airlines": [
+      "Mahan Air",
+      "Conviasa"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 380,
+      "engines": "4x Turbofan (Trent 500)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Frankfurt_Airport_Lufthansa_Airbus_A340-313_D-AIGY_%28DSC02566%29.jpg/500px-Frankfurt_Airport_Lufthansa_Airbus_A340-313_D-AIGY_%28DSC02566%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "a350-900",
+    "name": "A350-900 (incl. ULR)",
+    "family": "Airbus A350",
+    "manufacturer": "Airbus (France/EU)",
+    "icaoTypeCode": "A359",
+    "category": "commercial_wide",
+    "bodyType": "Wide-body",
+    "status": "active",
+    "seatRange": "300-350",
+    "engines": "2x Turbofan (Trent XWB-84)",
+    "notes": "In Production / Active",
+    "airlines": [
+      "Singapore Airlines",
+      "Qatar Airways",
+      "Delta Air Lines",
+      "Lufthansa",
+      "Air India"
+    ],
+    "airForces": [],
+    "specs": {
+      "maxSpeedKts": 513,
+      "cruiseSpeedKts": 488,
+      "rangeNm": 8300,
+      "serviceCeilingFt": 43100,
+      "lengthM": 66.8,
+      "wingspanOrRotorM": 64.75,
+      "mtowKg": 280000,
+      "capacityOrCrew": 350,
+      "firstFlightYear": 2013,
+      "engines": "2x Turbofan (Trent XWB-84)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/EGLF_-_Airbus_A350-941_-_F-WZNW.jpg/500px-EGLF_-_Airbus_A350-941_-_F-WZNW.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "a350-1000",
+    "name": "A350-1000",
+    "family": "Airbus A350",
+    "manufacturer": "Airbus (France/EU)",
+    "icaoTypeCode": "A35K",
+    "category": "commercial_wide",
+    "bodyType": "Wide-body",
+    "status": "active",
+    "seatRange": "350-410",
+    "engines": "2x Turbofan (Trent XWB-97)",
+    "notes": "In Production / Active",
+    "airlines": [
+      "Qatar Airways",
+      "British Airways",
+      "Cathay Pacific",
+      "Virgin Atlantic",
+      "Etihad Airways"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 410,
+      "engines": "2x Turbofan (Trent XWB-97)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/EGLF_-_Airbus_A350-941_-_F-WZNW.jpg/500px-EGLF_-_Airbus_A350-941_-_F-WZNW.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "a380-800",
+    "name": "A380-800",
+    "family": "Airbus A380",
+    "manufacturer": "Airbus (France/EU)",
+    "icaoTypeCode": "A388",
+    "category": "commercial_wide",
+    "bodyType": "Wide-body",
+    "status": "active",
+    "seatRange": "485-615",
+    "engines": "4x Turbofan (Trent 900 / GP7200)",
+    "notes": "Out of Production / Active (9 pax operators; also Etihad, Qatar, Korean, ANA)",
+    "airlines": [
+      "Emirates",
+      "British Airways",
+      "Singapore Airlines",
+      "Qantas",
+      "Lufthansa"
+    ],
+    "airForces": [],
+    "specs": {
+      "maxSpeedKts": 518,
+      "cruiseSpeedKts": 488,
+      "rangeNm": 8000,
+      "serviceCeilingFt": 43000,
+      "lengthM": 72.72,
+      "wingspanOrRotorM": 79.75,
+      "mtowKg": 575000,
+      "capacityOrCrew": 525,
+      "firstFlightYear": 2005,
+      "engines": "4x Turbofan (Trent 900 / GP7200)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/A6-EDY_A380_Emirates_31_jan_2013_jfk_%288442269364%29_%28cropped%29.jpg/500px-A6-EDY_A380_Emirates_31_jan_2013_jfk_%288442269364%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "747-400",
+    "name": "747-400",
+    "family": "Boeing 747",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B744",
+    "category": "commercial_wide",
+    "bodyType": "Wide-body",
+    "status": "active",
+    "seatRange": "416-524",
+    "engines": "4x Turbofan (PW4000 / CF6-80C2 / RB211)",
+    "notes": "Out of Production / Declining (only 3 scheduled pax operators)",
+    "airlines": [
+      "Lufthansa",
+      "Air China",
+      "Rossiya Airlines"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 524,
+      "engines": "4x Turbofan (PW4000 / CF6-80C2 / RB211)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Frankfurt_Airport_Lufthansa_Boeing_747-430_D-ABVY_%28DSC09727%29.jpg/500px-Frankfurt_Airport_Lufthansa_Boeing_747-430_D-ABVY_%28DSC09727%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "747-8-intercontinental",
+    "name": "747-8 Intercontinental (747-8i)",
+    "family": "Boeing 747",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B748",
+    "category": "commercial_wide",
+    "bodyType": "Wide-body",
+    "status": "active",
+    "seatRange": "364-467",
+    "engines": "4x Turbofan (GEnx-2B)",
+    "notes": "Out of Production (ended Jan 2023) / Active (3 pax operators)",
+    "airlines": [
+      "Lufthansa",
+      "Korean Air",
+      "Air China"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 467,
+      "engines": "4x Turbofan (GEnx-2B)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/D-ABYT_at_FRA.jpg/500px-D-ABYT_at_FRA.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "767-300-300er",
+    "name": "767-300 / -300ER",
+    "family": "Boeing 767",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B763",
+    "category": "commercial_wide",
+    "bodyType": "Wide-body",
+    "status": "active",
+    "seatRange": "218-269",
+    "engines": "2x Turbofan (PW4000 / CF6-80C2 / RB211)",
+    "notes": "Out of Production (Pax) / Active",
+    "airlines": [
+      "Delta Air Lines",
+      "United Airlines",
+      "Austrian Airlines",
+      "Uzbekistan Airways",
+      "Air Do"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 269,
+      "engines": "2x Turbofan (PW4000 / CF6-80C2 / RB211)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Delta_Air_Lines_B767-332_N130DL.jpg/500px-Delta_Air_Lines_B767-332_N130DL.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "767-400er",
+    "name": "767-400ER",
+    "family": "Boeing 767",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B764",
+    "category": "commercial_wide",
+    "bodyType": "Wide-body",
+    "status": "active",
+    "seatRange": "245-304",
+    "engines": "2x Turbofan (CF6-80C2 / PW4000)",
+    "notes": "Out of Production / Active (only 2 operators)",
+    "airlines": [
+      "Delta Air Lines",
+      "United Airlines"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 304,
+      "engines": "2x Turbofan (CF6-80C2 / PW4000)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Delta_Air_Lines_B767-332_N130DL.jpg/500px-Delta_Air_Lines_B767-332_N130DL.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "777-200-200er",
+    "name": "777-200 / -200ER",
+    "family": "Boeing 777",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B772",
+    "category": "commercial_wide",
+    "bodyType": "Wide-body",
+    "status": "active",
+    "seatRange": "270-350",
+    "engines": "2x Turbofan (GE90 / PW4000 / Trent 800)",
+    "notes": "Out of Production / Active",
+    "airlines": [
+      "United Airlines",
+      "British Airways",
+      "American Airlines",
+      "KLM",
+      "All Nippon Airways"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 350,
+      "engines": "2x Turbofan (GE90 / PW4000 / Trent 800)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Cathay_Pacific_Boeing_777-200%3B_B-HNL%40HKG.jpg/500px-Cathay_Pacific_Boeing_777-200%3B_B-HNL%40HKG.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "777-200lr",
+    "name": "777-200LR",
+    "family": "Boeing 777",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B77L",
+    "category": "commercial_wide",
+    "bodyType": "Wide-body",
+    "status": "active",
+    "seatRange": "240-301",
+    "engines": "2x Turbofan (GE90-110B/115B)",
+    "notes": "Out of Production / Active",
+    "airlines": [
+      "Emirates",
+      "Qatar Airways",
+      "Air Canada",
+      "Ethiopian Airlines",
+      "Air India"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 301,
+      "engines": "2x Turbofan (GE90-110B/115B)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Cathay_Pacific_Boeing_777-200%3B_B-HNL%40HKG.jpg/500px-Cathay_Pacific_Boeing_777-200%3B_B-HNL%40HKG.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "777-300",
+    "name": "777-300",
+    "family": "Boeing 777",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B773",
+    "category": "commercial_wide",
+    "bodyType": "Wide-body",
+    "status": "active",
+    "seatRange": "368-451",
+    "engines": "2x Turbofan (PW4000 / Trent 800)",
+    "notes": "Out of Production / Active",
+    "airlines": [
+      "Cathay Pacific",
+      "Emirates",
+      "All Nippon Airways",
+      "Korean Air"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 451,
+      "engines": "2x Turbofan (PW4000 / Trent 800)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Cathay_Pacific_Boeing_777-200%3B_B-HNL%40HKG.jpg/500px-Cathay_Pacific_Boeing_777-200%3B_B-HNL%40HKG.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "777-300er",
+    "name": "777-300ER",
+    "family": "Boeing 777",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B77W",
+    "category": "commercial_wide",
+    "bodyType": "Wide-body",
+    "status": "active",
+    "seatRange": "312-396",
+    "engines": "2x Turbofan (GE90-115B)",
+    "notes": "Out of Production / Active",
+    "airlines": [
+      "Emirates",
+      "Qatar Airways",
+      "Air France",
+      "Cathay Pacific",
+      "Singapore Airlines"
+    ],
+    "airForces": [],
+    "specs": {
+      "maxSpeedKts": 510,
+      "cruiseSpeedKts": 490,
+      "rangeNm": 7370,
+      "serviceCeilingFt": 43100,
+      "lengthM": 73.86,
+      "wingspanOrRotorM": 64.8,
+      "mtowKg": 351534,
+      "capacityOrCrew": 396,
+      "firstFlightYear": 2003,
+      "engines": "2x Turbofan (GE90-115B)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Cathay_Pacific_Boeing_777-200%3B_B-HNL%40HKG.jpg/500px-Cathay_Pacific_Boeing_777-200%3B_B-HNL%40HKG.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "787-8",
+    "name": "787-8",
+    "family": "Boeing 787",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B788",
+    "category": "commercial_wide",
+    "bodyType": "Wide-body",
+    "status": "active",
+    "seatRange": "242-290",
+    "engines": "2x Turbofan (GEnx-1B / Trent 1000)",
+    "notes": "In Production / Active",
+    "airlines": [
+      "American Airlines",
+      "All Nippon Airways",
+      "Japan Airlines",
+      "Qatar Airways",
+      "Air India"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 290,
+      "engines": "2x Turbofan (GEnx-1B / Trent 1000)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Japan_Airlines_Boeing_787-9_JA867J_after_departing_Runway_33L_Boston_Feb_2025_3.jpg/500px-Japan_Airlines_Boeing_787-9_JA867J_after_departing_Runway_33L_Boston_Feb_2025_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "787-9",
+    "name": "787-9",
+    "family": "Boeing 787",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B789",
+    "category": "commercial_wide",
+    "bodyType": "Wide-body",
+    "status": "active",
+    "seatRange": "290-330",
+    "engines": "2x Turbofan (GEnx-1B / Trent 1000)",
+    "notes": "In Production / Active",
+    "airlines": [
+      "United Airlines",
+      "All Nippon Airways",
+      "Qatar Airways",
+      "British Airways",
+      "Air France"
+    ],
+    "airForces": [],
+    "specs": {
+      "maxSpeedKts": 515,
+      "cruiseSpeedKts": 488,
+      "rangeNm": 7565,
+      "serviceCeilingFt": 43000,
+      "lengthM": 62.81,
+      "wingspanOrRotorM": 60.12,
+      "mtowKg": 254011,
+      "capacityOrCrew": 296,
+      "firstFlightYear": 2013,
+      "engines": "2x Turbofan (GEnx-1B / Trent 1000)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Japan_Airlines_Boeing_787-9_JA867J_after_departing_Runway_33L_Boston_Feb_2025_3.jpg/500px-Japan_Airlines_Boeing_787-9_JA867J_after_departing_Runway_33L_Boston_Feb_2025_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "787-10",
+    "name": "787-10",
+    "family": "Boeing 787",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B78X",
+    "category": "commercial_wide",
+    "bodyType": "Wide-body",
+    "status": "active",
+    "seatRange": "330-360",
+    "engines": "2x Turbofan (GEnx-1B / Trent 1000)",
+    "notes": "In Production / Active",
+    "airlines": [
+      "United Airlines",
+      "Singapore Airlines",
+      "Etihad Airways",
+      "KLM",
+      "All Nippon Airways"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 360,
+      "engines": "2x Turbofan (GEnx-1B / Trent 1000)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Japan_Airlines_Boeing_787-9_JA867J_after_departing_Runway_33L_Boston_Feb_2025_3.jpg/500px-Japan_Airlines_Boeing_787-9_JA867J_after_departing_Runway_33L_Boston_Feb_2025_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "il-96-300",
+    "name": "Il-96-300",
+    "family": "Ilyushin Il-96",
+    "manufacturer": "UAC / Ilyushin (Russia)",
+    "icaoTypeCode": "IL96",
+    "category": "commercial_wide",
+    "bodyType": "Wide-body",
+    "status": "active",
+    "seatRange": "262-300",
+    "engines": "4x Turbofan (PS-90A)",
+    "notes": "Out of Production (Pax) / Very Limited Active",
+    "airlines": [
+      "Cubana de Aviación",
+      "Russian state squadron"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 300,
+      "engines": "4x Turbofan (PS-90A)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/CU-T1250%40PEK_%2820181107114529%29.jpg/500px-CU-T1250%40PEK_%2820181107114529%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "erj-135",
+    "name": "ERJ-135 (ER/LR)",
+    "family": "Embraer ERJ",
+    "manufacturer": "Embraer (Brazil)",
+    "icaoTypeCode": "E135",
+    "category": "commercial_regional",
+    "bodyType": "Regional Jet",
+    "status": "active",
+    "seatRange": "30-37",
+    "engines": "2x Turbofan (AE 3007A)",
+    "notes": "Out of Production (ended 2020) / Active",
+    "airlines": [
+      "JSX",
+      "Airlink",
+      "Contour Airlines",
+      "Loganair"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 37,
+      "engines": "2x Turbofan (AE 3007A)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Embraer_ERJ-145LU%2C_Air_France_%28Regional_Compagnie_Aerienne%29_JP6914566.jpg/500px-Embraer_ERJ-145LU%2C_Air_France_%28Regional_Compagnie_Aerienne%29_JP6914566.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "erj-140",
+    "name": "ERJ-140 (ER/LR)",
+    "family": "Embraer ERJ",
+    "manufacturer": "Embraer (Brazil)",
+    "icaoTypeCode": "E135",
+    "category": "commercial_regional",
+    "bodyType": "Regional Jet",
+    "status": "active",
+    "seatRange": "44",
+    "engines": "2x Turbofan (AE 3007A)",
+    "notes": "Out of Production (ended 2020) / Active; shares E135 Doc 8643 code",
+    "airlines": [
+      "JSX",
+      "Airlink",
+      "Contour Airlines"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 44,
+      "engines": "2x Turbofan (AE 3007A)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Embraer_ERJ-145LU%2C_Air_France_%28Regional_Compagnie_Aerienne%29_JP6914566.jpg/500px-Embraer_ERJ-145LU%2C_Air_France_%28Regional_Compagnie_Aerienne%29_JP6914566.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "erj-145",
+    "name": "ERJ-145 (ER/LR/XR)",
+    "family": "Embraer ERJ",
+    "manufacturer": "Embraer (Brazil)",
+    "icaoTypeCode": "E145",
+    "category": "commercial_regional",
+    "bodyType": "Regional Jet",
+    "status": "active",
+    "seatRange": "50",
+    "engines": "2x Turbofan (AE 3007A/A1E)",
+    "notes": "Out of Production (ended 2020) / Active",
+    "airlines": [
+      "Piedmont Airlines",
+      "CommuteAir",
+      "JSX",
+      "Loganair",
+      "TAR Aerolíneas"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 50,
+      "engines": "2x Turbofan (AE 3007A/A1E)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Embraer_ERJ-145LU%2C_Air_France_%28Regional_Compagnie_Aerienne%29_JP6914566.jpg/500px-Embraer_ERJ-145LU%2C_Air_France_%28Regional_Compagnie_Aerienne%29_JP6914566.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "e170",
+    "name": "E170",
+    "family": "Embraer E-Jet (E1)",
+    "manufacturer": "Embraer (Brazil)",
+    "icaoTypeCode": "E170",
+    "category": "commercial_regional",
+    "bodyType": "Regional Jet",
+    "status": "active",
+    "seatRange": "66-78",
+    "engines": "2x Turbofan (GE CF34-8E)",
+    "notes": "Out of Production / Active",
+    "airlines": [
+      "Envoy Air",
+      "Air France Hop",
+      "Finnair",
+      "BA CityFlyer",
+      "Airnorth"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 78,
+      "engines": "2x Turbofan (GE CF34-8E)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/KLM_Cityhopper_-_Embraer_190LR_-_AN2571563.jpg/500px-KLM_Cityhopper_-_Embraer_190LR_-_AN2571563.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "e175",
+    "name": "E175 (STD/LR/AR)",
+    "family": "Embraer E-Jet (E1)",
+    "manufacturer": "Embraer (Brazil)",
+    "icaoTypeCode": "E75S / E75L",
+    "category": "commercial_regional",
+    "bodyType": "Regional Jet",
+    "status": "active",
+    "seatRange": "76-88",
+    "engines": "2x Turbofan (GE CF34-8E)",
+    "notes": "In Production (840 delivered by Q3 2026; US scope-clause mainstay)",
+    "airlines": [
+      "Envoy Air",
+      "SkyWest",
+      "Republic Airways",
+      "Horizon Air",
+      "Air Canada Express"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 88,
+      "engines": "2x Turbofan (GE CF34-8E)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/KLM_Cityhopper_-_Embraer_190LR_-_AN2571563.jpg/500px-KLM_Cityhopper_-_Embraer_190LR_-_AN2571563.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "e190",
+    "name": "E190",
+    "family": "Embraer E-Jet (E1)",
+    "manufacturer": "Embraer (Brazil)",
+    "icaoTypeCode": "E190",
+    "category": "commercial_regional",
+    "bodyType": "Regional Jet",
+    "status": "active",
+    "seatRange": "96-114",
+    "engines": "2x Turbofan (GE CF34-10E)",
+    "notes": "Out of Production / Active",
+    "airlines": [
+      "Alliance Airlines",
+      "Aeroméxico Connect",
+      "Airlink",
+      "Aerolíneas Argentinas",
+      "Air France Hop"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 114,
+      "engines": "2x Turbofan (GE CF34-10E)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/KLM_Cityhopper_-_Embraer_190LR_-_AN2571563.jpg/500px-KLM_Cityhopper_-_Embraer_190LR_-_AN2571563.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "e195",
+    "name": "E195",
+    "family": "Embraer E-Jet (E1)",
+    "manufacturer": "Embraer (Brazil)",
+    "icaoTypeCode": "E195",
+    "category": "commercial_regional",
+    "bodyType": "Regional Jet",
+    "status": "active",
+    "seatRange": "108-124",
+    "engines": "2x Turbofan (GE CF34-10E)",
+    "notes": "Out of Production / Active",
+    "airlines": [
+      "Azul",
+      "Air Dolomiti",
+      "Austrian Airlines",
+      "Helvetic Airways",
+      "Air Montenegro"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 124,
+      "engines": "2x Turbofan (GE CF34-10E)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/KLM_Cityhopper_-_Embraer_190LR_-_AN2571563.jpg/500px-KLM_Cityhopper_-_Embraer_190LR_-_AN2571563.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "e190-e2",
+    "name": "E190-E2",
+    "family": "Embraer E-Jet E2",
+    "manufacturer": "Embraer (Brazil)",
+    "icaoTypeCode": "E290",
+    "category": "commercial_regional",
+    "bodyType": "Regional Jet",
+    "status": "active",
+    "seatRange": "97-114",
+    "engines": "2x Turbofan (PW1900G)",
+    "notes": "In Production / Active",
+    "airlines": [
+      "Helvetic Airways",
+      "Hunnu Air",
+      "Air Kiribati"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 114,
+      "engines": "2x Turbofan (PW1900G)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Wider%C3%B8e%2C_LN-WEA%2C_Embraer_E190-E2_%40_HEL.jpg/500px-Wider%C3%B8e%2C_LN-WEA%2C_Embraer_E190-E2_%40_HEL.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "e195-e2",
+    "name": "E195-E2",
+    "family": "Embraer E-Jet E2",
+    "manufacturer": "Embraer (Brazil)",
+    "icaoTypeCode": "E295",
+    "category": "commercial_regional",
+    "bodyType": "Regional Jet",
+    "status": "active",
+    "seatRange": "120-146",
+    "engines": "2x Turbofan (PW1900G)",
+    "notes": "In Production / Active; E2 family passed 500 orders in 2026",
+    "airlines": [
+      "Azul",
+      "Binter Canarias",
+      "Airlink",
+      "Air Peace",
+      "LATAM"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 146,
+      "engines": "2x Turbofan (PW1900G)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Wider%C3%B8e%2C_LN-WEA%2C_Embraer_E190-E2_%40_HEL.jpg/500px-Wider%C3%B8e%2C_LN-WEA%2C_Embraer_E190-E2_%40_HEL.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "crj-100",
+    "name": "CRJ-100",
+    "family": "Bombardier / MHIRJ CRJ",
+    "manufacturer": "Bombardier / MHIRJ (Canada/Japan)",
+    "icaoTypeCode": "CRJ1",
+    "category": "commercial_regional",
+    "bodyType": "Regional Jet",
+    "status": "active",
+    "seatRange": "50",
+    "engines": "2x Turbofan (GE CF34-3A1)",
+    "notes": "Out of Production (ended 2006) / Very Limited Active",
+    "airlines": [
+      "Small legacy regional/charter operators"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 50,
+      "engines": "2x Turbofan (GE CF34-3A1)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/N466SW_LAX_%2830314755488%29.jpg/500px-N466SW_LAX_%2830314755488%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "crj-200",
+    "name": "CRJ-200 (incl. CRJ-440)",
+    "family": "Bombardier / MHIRJ CRJ",
+    "manufacturer": "Bombardier / MHIRJ (Canada/Japan)",
+    "icaoTypeCode": "CRJ2",
+    "category": "commercial_regional",
+    "bodyType": "Regional Jet",
+    "status": "active",
+    "seatRange": "44-50",
+    "engines": "2x Turbofan (GE CF34-3B1)",
+    "notes": "Out of Production (ended 2006) / Active",
+    "airlines": [
+      "SkyWest Airlines",
+      "Air Wisconsin",
+      "Jazz",
+      "African/CIS carriers"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 50,
+      "engines": "2x Turbofan (GE CF34-3B1)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/N466SW_LAX_%2830314755488%29.jpg/500px-N466SW_LAX_%2830314755488%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "crj-550",
+    "name": "CRJ-550",
+    "family": "Bombardier / MHIRJ CRJ",
+    "manufacturer": "Bombardier / MHIRJ (Canada/Japan)",
+    "icaoTypeCode": "CRJ7",
+    "category": "commercial_regional",
+    "bodyType": "Regional Jet",
+    "status": "active",
+    "seatRange": "50",
+    "engines": "2x Turbofan (GE CF34-8C5B1)",
+    "notes": "Active Conversion / Modified CRJ-700 sharing CRJ7 code",
+    "airlines": [
+      "GoJet Airlines",
+      "SkyWest Airlines"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 50,
+      "engines": "2x Turbofan (GE CF34-8C5B1)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/EC-JTU_%288544702097%29.jpg/500px-EC-JTU_%288544702097%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "crj-700",
+    "name": "CRJ-700",
+    "family": "Bombardier / MHIRJ CRJ",
+    "manufacturer": "Bombardier / MHIRJ (Canada/Japan)",
+    "icaoTypeCode": "CRJ7",
+    "category": "commercial_regional",
+    "bodyType": "Regional Jet",
+    "status": "active",
+    "seatRange": "65-78",
+    "engines": "2x Turbofan (GE CF34-8C5B1)",
+    "notes": "Out of Production (ended 2020) / Active",
+    "airlines": [
+      "SkyWest Airlines",
+      "PSA Airlines",
+      "Endeavor Air",
+      "Jazz"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 78,
+      "engines": "2x Turbofan (GE CF34-8C5B1)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/EC-JTU_%288544702097%29.jpg/500px-EC-JTU_%288544702097%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "crj-900",
+    "name": "CRJ-900 (incl. CRJ-705)",
+    "family": "Bombardier / MHIRJ CRJ",
+    "manufacturer": "Bombardier / MHIRJ (Canada/Japan)",
+    "icaoTypeCode": "CRJ9",
+    "category": "commercial_regional",
+    "bodyType": "Regional Jet",
+    "status": "active",
+    "seatRange": "75-90",
+    "engines": "2x Turbofan (GE CF34-8C5)",
+    "notes": "Out of Production (ended 2020) / Active",
+    "airlines": [
+      "SkyWest Airlines",
+      "Endeavor Air",
+      "Mesa Airlines",
+      "Jazz",
+      "Air Nostrum"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 90,
+      "engines": "2x Turbofan (GE CF34-8C5)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/EC-JTU_%288544702097%29.jpg/500px-EC-JTU_%288544702097%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "crj-1000",
+    "name": "CRJ-1000",
+    "family": "Bombardier / MHIRJ CRJ",
+    "manufacturer": "Bombardier / MHIRJ (Canada/Japan)",
+    "icaoTypeCode": "CRJX",
+    "category": "commercial_regional",
+    "bodyType": "Regional Jet",
+    "status": "active",
+    "seatRange": "97-104",
+    "engines": "2x Turbofan (GE CF34-8C5A1)",
+    "notes": "Out of Production (ended 2020) / Active",
+    "airlines": [
+      "Air Nostrum"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 104,
+      "engines": "2x Turbofan (GE CF34-8C5A1)"
+    }
+  },
+  {
+    "slug": "c909-std-er",
+    "name": "C909 STD / ER (formerly ARJ21-700)",
+    "family": "COMAC C909",
+    "manufacturer": "COMAC (China)",
+    "icaoTypeCode": "AJ27",
+    "category": "commercial_regional",
+    "bodyType": "Regional Jet",
+    "status": "active",
+    "seatRange": "78-90",
+    "engines": "2x Turbofan (GE CF34-10A)",
+    "notes": "In Production / Active (rebranded Nov 2024; 210 in service; also Lao Airlines)",
+    "airlines": [
+      "Chengdu Airlines",
+      "Air China",
+      "China Eastern",
+      "China Southern",
+      "TransNusa"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 90,
+      "engines": "2x Turbofan (GE CF34-10A)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/B-605U%40PEK_%2820200802164328%29.jpg/500px-B-605U%40PEK_%2820200802164328%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "ssj100",
+    "name": "SSJ100 (RRJ-95B/LR)",
+    "family": "Sukhoi Superjet",
+    "manufacturer": "Sukhoi / Yakovlev (Russia)",
+    "icaoTypeCode": "SU95",
+    "category": "commercial_regional",
+    "bodyType": "Regional Jet",
+    "status": "active",
+    "seatRange": "87-98",
+    "engines": "2x Turbofan (SaM146)",
+    "notes": "Out of Production (SaM146) / Active; PD-8 SJ-100 in late certification",
+    "airlines": [
+      "Rossiya Airlines",
+      "Azimuth Airlines",
+      "Red Wings",
+      "Yamal Airlines"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 98,
+      "engines": "2x Turbofan (SaM146)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Sukhoi_Superjet_100_%285096752902%29_%28cropped%29.jpg/500px-Sukhoi_Superjet_100_%285096752902%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "fokker-70",
+    "name": "Fokker 70",
+    "family": "Fokker 70/100",
+    "manufacturer": "Fokker (Netherlands)",
+    "icaoTypeCode": "F70",
+    "category": "commercial_regional",
+    "bodyType": "Regional Jet",
+    "status": "active",
+    "seatRange": "72-85",
+    "engines": "2x Turbofan (Tay 620)",
+    "notes": "Out of Production (ended 1997) / Active",
+    "airlines": [
+      "Alliance Airlines",
+      "Air Niugini",
+      "Fly All Ways",
+      "Jetways Airlines"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 85,
+      "engines": "2x Turbofan (Tay 620)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/PH-JCT_Fokker_70_KLM_cityhopper.JPG/500px-PH-JCT_Fokker_70_KLM_cityhopper.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "fokker-100",
+    "name": "Fokker 100",
+    "family": "Fokker 70/100",
+    "manufacturer": "Fokker (Netherlands)",
+    "icaoTypeCode": "F100",
+    "category": "commercial_regional",
+    "bodyType": "Regional Jet",
+    "status": "active",
+    "seatRange": "97-122",
+    "engines": "2x Turbofan (Tay 620/650)",
+    "notes": "Out of Production (ended 1997) / Active (declining)",
+    "airlines": [
+      "Alliance Airlines",
+      "QantasLink (Network Aviation",
+      "retiring)",
+      "Air Niugini",
+      "Iran Aseman",
+      "Karun Airlines"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 122,
+      "engines": "2x Turbofan (Tay 620/650)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Fokker_100_%28KLM%29_PH-OFN_%2810676665315%29.jpg/500px-Fokker_100_%28KLM%29_PH-OFN_%2810676665315%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "bae-146-avro-rj85-rj100",
+    "name": "BAe 146 / Avro RJ85 & RJ100",
+    "family": "BAe 146 / Avro RJ",
+    "manufacturer": "British Aerospace (UK)",
+    "icaoTypeCode": "B461-B463, RJ85, RJ1H",
+    "category": "commercial_regional",
+    "bodyType": "Regional Jet",
+    "status": "active",
+    "seatRange": "70-112",
+    "engines": "4x Turbofan (ALF 502 / LF 507)",
+    "notes": "Out of Production (ended 2001) / Virtually exited commercial pax in late 2026",
+    "airlines": [
+      "Pelita Air",
+      "residual niche charter/cargo"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 112,
+      "engines": "4x Turbofan (ALF 502 / LF 507)"
+    },
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Logo_BAE_Avro_RJ.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  },
+  {
+    "slug": "328jet",
+    "name": "328JET (328-300)",
+    "family": "Dornier 328JET",
+    "manufacturer": "Fairchild-Dornier (Germany/USA)",
+    "icaoTypeCode": "J328",
+    "category": "commercial_regional",
+    "bodyType": "Regional Jet",
+    "status": "active",
+    "seatRange": "30-33",
+    "engines": "2x Turbofan (PW306B)",
+    "notes": "Out of Production (ended 2002) / Very Limited Active",
+    "airlines": [
+      "Denver Air Connection"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 33,
+      "engines": "2x Turbofan (PW306B)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Cirrus_Airlines_Dornier_328JET%2C_D-BGAQ%40ZRH%2C26.02.2008-502aq_-_Flickr_-_Aero_Icarus.jpg/500px-Cirrus_Airlines_Dornier_328JET%2C_D-BGAQ%40ZRH%2C26.02.2008-502aq_-_Flickr_-_Aero_Icarus.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "atr-42-300-320",
+    "name": "ATR 42-300 / -320",
+    "family": "ATR 42",
+    "manufacturer": "ATR (France/Italy)",
+    "icaoTypeCode": "AT43",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "42-50",
+    "engines": "2x Turboprop (PW120 / PW121)",
+    "notes": "Out of Production / Active (pax & feeder freighter)",
+    "airlines": [
+      "Canadian North",
+      "Calm Air",
+      "Danish Air Transport",
+      "Air North",
+      "Empire Airlines"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 50,
+      "engines": "2x Turboprop (PW120 / PW121)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/ATR_42-500_Hop%21_%28HOP%29_F-GPYK_-_MSN_537_%2810276128103%29.jpg/500px-ATR_42-500_Hop%21_%28HOP%29_F-GPYK_-_MSN_537_%2810276128103%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "atr-42-500",
+    "name": "ATR 42-500",
+    "family": "ATR 42",
+    "manufacturer": "ATR (France/Italy)",
+    "icaoTypeCode": "AT45",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "42-50",
+    "engines": "2x Turboprop (PW127E/M)",
+    "notes": "Out of Production / Active",
+    "airlines": [
+      "Loganair",
+      "Canadian North",
+      "Danish Air Transport",
+      "KrasAvia",
+      "SATENA"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 50,
+      "engines": "2x Turboprop (PW127E/M)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/ATR_42-500_Hop%21_%28HOP%29_F-GPYK_-_MSN_537_%2810276128103%29.jpg/500px-ATR_42-500_Hop%21_%28HOP%29_F-GPYK_-_MSN_537_%2810276128103%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "atr-42-600",
+    "name": "ATR 42-600",
+    "family": "ATR 42",
+    "manufacturer": "ATR (France/Italy)",
+    "icaoTypeCode": "AT46",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "42-50",
+    "engines": "2x Turboprop (PW127M / PW127XT-M)",
+    "notes": "In Production / Active (42-600S STOL cancelled Nov 2024)",
+    "airlines": [
+      "Clic",
+      "Japan Air Commuter",
+      "SATENA",
+      "Hokkaido Air System",
+      "JSX"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 50,
+      "engines": "2x Turboprop (PW127M / PW127XT-M)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/ATR_42-500_Hop%21_%28HOP%29_F-GPYK_-_MSN_537_%2810276128103%29.jpg/500px-ATR_42-500_Hop%21_%28HOP%29_F-GPYK_-_MSN_537_%2810276128103%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "atr-72-200-210",
+    "name": "ATR 72-200 / -210",
+    "family": "ATR 72",
+    "manufacturer": "ATR (France/Italy)",
+    "icaoTypeCode": "AT72",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "66-74",
+    "engines": "2x Turboprop (PW124B / PW127)",
+    "notes": "Out of Production / Active (heavy freighter conversion use)",
+    "airlines": [
+      "Calm Air",
+      "Danish Air Transport",
+      "Swiftair",
+      "ASL Airlines",
+      "FedEx Feeder"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 74,
+      "engines": "2x Turboprop (PW124B / PW127)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/F-WWEZ_%28948%29_ATR.72-212A%28500%29_FlyFireFly_TLS_30AUG11_%286097869500%29_%28cropped%29.jpg/500px-F-WWEZ_%28948%29_ATR.72-212A%28500%29_FlyFireFly_TLS_30AUG11_%286097869500%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "atr-72-500",
+    "name": "ATR 72-500",
+    "family": "ATR 72",
+    "manufacturer": "ATR (France/Italy)",
+    "icaoTypeCode": "AT75",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "68-74",
+    "engines": "2x Turboprop (PW127F/M)",
+    "notes": "Out of Production / Active",
+    "airlines": [
+      "Wings Air",
+      "Buddha Air",
+      "UTair",
+      "Air Algérie",
+      "Firefly"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 74,
+      "engines": "2x Turboprop (PW127F/M)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/F-WWEZ_%28948%29_ATR.72-212A%28500%29_FlyFireFly_TLS_30AUG11_%286097869500%29_%28cropped%29.jpg/500px-F-WWEZ_%28948%29_ATR.72-212A%28500%29_FlyFireFly_TLS_30AUG11_%286097869500%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "atr-72-600",
+    "name": "ATR 72-600 (incl. -600F)",
+    "family": "ATR 72",
+    "manufacturer": "ATR (France/Italy)",
+    "icaoTypeCode": "AT76",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "68-78",
+    "engines": "2x Turboprop (PW127M / PW127XT-M)",
+    "notes": "In Production / Active (~775 ATR 72s in airline service)",
+    "airlines": [
+      "IndiGo",
+      "Wings Air",
+      "Azul",
+      "Air New Zealand",
+      "Alliance Air"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 78,
+      "engines": "2x Turboprop (PW127M / PW127XT-M)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/F-WWEZ_%28948%29_ATR.72-212A%28500%29_FlyFireFly_TLS_30AUG11_%286097869500%29_%28cropped%29.jpg/500px-F-WWEZ_%28948%29_ATR.72-212A%28500%29_FlyFireFly_TLS_30AUG11_%286097869500%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "dash-8-100",
+    "name": "Dash 8-100",
+    "family": "DHC Dash 8",
+    "manufacturer": "De Havilland Canada (Canada)",
+    "icaoTypeCode": "DH8A",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "37-39",
+    "engines": "2x Turboprop (PW120A / PW121)",
+    "notes": "Out of Production / Active (declining)",
+    "airlines": [
+      "Widerøe",
+      "Perimeter Aviation",
+      "Canadian regional carriers"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 39,
+      "engines": "2x Turboprop (PW120A / PW121)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Hamburg_Airport_Wider%C3%B8e_Bombardier_DHC-8-402Q_LN-WDR_%28DSC08713%29.jpg/500px-Hamburg_Airport_Wider%C3%B8e_Bombardier_DHC-8-402Q_LN-WDR_%28DSC08713%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "dash-8-200",
+    "name": "Dash 8-200",
+    "family": "DHC Dash 8",
+    "manufacturer": "De Havilland Canada (Canada)",
+    "icaoTypeCode": "DH8B",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "37-39",
+    "engines": "2x Turboprop (PW123C/D)",
+    "notes": "Out of Production / Active",
+    "airlines": [
+      "Air Greenland",
+      "Air Niugini",
+      "specialized high/hot regional operators"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 39,
+      "engines": "2x Turboprop (PW123C/D)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Hamburg_Airport_Wider%C3%B8e_Bombardier_DHC-8-402Q_LN-WDR_%28DSC08713%29.jpg/500px-Hamburg_Airport_Wider%C3%B8e_Bombardier_DHC-8-402Q_LN-WDR_%28DSC08713%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "dash-8-300",
+    "name": "Dash 8-300",
+    "family": "DHC Dash 8",
+    "manufacturer": "De Havilland Canada (Canada)",
+    "icaoTypeCode": "DH8C",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "50-56",
+    "engines": "2x Turboprop (PW123B/E)",
+    "notes": "Out of Production / Active (~159 in service across ~45 operators)",
+    "airlines": [
+      "Air New Zealand",
+      "Air Niugini",
+      "PAL Airlines",
+      "Canadian regional carriers"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 56,
+      "engines": "2x Turboprop (PW123B/E)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Hamburg_Airport_Wider%C3%B8e_Bombardier_DHC-8-402Q_LN-WDR_%28DSC08713%29.jpg/500px-Hamburg_Airport_Wider%C3%B8e_Bombardier_DHC-8-402Q_LN-WDR_%28DSC08713%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "dash-8-400",
+    "name": "Dash 8-400 (Q400)",
+    "family": "DHC Dash 8",
+    "manufacturer": "De Havilland Canada (Canada)",
+    "icaoTypeCode": "DH8D",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "68-90",
+    "engines": "2x Turboprop (PW150A)",
+    "notes": "Production Paused (since 2021) / Active (~443 active)",
+    "airlines": [
+      "WestJet Encore",
+      "Porter Airlines",
+      "QantasLink",
+      "Ethiopian Airlines",
+      "SpiceJet"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 90,
+      "engines": "2x Turboprop (PW150A)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Hamburg_Airport_Wider%C3%B8e_Bombardier_DHC-8-402Q_LN-WDR_%28DSC08713%29.jpg/500px-Hamburg_Airport_Wider%C3%B8e_Bombardier_DHC-8-402Q_LN-WDR_%28DSC08713%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "series-300-400-classic-300-g",
+    "name": "Series 300 / 400 / Classic 300-G",
+    "family": "DHC-6 Twin Otter",
+    "manufacturer": "De Havilland Canada (Canada)",
+    "icaoTypeCode": "DHC6",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "18-20",
+    "engines": "2x Turboprop (PT6A-27 / -34)",
+    "notes": "In Production (Classic 300-G); 1,000th delivered Mar 20, 2026",
+    "airlines": [
+      "Winair",
+      "Loganair",
+      "SATENA",
+      "Maldivian",
+      "Trans Maldivian Airways"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 20,
+      "engines": "2x Turboprop (PT6A-27 / -34)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/WinAir_De_Havilland_Canada_DHC-6-300_Twin_Otter_Breidenstein.jpg/500px-WinAir_De_Havilland_Canada_DHC-6-300_Twin_Otter_Breidenstein.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "saab-340a-340b",
+    "name": "Saab 340A / 340B",
+    "family": "Saab 340",
+    "manufacturer": "Saab (Sweden)",
+    "icaoTypeCode": "SF34",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "30-36",
+    "engines": "2x Turboprop (GE CT7)",
+    "notes": "Out of Production / Active",
+    "airlines": [
+      "Rex Airlines",
+      "Link Airways",
+      "Pacific Coastal",
+      "Pascan Aviation",
+      "Air Rarotonga"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 36,
+      "engines": "2x Turboprop (GE CT7)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Saab_340_G-LGNC_IMG_3425_%2811712072893%29.jpg/500px-Saab_340_G-LGNC_IMG_3425_%2811712072893%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "saab-2000",
+    "name": "Saab 2000",
+    "family": "Saab 2000",
+    "manufacturer": "Saab (Sweden)",
+    "icaoTypeCode": "SB20",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "50-58",
+    "engines": "2x Turboprop (AE 2100A)",
+    "notes": "Out of Production / Very Limited Active",
+    "airlines": [
+      "Aleutian Airways",
+      "Air Charter Express",
+      "niche regional/charter"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 58,
+      "engines": "2x Turboprop (AE 2100A)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Etihad_Saab_2000_take_off.jpg/500px-Etihad_Saab_2000_take_off.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "fokker-50",
+    "name": "Fokker 50",
+    "family": "Fokker 50",
+    "manufacturer": "Fokker (Netherlands)",
+    "icaoTypeCode": "F50",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "46-58",
+    "engines": "2x Turboprop (PW125B)",
+    "notes": "Out of Production / Active (small aging fleet)",
+    "airlines": [
+      "Kush Air",
+      "Starsky Aviation",
+      "East African Aviation"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 58,
+      "engines": "2x Turboprop (PW125B)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/PH-LXP_KLM_%28393104846%29.jpg/500px-PH-LXP_KLM_%28393104846%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "1900d",
+    "name": "1900D (and 1900C)",
+    "family": "Beechcraft 1900",
+    "manufacturer": "Beechcraft / Textron (USA)",
+    "icaoTypeCode": "B190",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "19",
+    "engines": "2x Turboprop (PT6A-67D)",
+    "notes": "Out of Production (ended 2002) / Active",
+    "airlines": [
+      "CemAir",
+      "Central Mountain Air",
+      "Kenn Borek Air",
+      "North Cariboo Air",
+      "Westair"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 19,
+      "engines": "2x Turboprop (PT6A-67D)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Beech_1900D%2C_Air_New_Zealand_Link_%28Eagle_Airways%29_JP6920497.jpg/500px-Beech_1900D%2C_Air_New_Zealand_Link_%28Eagle_Airways%29_JP6920497.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "emb-120-brasilia",
+    "name": "EMB 120 Brasilia (ER/RT)",
+    "family": "Embraer EMB 120",
+    "manufacturer": "Embraer (Brazil)",
+    "icaoTypeCode": "E120",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "30",
+    "engines": "2x Turboprop (PW118)",
+    "notes": "Out of Production / Very Limited Active",
+    "airlines": [
+      "Sunrise Airways",
+      "niche regional cargo/commuter operators"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 30,
+      "engines": "2x Turboprop (PW118)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/N569SW_LAX_%2826322494726%29.jpg/500px-N569SW_LAX_%2826322494726%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "228-200-228ng",
+    "name": "228-200 / 228NG",
+    "family": "Dornier 228",
+    "manufacturer": "Dornier / RUAG / HAL (Germany/India)",
+    "icaoTypeCode": "D228",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "19",
+    "engines": "2x Turboprop (TPE331)",
+    "notes": "Limited Production (HAL India) / Active",
+    "airlines": [
+      "Alliance Air",
+      "Lufttransport",
+      "New Central Airservice",
+      "Daily Air",
+      "Sita Air"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 19,
+      "engines": "2x Turboprop (TPE331)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Do228NG_-_RIAT_2012_%2818649688613%29.jpg/500px-Do228NG_-_RIAT_2012_%2818649688613%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "328-100-110-120",
+    "name": "328-100 / -110 / -120",
+    "family": "Dornier 328",
+    "manufacturer": "Dornier (Germany)",
+    "icaoTypeCode": "D328",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "30-33",
+    "engines": "2x Turboprop (PW119B)",
+    "notes": "Out of Production / Active (small European fleet)",
+    "airlines": [
+      "Private Wings",
+      "Rhein-Neckar Air",
+      "Eagle Air",
+      "People's"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 33,
+      "engines": "2x Turboprop (PW119B)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Sun-Air_Do-328.jpg/500px-Sun-Air_Do-328.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "208b-grand-caravan-ex",
+    "name": "208B Grand Caravan / EX",
+    "family": "Cessna 208",
+    "manufacturer": "Cessna / Textron (USA)",
+    "icaoTypeCode": "C208",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "9-14",
+    "engines": "1x Turboprop (PT6A-114A / -140)",
+    "notes": "In Production / Active",
+    "airlines": [
+      "Southern Airways Express",
+      "Sansa",
+      "Flightlink",
+      "FedEx Feeder"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 14,
+      "engines": "1x Turboprop (PT6A-114A / -140)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Iraqi_Air_Force_Cessna_208_Caravan_training_mission.jpg/500px-Iraqi_Air_Force_Cessna_208_Caravan_training_mission.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "408-skycourier",
+    "name": "408 SkyCourier (408P/408F)",
+    "family": "Cessna 408",
+    "manufacturer": "Cessna / Textron (USA)",
+    "icaoTypeCode": "C408",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "19 (or cargo)",
+    "engines": "2x Turboprop (PT6A-65SC)",
+    "notes": "In Production / Active (61+ built; new pax deliveries in 2026)",
+    "airlines": [
+      "FedEx Feeder",
+      "Lanai Air",
+      "Air Marshall Islands",
+      "Saeta Perú"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 19,
+      "engines": "2x Turboprop (PT6A-65SC)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/2021-07-27_CessnaSkyCourier.jpg/500px-2021-07-27_CessnaSkyCourier.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "ma60-ma60-100",
+    "name": "MA60 / MA60-100",
+    "family": "Xi'an MA60",
+    "manufacturer": "Xi'an Aircraft (China)",
+    "icaoTypeCode": "MA60",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "56-62",
+    "engines": "2x Turboprop (PW127J)",
+    "notes": "In Production (non-FAA/EASA) / Active",
+    "airlines": [
+      "Lao Skyway",
+      "small Asian/African regional & state carriers"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 62,
+      "engines": "2x Turboprop (PW127J)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/B-3706_-_Okay_Airways_-_Modern_Ark_60_-_DLC_%289575868910%29.jpg/500px-B-3706_-_Okay_Airways_-_Modern_Ark_60_-_DLC_%289575868910%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "ma600",
+    "name": "MA600",
+    "family": "Xi'an MA600",
+    "manufacturer": "Xi'an Aircraft (China)",
+    "icaoTypeCode": "MA60 (~)",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "60",
+    "engines": "2x Turboprop (PW127J)",
+    "notes": "Low-Rate Production / Very Limited Civil Active",
+    "airlines": [
+      "State/military & small civil operators"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 60,
+      "engines": "2x Turboprop (PW127J)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/CAFUC_-_Xian_MA-600.jpg/500px-CAFUC_-_Xian_MA-600.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "an-24b-rv",
+    "name": "An-24B / RV",
+    "family": "Antonov An-24",
+    "manufacturer": "Antonov (Soviet Union / Ukraine)",
+    "icaoTypeCode": "AN24",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "44-52",
+    "engines": "2x Turboprop (AI-24T)",
+    "notes": "Out of Production (ended 1976) / Active (Russia/CIS)",
+    "airlines": [
+      "IrAero",
+      "UTair",
+      "Polar Airlines"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 52,
+      "engines": "2x Turboprop (AI-24T)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Volga-Avia_Antonov_An-24.jpg/500px-Volga-Avia_Antonov_An-24.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "an-26-26b",
+    "name": "An-26 / -26B",
+    "family": "Antonov An-26",
+    "manufacturer": "Antonov (Soviet Union / Ukraine)",
+    "icaoTypeCode": "AN26",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "~38-40 (combi/cargo)",
+    "engines": "2x Turboprop (AI-24VT)",
+    "notes": "Out of Production / Active (mostly freight/combi)",
+    "airlines": [
+      "Regional CIS combi & cargo operators"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 40,
+      "engines": "2x Turboprop (AI-24VT)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/An-26_Ni%C2%B5_Nishava_Serbien_Marko_Stojkovic_IMG_2634-1-2.jpg/500px-An-26_Ni%C2%B5_Nishava_Serbien_Marko_Stojkovic_IMG_2634-1-2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "l-410uvp-e20-l-410ng",
+    "name": "L-410UVP-E20 / L-410NG",
+    "family": "Let L-410 Turbolet",
+    "manufacturer": "Aircraft Industries / Let (Czech Republic)",
+    "icaoTypeCode": "L410",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "19",
+    "engines": "2x Turboprop (GE H80 / M601)",
+    "notes": "In Production (L-410NG) / Active",
+    "airlines": [
+      "Silver Air",
+      "Van Air Europe",
+      "Komiaviatrans",
+      "KrasAvia",
+      "Orenburzhye"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 19,
+      "engines": "2x Turboprop (GE H80 / M601)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/L410_UVP-E20.jpg/500px-L410_UVP-E20.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "jetstream-31-32",
+    "name": "Jetstream 31 / 32",
+    "family": "BAe Jetstream 31/32",
+    "manufacturer": "British Aerospace (UK)",
+    "icaoTypeCode": "JS31 / JS32",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "18-19",
+    "engines": "2x Turboprop (TPE331)",
+    "notes": "Out of Production / Active (mostly Americas)",
+    "airlines": [
+      "SARPA",
+      "Northwestern Air",
+      "Pascan Aviation",
+      "Sunrise Airways",
+      "Southern Air Charter"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 19,
+      "engines": "2x Turboprop (TPE331)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/British_Aerospace_Jetstream_3102_%E2%80%98G-NFLA.jpg/500px-British_Aerospace_Jetstream_3102_%E2%80%98G-NFLA.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "jetstream-41",
+    "name": "Jetstream 41",
+    "family": "BAe Jetstream 41",
+    "manufacturer": "British Aerospace (UK)",
+    "icaoTypeCode": "JS41",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "29",
+    "engines": "2x Turboprop (TPE331-14)",
+    "notes": "Out of Production (ended 1997) / Active (~20 in commercial service)",
+    "airlines": [
+      "Guna Airlines",
+      "Malu Aviation",
+      "Proflight Zambia"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 29,
+      "engines": "2x Turboprop (TPE331-14)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Easternairways_j41_g-majx_arp.jpg/500px-Easternairways_j41_g-majx_arp.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "pc-12-ng-ngx",
+    "name": "PC-12 / NG / NGX",
+    "family": "Pilatus PC-12",
+    "manufacturer": "Pilatus Aircraft (Switzerland)",
+    "icaoTypeCode": "PC12",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "active",
+    "seatRange": "6-9",
+    "engines": "1x Turboprop (PT6A / PT6E)",
+    "notes": "In Production / Active (scheduled commuter/bush)",
+    "airlines": [
+      "Chrono Aviation",
+      "North Star Air",
+      "Wasaya Airways",
+      "Pascan",
+      "Air Bravo"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 9,
+      "engines": "1x Turboprop (PT6A / PT6E)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Pilatus_PC-12-45%2C_Royal_Flying_Doctor_Service_AN0636290.jpg/500px-Pilatus_PC-12-45%2C_Royal_Flying_Doctor_Service_AN0636290.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "bn-2b-bn-2t",
+    "name": "BN-2B / BN-2T",
+    "family": "Britten-Norman Islander",
+    "manufacturer": "Britten-Norman (UK)",
+    "icaoTypeCode": "BN2P / BN2T",
+    "category": "commercial_regional",
+    "bodyType": "Commuter (Piston/Turboprop)",
+    "status": "active",
+    "seatRange": "8-9",
+    "engines": "2x Piston (BN2P) or 2x Turboprop (BN2T)",
+    "notes": "In Production / Active",
+    "airlines": [
+      "Loganair",
+      "niche island commuters"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 9,
+      "engines": "2x Piston (BN2P) or 2x Turboprop (BN2T)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Britten-Norman_BN-2A-26_Islander%2C_Winair_-_Windward_Islands_Airways_JP5823246.jpg/500px-Britten-Norman_BN-2A-26_Islander%2C_Winair_-_Windward_Islands_Airways_JP5823246.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "a300-600f-600rf",
+    "name": "A300-600F / -600RF",
+    "family": "Airbus A300",
+    "manufacturer": "Airbus (France/EU)",
+    "icaoTypeCode": "A306",
+    "category": "cargo",
+    "bodyType": "Freighter",
+    "status": "active",
+    "seatRange": "Cargo (~48-54 t payload)",
+    "engines": "2x Turbofan (CF6-80C2 / PW4000)",
+    "notes": "Out of Production / Active (~138 tracked flying Dec 2026)",
+    "airlines": [
+      "FedEx Express",
+      "UPS Airlines",
+      "EAT Leipzig"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 54,
+      "engines": "2x Turbofan (CF6-80C2 / PW4000)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Iran_Air_Airbus_A300-605R%3B_EP-IBD%40FRA%3B06.07.2011_603ks_%285915220574%29.jpg/500px-Iran_Air_Airbus_A300-605R%3B_EP-IBD%40FRA%3B06.07.2011_603ks_%285915220574%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "a330-200f",
+    "name": "A330-200F",
+    "family": "Airbus A330",
+    "manufacturer": "Airbus (France/EU)",
+    "icaoTypeCode": "A332",
+    "category": "cargo",
+    "bodyType": "Freighter",
+    "status": "active",
+    "seatRange": "Cargo (61-70 t payload)",
+    "engines": "2x Turbofan (Trent 700 / PW4000)",
+    "notes": "Out of Production / Active",
+    "airlines": [
+      "Turkish Cargo",
+      "Qatar Airways Cargo",
+      "Avianca Cargo",
+      "CMA CGM Air Cargo"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 70,
+      "engines": "2x Turbofan (Trent 700 / PW4000)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Delta_Air_Lines_Airbus_A330-300_N830NW_departing_Boston_July_2026_1.jpg/500px-Delta_Air_Lines_Airbus_A330-300_N830NW_departing_Boston_July_2026_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "a330-200p2f-300p2f",
+    "name": "A330-200P2F / -300P2F",
+    "family": "Airbus A330",
+    "manufacturer": "Airbus / EFW (Germany/EU)",
+    "icaoTypeCode": "A332 / A333",
+    "category": "cargo",
+    "bodyType": "Freighter",
+    "status": "active",
+    "seatRange": "Cargo (~61 t payload)",
+    "engines": "2x Turbofan (Trent 700 / CF6 / PW4000)",
+    "notes": "In Conversion / Active",
+    "airlines": [
+      "DHL / EAT Leipzig",
+      "Amazon Air",
+      "Sichuan Airlines",
+      "MASkargo"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 61,
+      "engines": "2x Turbofan (Trent 700 / CF6 / PW4000)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Delta_Air_Lines_Airbus_A330-300_N830NW_departing_Boston_July_2026_1.jpg/500px-Delta_Air_Lines_Airbus_A330-300_N830NW_departing_Boston_July_2026_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "747-400f-400erf-bcf",
+    "name": "747-400F / -400ERF / BCF",
+    "family": "Boeing 747",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B744",
+    "category": "cargo",
+    "bodyType": "Freighter",
+    "status": "active",
+    "seatRange": "Cargo (~112-124 t payload)",
+    "engines": "4x Turbofan (PW4000 / CF6-80C2 / RB211)",
+    "notes": "Out of Production / Active",
+    "airlines": [
+      "Atlas Air",
+      "Kalitta Air",
+      "UPS Airlines",
+      "Cargolux",
+      "Cathay Pacific"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 124,
+      "engines": "4x Turbofan (PW4000 / CF6-80C2 / RB211)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Frankfurt_Airport_Lufthansa_Boeing_747-430_D-ABVY_%28DSC09727%29.jpg/500px-Frankfurt_Airport_Lufthansa_Boeing_747-430_D-ABVY_%28DSC09727%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "747-8f",
+    "name": "747-8F",
+    "family": "Boeing 747",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B748",
+    "category": "cargo",
+    "bodyType": "Freighter",
+    "status": "active",
+    "seatRange": "Cargo (~134-138 t payload)",
+    "engines": "4x Turbofan (GEnx-2B)",
+    "notes": "Out of Production (ended Jan 2023) / Active",
+    "airlines": [
+      "UPS Airlines",
+      "Atlas Air",
+      "Cathay Pacific",
+      "Cargolux",
+      "Nippon Cargo Airlines"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 138,
+      "engines": "4x Turbofan (GEnx-2B)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/D-ABYT_at_FRA.jpg/500px-D-ABYT_at_FRA.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "767-200f-200sf",
+    "name": "767-200F / -200SF",
+    "family": "Boeing 767",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B762",
+    "category": "cargo",
+    "bodyType": "Freighter",
+    "status": "active",
+    "seatRange": "Cargo (~45 t payload)",
+    "engines": "2x Turbofan (CF6-80A / JT9D)",
+    "notes": "Out of Production / Active (converted pax airframes)",
+    "airlines": [
+      "ABX Air",
+      "DHL Air UK",
+      "Amerijet",
+      "Cargojet",
+      "Raya Airways"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 45,
+      "engines": "2x Turbofan (CF6-80A / JT9D)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Delta_Air_Lines_B767-332_N130DL.jpg/500px-Delta_Air_Lines_B767-332_N130DL.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "767-300f-bcf",
+    "name": "767-300F / BCF",
+    "family": "Boeing 767",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B763",
+    "category": "cargo",
+    "bodyType": "Freighter",
+    "status": "active",
+    "seatRange": "Cargo (~52-58 t payload)",
+    "engines": "2x Turbofan (CF6-80C2 / PW4000)",
+    "notes": "In Production (winding down toward 2027) / Active",
+    "airlines": [
+      "FedEx Express",
+      "UPS Airlines",
+      "Atlas Air",
+      "ABX Air",
+      "Cargojet"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 58,
+      "engines": "2x Turbofan (CF6-80C2 / PW4000)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Delta_Air_Lines_B767-332_N130DL.jpg/500px-Delta_Air_Lines_B767-332_N130DL.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "777f",
+    "name": "777F",
+    "family": "Boeing 777",
+    "manufacturer": "Boeing (USA)",
+    "icaoTypeCode": "B77L",
+    "category": "cargo",
+    "bodyType": "Freighter",
+    "status": "active",
+    "seatRange": "Cargo (~102-103 t payload)",
+    "engines": "2x Turbofan (GE90-110B1)",
+    "notes": "In Production / Active (330+ delivered; FedEx ordered 8 more Dec 2026)",
+    "airlines": [
+      "FedEx Express",
+      "Qatar Airways Cargo",
+      "Emirates SkyCargo",
+      "Atlas Air",
+      "Lufthansa Cargo"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 103,
+      "engines": "2x Turbofan (GE90-110B1)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Cathay_Pacific_Boeing_777-200%3B_B-HNL%40HKG.jpg/500px-Cathay_Pacific_Boeing_777-200%3B_B-HNL%40HKG.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "md-11f",
+    "name": "MD-11F",
+    "family": "McDonnell Douglas MD-11",
+    "manufacturer": "Boeing / McDonnell Douglas (USA)",
+    "icaoTypeCode": "MD11",
+    "category": "cargo",
+    "bodyType": "Freighter",
+    "status": "phasing_out",
+    "seatRange": "Cargo (~90 t payload)",
+    "engines": "3x Turbofan (CF6-80C2 / PW4460)",
+    "notes": "Out of Production / Retiring (UPS retired Jan 2026; FedEx retiring by 2032)",
+    "airlines": [
+      "FedEx Express",
+      "Western Global Airlines"
+    ],
+    "airForces": [],
+    "specs": {
+      "capacityOrCrew": 90,
+      "engines": "3x Turbofan (CF6-80C2 / PW4460)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/McDonnell_Douglas_MD-11P_KLM_PH-KCC.jpg/500px-McDonnell_Douglas_MD-11P_KLM_PH-KCC.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "lockheed-martin-f-22-raptor",
+    "name": "Lockheed Martin F-22 Raptor",
+    "family": "F-22A",
+    "manufacturer": "USA / Lockheed Martin",
+    "icaoTypeCode": "F22",
+    "category": "fighter",
+    "bodyType": "5th Gen",
+    "status": "active",
+    "role": "Air superiority",
+    "generation": "5th Gen",
+    "notes": "Full VLO stealth, supercruise, 2D thrust vectoring, internal bays",
+    "airlines": [],
+    "airForces": [
+      "United States"
+    ],
+    "specs": {
+      "maxSpeedKts": 1300,
+      "cruiseSpeedKts": 960,
+      "rangeNm": 1600,
+      "serviceCeilingFt": 65000,
+      "lengthM": 18.92,
+      "wingspanOrRotorM": 13.56,
+      "mtowKg": 38000,
+      "capacityOrCrew": 1,
+      "firstFlightYear": 1997
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/F-22_Raptor_edit1_%28cropped%29.jpg/500px-F-22_Raptor_edit1_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "lockheed-martin-f-35-lightning-ii",
+    "name": "Lockheed Martin F-35 Lightning II",
+    "family": "F-35A, F-35B (STOVL), F-35C (CV)",
+    "manufacturer": "USA / Lockheed Martin",
+    "icaoTypeCode": "F35",
+    "category": "fighter",
+    "bodyType": "5th Gen",
+    "status": "active",
+    "role": "Multirole / strike",
+    "generation": "5th Gen",
+    "notes": "Full VLO stealth, sensor fusion, AESA, DAS/EOTS",
+    "airlines": [],
+    "airForces": [
+      "USA",
+      "UK",
+      "Italy",
+      "Japan",
+      "Australia (11+ active nations",
+      "~883 front-line)"
+    ],
+    "specs": {
+      "maxSpeedKts": 1040,
+      "cruiseSpeedKts": 580,
+      "rangeNm": 1200,
+      "serviceCeilingFt": 50000,
+      "lengthM": 15.67,
+      "wingspanOrRotorM": 10.67,
+      "mtowKg": 31751,
+      "capacityOrCrew": 1,
+      "firstFlightYear": 2006
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/F-35A_flight_%28cropped%29.jpg/500px-F-35A_flight_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "chengdu-j-20",
+    "name": "Chengdu J-20",
+    "family": "J-20, J-20A, J-20S (twin-seat)",
+    "manufacturer": "China / CAC (AVIC)",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "5th Gen",
+    "status": "active",
+    "role": "Air superiority / interceptor",
+    "generation": "5th Gen",
+    "notes": "VLO canard-delta stealth, internal bays (~250 front-line)",
+    "airlines": [],
+    "airForces": [
+      "China"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/J-20_at_CCAS2022_%2820220827103424%29.jpg/500px-J-20_at_CCAS2022_%2820220827103424%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "shenyang-j-35",
+    "name": "Shenyang J-35",
+    "family": "J-35 (carrier), J-35A (land)",
+    "manufacturer": "China / SAC (AVIC)",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "5th Gen",
+    "status": "active",
+    "role": "Multirole / carrier stealth",
+    "generation": "5th Gen",
+    "notes": "Twin-engine VLO stealth; EMALS carrier-capable (Fujian); inducted Sep 2025",
+    "airlines": [],
+    "airForces": [
+      "China (PLAAF",
+      "PLANAF)"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/PLA_Navy_J-35_deck.png/500px-PLA_Navy_J-35_deck.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "sukhoi-su-57",
+    "name": "Sukhoi Su-57",
+    "family": "Su-57",
+    "manufacturer": "Russia / Sukhoi (UAC)",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "5th Gen",
+    "status": "active",
+    "role": "Multirole / air superiority",
+    "generation": "5th Gen",
+    "notes": "Reduced-observable shaping, internal bays, 3D thrust vectoring",
+    "airlines": [],
+    "airForces": [
+      "Russia (VKS",
+      "~20 active)"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Sukhoi_Design_Bureau%2C_054%2C_Sukhoi_T-50_%28Su-57_prototype%29_%2849581303977%29.jpg/500px-Sukhoi_Design_Bureau%2C_054%2C_Sukhoi_T-50_%28Su-57_prototype%29_%2849581303977%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "boeing-f-15ex-eagle-ii",
+    "name": "Boeing F-15EX Eagle II",
+    "family": "F-15EX, F-15QA, F-15SA",
+    "manufacturer": "USA / Boeing",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4.5 Gen",
+    "status": "active",
+    "role": "Air superiority / strike",
+    "generation": "4.5 Gen",
+    "notes": "EPAWSS EW suite, fly-by-wire, 29,500 lb payload; F-15QA first kills Mar 2026",
+    "airlines": [],
+    "airForces": [
+      "USA",
+      "Qatar",
+      "Saudi Arabia"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/F-15EX_Eagle_II.jpg/500px-F-15EX_Eagle_II.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "lockheed-martin-f-16v-viper",
+    "name": "Lockheed Martin F-16V Viper",
+    "family": "F-16V Block 70/72",
+    "manufacturer": "USA / Lockheed Martin",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4.5 Gen",
+    "status": "active",
+    "role": "Multirole",
+    "generation": "4.5 Gen",
+    "notes": "APG-83 AESA radar, Auto GCAS, conformal fuel tanks",
+    "airlines": [],
+    "airForces": [
+      "Bahrain",
+      "Slovakia",
+      "Taiwan",
+      "Bulgaria"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Royal_Bahraini_Air_Force_F-16_Block_70_lands_at_Edwards_Air_Force_Base.jpg/500px-Royal_Bahraini_Air_Force_F-16_Block_70_lands_at_Edwards_Air_Force_Base.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "boeing-f-a-18e-f-super-hornet",
+    "name": "Boeing F/A-18E/F Super Hornet",
+    "family": "F/A-18E, F/A-18F, EA-18G Growler",
+    "manufacturer": "USA / Boeing",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4.5 Gen",
+    "status": "active",
+    "role": "Carrier multirole / EW",
+    "generation": "4.5 Gen",
+    "notes": "Reduced frontal RCS, AESA, buddy tanking; EA-18G dedicated EW",
+    "airlines": [],
+    "airForces": [
+      "USA",
+      "Australia",
+      "Kuwait"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/US_Navy_071203-N-8923M-074_An_F-A-18F_Super_Hornet%2C_from_the_Red_Rippers_of_Strike_Fighter_Squadron_%28VFA%29_11%2C_makes_a_sharp_turn_above_the_flight_deck_aboard_the_Nimitz-class_nuclear-powered_aircraft_carrier_USS_Harry_S._Truman.jpg/500px-thumbnail.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "eurofighter-typhoon",
+    "name": "Eurofighter Typhoon",
+    "family": "Tranche 1 / 2 / 3A / 4",
+    "manufacturer": "Europe / Eurofighter Consortium",
+    "icaoTypeCode": "EUFI",
+    "category": "fighter",
+    "bodyType": "4.5 Gen",
+    "status": "active",
+    "role": "Air superiority / multirole",
+    "generation": "4.5 Gen",
+    "notes": "Canard-delta, supercruise, Pirate IRST, Captor-E AESA (Tranche 4)",
+    "airlines": [],
+    "airForces": [
+      "UK",
+      "Germany",
+      "Italy",
+      "Spain",
+      "Saudi Arabia (9 active nations",
+      "~528 active)"
+    ],
+    "specs": {
+      "maxSpeedKts": 1347,
+      "cruiseSpeedKts": 750,
+      "rangeNm": 1565,
+      "serviceCeilingFt": 65000,
+      "lengthM": 15.96,
+      "wingspanOrRotorM": 10.95,
+      "mtowKg": 23500,
+      "capacityOrCrew": 1,
+      "firstFlightYear": 1994
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/RAF_Eurofighter_EF-2000_Typhoon_F2_Lofting-1.jpg/500px-RAF_Eurofighter_EF-2000_Typhoon_F2_Lofting-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "dassault-rafale",
+    "name": "Dassault Rafale",
+    "family": "Rafale B, C, M (carrier)",
+    "manufacturer": "France / Dassault Aviation",
+    "icaoTypeCode": "RFAL",
+    "category": "fighter",
+    "bodyType": "4.5 Gen",
+    "status": "active",
+    "role": "Omnirole / carrier",
+    "generation": "4.5 Gen",
+    "notes": "Reduced RCS shaping, RBE2-AA AESA, SPECTRA EW suite",
+    "airlines": [],
+    "airForces": [
+      "France",
+      "India",
+      "Egypt",
+      "Qatar",
+      "Greece (also Croatia",
+      "~281 active)"
+    ],
+    "specs": {
+      "maxSpeedKts": 1030,
+      "cruiseSpeedKts": 570,
+      "rangeNm": 1998,
+      "serviceCeilingFt": 51952,
+      "lengthM": 15.27,
+      "wingspanOrRotorM": 10.9,
+      "mtowKg": 24500,
+      "capacityOrCrew": 1,
+      "firstFlightYear": 1986
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Rafale_-_RIAT_2009_%283751416421%29.jpg/500px-Rafale_-_RIAT_2009_%283751416421%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "saab-jas-39-gripen-e-f",
+    "name": "Saab JAS 39 Gripen E/F",
+    "family": "Gripen E (F-39E), Gripen F",
+    "manufacturer": "Sweden / Saab",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4.5 Gen",
+    "status": "active",
+    "role": "Multirole",
+    "generation": "4.5 Gen",
+    "notes": "Raven ES-05 AESA, Skyward-G IRST, F414G engine, networked EW",
+    "airlines": [],
+    "airForces": [
+      "Brazil",
+      "Sweden (first delivered Oct 2025",
+      "IOC 2027)"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Saab_JAS_39_Gripen_at_Kaivopuisto_Air_Show%2C_June_2017_%28altered%29_copy.jpg/500px-Saab_JAS_39_Gripen_at_Kaivopuisto_Air_Show%2C_June_2017_%28altered%29_copy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "sukhoi-su-35s",
+    "name": "Sukhoi Su-35S",
+    "family": "Su-35S",
+    "manufacturer": "Russia / Sukhoi (UAC)",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4.5 Gen",
+    "status": "active",
+    "role": "Air superiority / multirole",
+    "generation": "4.5 Gen",
+    "notes": "Irbis-E PESA, 3D thrust vectoring, AL-41F1S engines",
+    "airlines": [],
+    "airForces": [
+      "Russia",
+      "China"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Russian_Air_Force%2C_RF-81719%2C_Sukhoi_Su-35S_%2849581740157%29.jpg/500px-Russian_Air_Force%2C_RF-81719%2C_Sukhoi_Su-35S_%2849581740157%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "sukhoi-su-34",
+    "name": "Sukhoi Su-34",
+    "family": "Su-34, Su-34M",
+    "manufacturer": "Russia / Sukhoi (UAC)",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4.5 Gen",
+    "status": "active",
+    "role": "Tactical bomber / strike",
+    "generation": "4.5 Gen",
+    "notes": "Side-by-side armored cockpit, long-range strike, Khibiny EW",
+    "airlines": [],
+    "airForces": [
+      "Russia"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/MAKS2015part1-10_%28cropped%29.jpg/500px-MAKS2015part1-10_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "sukhoi-su-30",
+    "name": "Sukhoi Su-30",
+    "family": "Su-30MKI, SM, SM2, M2, MKK, MK2, MKM",
+    "manufacturer": "Russia / Sukhoi (UAC)",
+    "icaoTypeCode": "SU30",
+    "category": "fighter",
+    "bodyType": "4.5 Gen",
+    "status": "active",
+    "role": "Multirole",
+    "generation": "4.5 Gen",
+    "notes": "Twin-seat heavy multirole; thrust vectoring on MKI/SM/MKM",
+    "airlines": [],
+    "airForces": [
+      "India",
+      "Russia",
+      "China",
+      "Algeria",
+      "Malaysia"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Sukhoi_Su-30SM_in_flight_2014.jpg/500px-Sukhoi_Su-30SM_in_flight_2014.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "mikoyan-mig-35",
+    "name": "Mikoyan MiG-35",
+    "family": "MiG-35S, MiG-35UB",
+    "manufacturer": "Russia / MiG (UAC)",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4.5 Gen",
+    "status": "active",
+    "role": "Multirole (trial/limited)",
+    "generation": "4.5 Gen",
+    "notes": "RD-33MK engines, upgraded avionics; no mass serial production",
+    "airlines": [],
+    "airForces": [
+      "Russia"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/1MiG-35.jpg/500px-1MiG-35.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "shenyang-j-16",
+    "name": "Shenyang J-16",
+    "family": "J-16, J-16D (EW)",
+    "manufacturer": "China / SAC (AVIC)",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4.5 Gen",
+    "status": "active",
+    "role": "Strike / multirole / EW",
+    "generation": "4.5 Gen",
+    "notes": "Indigenous AESA, WS-10 engines, PL-15/17 integration; J-16D EW",
+    "airlines": [],
+    "airForces": [
+      "China"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/J-16_at_CCAS2023_%2820230724102737%29.jpg/500px-J-16_at_CCAS2023_%2820230724102737%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "shenyang-j-15t",
+    "name": "Shenyang J-15T",
+    "family": "J-15T (CATOBAR), J-15D (EW)",
+    "manufacturer": "China / SAC (AVIC)",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4.5 Gen",
+    "status": "active",
+    "role": "Carrier multirole / EW",
+    "generation": "4.5 Gen",
+    "notes": "Enhanced CATOBAR/AESA naval Flanker (baseline J-15 is 4th Gen)",
+    "airlines": [],
+    "airForces": [
+      "China"
+    ],
+    "specs": {}
+  },
+  {
+    "slug": "chengdu-j-10c",
+    "name": "Chengdu J-10C",
+    "family": "J-10C, J-10CE (export)",
+    "manufacturer": "China / CAC (AVIC)",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4.5 Gen",
+    "status": "active",
+    "role": "Multirole",
+    "generation": "4.5 Gen",
+    "notes": "DSI intake, AESA radar, WS-10B engine, PL-15 BVR missile",
+    "airlines": [],
+    "airForces": [
+      "China",
+      "Pakistan"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/J-10B_with_PL-10_and_PL-12.jpg/500px-J-10B_with_PL-10_and_PL-12.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "kai-kf-21-boramae",
+    "name": "KAI KF-21 Boramae",
+    "family": "Block I",
+    "manufacturer": "South Korea / KAI",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4.5 Gen",
+    "status": "active",
+    "role": "Multirole",
+    "generation": "4.5 Gen",
+    "notes": "Low-observable shaping (semi-stealth; external weapons in Block I), AESA",
+    "airlines": [],
+    "airForces": [
+      "2026)"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/KF-21_Boramae_First_Production.jpg/500px-KF-21_Boramae_First_Production.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "pac-cac-jf-17-thunder",
+    "name": "PAC/CAC JF-17 Thunder",
+    "family": "Block III (plus Block I/II)",
+    "manufacturer": "Pakistan / China (PAC/CAC)",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4.5 Gen",
+    "status": "active",
+    "role": "Multirole",
+    "generation": "4.5 Gen",
+    "notes": "Block III adds KLJ-7A AESA, HMD, and PL-15E integration",
+    "airlines": [],
+    "airForces": [
+      "Pakistan",
+      "Myanmar",
+      "Nigeria"
+    ],
+    "specs": {}
+  },
+  {
+    "slug": "mitsubishi-f-2",
+    "name": "Mitsubishi F-2",
+    "family": "F-2A, F-2B",
+    "manufacturer": "Japan / MHI & Lockheed Martin",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4.5 Gen",
+    "status": "active",
+    "role": "Maritime strike / multirole",
+    "generation": "4.5 Gen",
+    "notes": "J/APG-1/2 AESA radar, composite wing, enlarged F-16 derivative",
+    "airlines": [],
+    "airForces": [
+      "Japan"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Mitsubishi_F-2.jpg/500px-Mitsubishi_F-2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "hal-tejas-mk1a",
+    "name": "HAL Tejas Mk1A",
+    "family": "Tejas Mk1A",
+    "manufacturer": "India / HAL",
+    "icaoTypeCode": "LCA",
+    "category": "fighter",
+    "bodyType": "4.5 Gen",
+    "status": "active",
+    "role": "Light multirole",
+    "generation": "4.5 Gen",
+    "notes": "AESA radar, EW pod, BVR upgrades (baseline Mk1 is 4th Gen)",
+    "airlines": [],
+    "airForces": [
+      "India"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Tejas_MK1_in_service_for_7_years.jpg/500px-Tejas_MK1_in_service_for_7_years.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "mcdonnell-douglas-f-15c-d-eagle",
+    "name": "McDonnell Douglas F-15C/D Eagle",
+    "family": "F-15C, F-15D, F-15J/DJ",
+    "manufacturer": "USA / McDonnell Douglas",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4th Gen",
+    "status": "active",
+    "role": "Air superiority",
+    "generation": "4th Gen",
+    "notes": "Mach 2.5 air superiority; USAF transitioning to F-15EX",
+    "airlines": [],
+    "airForces": [
+      "USA",
+      "Japan",
+      "Saudi Arabia",
+      "Israel"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/F-15C_Eagle_from_the_44th_Fighter_Squadron_flies_during_a_routine_training_exercise_April_15%2C_2019.jpg/500px-F-15C_Eagle_from_the_44th_Fighter_Squadron_flies_during_a_routine_training_exercise_April_15%2C_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "mcdonnell-douglas-f-15e-strike-eagle",
+    "name": "McDonnell Douglas F-15E Strike Eagle",
+    "family": "F-15E, F-15I, F-15K, F-15SG",
+    "manufacturer": "USA / McDonnell Douglas",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4th Gen",
+    "status": "active",
+    "role": "Deep strike / multirole",
+    "generation": "4th Gen",
+    "notes": "Conformal fuel tanks, heavy strike payload, Sniper/LANTIRN pods",
+    "airlines": [],
+    "airForces": [
+      "USA",
+      "Israel",
+      "South Korea",
+      "Singapore"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/F-15E_takes_on_fuel_from_KC-10.jpg/500px-F-15E_takes_on_fuel_from_KC-10.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "general-dynamics-f-16-fighting-falcon",
+    "name": "General Dynamics F-16 Fighting Falcon",
+    "family": "F-16A/B MLU, F-16C/D",
+    "manufacturer": "USA / General Dynamics (Lockheed Martin)",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4th Gen",
+    "status": "active",
+    "role": "Multirole",
+    "generation": "4th Gen",
+    "notes": "Fly-by-wire, bubble canopy; world's most numerous active combat jet",
+    "airlines": [],
+    "airForces": [
+      "USA",
+      "Turkey",
+      "Egypt",
+      "Israel",
+      "South Korea (20+ nations",
+      "~2",
+      "102 total F-16s)"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/F-16_June_2008.jpg/500px-F-16_June_2008.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "mcdonnell-douglas-f-a-18-legacy-hornet",
+    "name": "McDonnell Douglas F/A-18 Legacy Hornet",
+    "family": "F/A-18A/B/C/D, CF-18",
+    "manufacturer": "USA / McDonnell Douglas",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4th Gen",
+    "status": "active",
+    "role": "Multirole / carrier",
+    "generation": "4th Gen",
+    "notes": "Twin-engine agile multirole; transitioning to F-35 across several operators",
+    "airlines": [],
+    "airForces": [
+      "USA",
+      "Canada",
+      "Finland",
+      "Spain",
+      "Switzerland (also Kuwait",
+      "Malaysia)"
+    ],
+    "specs": {}
+  },
+  {
+    "slug": "dassault-mirage-2000",
+    "name": "Dassault Mirage 2000",
+    "family": "2000-5, 2000I/TI, 2000D, 2000-9",
+    "manufacturer": "France / Dassault Aviation",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4th Gen",
+    "status": "active",
+    "role": "Multirole / strike",
+    "generation": "4th Gen",
+    "notes": "Tailless delta, fly-by-wire; 2000-5 active in Ukraine",
+    "airlines": [],
+    "airForces": [
+      "France",
+      "India",
+      "UAE",
+      "Taiwan",
+      "Greece (also Egypt",
+      "Peru",
+      "Ukraine)"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Mirage_2000_-_RIAT_2004_%282377770449%29.jpg/500px-Mirage_2000_-_RIAT_2004_%282377770449%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "saab-jas-39-gripen-c-d",
+    "name": "Saab JAS 39 Gripen C/D",
+    "family": "JAS 39C, JAS 39D",
+    "manufacturer": "Sweden / Saab",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4th Gen",
+    "status": "active",
+    "role": "Multirole",
+    "generation": "4th Gen",
+    "notes": "Dispersed highway STOL capability, low operating cost, Meteor/IRIS-T",
+    "airlines": [],
+    "airForces": [
+      "Sweden",
+      "Czechia",
+      "Hungary",
+      "South Africa",
+      "Thailand"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Saab_JAS_39_Gripen_at_Kaivopuisto_Air_Show%2C_June_2017_%28altered%29_copy.jpg/500px-Saab_JAS_39_Gripen_at_Kaivopuisto_Air_Show%2C_June_2017_%28altered%29_copy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "panavia-tornado",
+    "name": "Panavia Tornado",
+    "family": "IDS, ECR",
+    "manufacturer": "Europe / Panavia",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4th Gen",
+    "status": "active",
+    "role": "Strike / SEAD / recce",
+    "generation": "4th Gen",
+    "notes": "Variable-sweep wing, low-level terrain-following strike",
+    "airlines": [],
+    "airForces": [
+      "Germany",
+      "Italy",
+      "Saudi Arabia"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/RAF_Tornado_GR4_MOD_45155233.jpg/500px-RAF_Tornado_GR4_MOD_45155233.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "aero-l-159-alca",
+    "name": "Aero L-159 ALCA",
+    "family": "L-159A, L-159T1/T2",
+    "manufacturer": "Czech Republic / Aero Vodochody",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4th Gen",
+    "status": "active",
+    "role": "Light attack / LCA",
+    "generation": "4th Gen",
+    "notes": "Subsonic light combat derivative of L-39/L-59",
+    "airlines": [],
+    "airForces": [
+      "Czech Republic",
+      "Iraq"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Aero_L-159_%286063%29_in_flight_%281%29.jpg/500px-Aero_L-159_%286063%29_in_flight_%281%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "leonardo-m-346fa",
+    "name": "Leonardo M-346FA",
+    "family": "M-346FA",
+    "manufacturer": "Italy / Leonardo",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4th Gen",
+    "status": "active",
+    "role": "Light combat / trainer",
+    "generation": "4th Gen",
+    "notes": "Twin-engine transonic LCA with Grifo-346 radar, 7 hardpoints",
+    "airlines": [],
+    "airForces": [
+      "Nigeria",
+      "Turkmenistan",
+      "Azerbaijan"
+    ],
+    "specs": {}
+  },
+  {
+    "slug": "sukhoi-su-27",
+    "name": "Sukhoi Su-27",
+    "family": "Su-27S/SM/SM3/UB",
+    "manufacturer": "Soviet Union / Sukhoi",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4th Gen",
+    "status": "active",
+    "role": "Air superiority",
+    "generation": "4th Gen",
+    "notes": "Twin-engine heavy air superiority; high internal fuel capacity",
+    "airlines": [],
+    "airForces": [
+      "Russia",
+      "Ukraine",
+      "Belarus",
+      "Kazakhstan",
+      "Ethiopia"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Sukhoi_Su-27SKM_at_MAKS-2005_airshow.jpg/500px-Sukhoi_Su-27SKM_at_MAKS-2005_airshow.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "mikoyan-mig-29",
+    "name": "Mikoyan MiG-29",
+    "family": "MiG-29A/S/SMT/K/M/M2/UPG",
+    "manufacturer": "Soviet Union / Russia / MiG",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4th Gen",
+    "status": "active",
+    "role": "Air superiority / multirole",
+    "generation": "4th Gen",
+    "notes": "High agility, helmet-mounted sight, carrier-capable MiG-29K",
+    "airlines": [],
+    "airForces": [
+      "Russia",
+      "India",
+      "Ukraine",
+      "Poland",
+      "Egypt"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/VVS_100th_IMG_0691_%287727464290%29_%28cropped%29.jpg/500px-VVS_100th_IMG_0691_%287727464290%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "mikoyan-mig-31",
+    "name": "Mikoyan MiG-31",
+    "family": "MiG-31BM, MiG-31K",
+    "manufacturer": "Soviet Union / MiG",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4th Gen",
+    "status": "active",
+    "role": "High-speed interceptor / launch",
+    "generation": "4th Gen",
+    "notes": "Mach 2.83 intercept, Zaslon PESA radar, Kinzhal carrier (31K)",
+    "airlines": [],
+    "airForces": [
+      "Russia",
+      "Kazakhstan"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Russian_Air_Force_Mikoyan-Gurevich_MiG-31P.jpg/500px-Russian_Air_Force_Mikoyan-Gurevich_MiG-31P.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "shenyang-j-11",
+    "name": "Shenyang J-11",
+    "family": "J-11A, J-11B/BG",
+    "manufacturer": "China / SAC (AVIC)",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4th Gen",
+    "status": "active",
+    "role": "Air superiority",
+    "generation": "4th Gen",
+    "notes": "Indigenous Su-27 derivative; J-11B/BG powered by WS-10",
+    "airlines": [],
+    "airForces": [
+      "China"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/J-11BChel.jpg/500px-J-11BChel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "chengdu-j-10a-b",
+    "name": "Chengdu J-10A/B",
+    "family": "J-10A, J-10S, J-10B",
+    "manufacturer": "China / CAC (AVIC)",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4th Gen",
+    "status": "active",
+    "role": "Multirole",
+    "generation": "4th Gen",
+    "notes": "Single-engine canard-delta; J-10B introduced DSI and PESA",
+    "airlines": [],
+    "airForces": [
+      "China"
+    ],
+    "specs": {}
+  },
+  {
+    "slug": "xi-an-jh-7",
+    "name": "Xi'an JH-7",
+    "family": "JH-7A, JH-7AII",
+    "manufacturer": "China / Xi'an (AVIC)",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4th Gen",
+    "status": "active",
+    "role": "Fighter-bomber / maritime strike",
+    "generation": "4th Gen",
+    "notes": "Tandem-seat heavy strike; anti-ship missile platform",
+    "airlines": [],
+    "airForces": [
+      "China (PLAAF",
+      "PLANAF)"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/PLAAF_Xian_JH-7A_at_Chelyabinsk_Shagol_Air_Base.jpg/500px-PLAAF_Xian_JH-7A_at_Chelyabinsk_Shagol_Air_Base.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "hal-tejas-mk1",
+    "name": "HAL Tejas Mk1",
+    "family": "Tejas Mk1 (IOC/FOC)",
+    "manufacturer": "India / HAL",
+    "icaoTypeCode": "LCA",
+    "category": "fighter",
+    "bodyType": "4th Gen",
+    "status": "active",
+    "role": "Light combat",
+    "generation": "4th Gen",
+    "notes": "Compact supersonic tailless delta, high composite airframe",
+    "airlines": [],
+    "airForces": [
+      "India"
+    ],
+    "specs": {}
+  },
+  {
+    "slug": "kai-fa-50-fighting-eagle",
+    "name": "KAI FA-50 Fighting Eagle",
+    "family": "FA-50, FA-50GF/PL",
+    "manufacturer": "South Korea / KAI",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4th Gen",
+    "status": "active",
+    "role": "Light combat / attack",
+    "generation": "4th Gen",
+    "notes": "Supersonic T-50 derivative; EL/M-2032 radar",
+    "airlines": [],
+    "airForces": [
+      "South Korea",
+      "Poland",
+      "Philippines",
+      "Iraq"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Philippine_Air_Force_FA-50PH.jpg/500px-Philippine_Air_Force_FA-50PH.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "aidc-f-ck-1-ching-kuo",
+    "name": "AIDC F-CK-1 Ching-kuo",
+    "family": "F-CK-1A/B MLU (C/D)",
+    "manufacturer": "Taiwan / AIDC",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4th Gen",
+    "status": "active",
+    "role": "Air defense / multirole",
+    "generation": "4th Gen",
+    "notes": "Twin-engine indigenous lightweight fighter, TC-2 BVR missile",
+    "airlines": [],
+    "airForces": [
+      "Taiwan"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/IDF-Wan_Chien.jpg/500px-IDF-Wan_Chien.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "hongdu-l-15-jl-10",
+    "name": "Hongdu L-15 / JL-10",
+    "family": "JL-10, L-15Z",
+    "manufacturer": "China / Hongdu (AVIC)",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4th Gen",
+    "status": "active",
+    "role": "Light attack / AJT",
+    "generation": "4th Gen",
+    "notes": "Twin-engine supersonic AJT/light combat jet",
+    "airlines": [],
+    "airForces": [
+      "China",
+      "Zambia"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Hongdu_L-15_Falcon.jpg/500px-Hongdu_L-15_Falcon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "guizhou-jl-9-ftc-2000g",
+    "name": "Guizhou JL-9 / FTC-2000G",
+    "family": "JL-9, JL-9G, FTC-2000G",
+    "manufacturer": "China / GAIC (AVIC)",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "4th Gen",
+    "status": "active",
+    "role": "Light fighter-trainer / attack",
+    "generation": "4th Gen",
+    "notes": "Modernized MiG-21/JJ-7 lineage with DSI intake",
+    "airlines": [],
+    "airForces": [
+      "China",
+      "Myanmar",
+      "Sudan"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/FTC-2000G.jpg/500px-FTC-2000G.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "fairchild-republic-a-10c-thunderbolt-ii",
+    "name": "Fairchild Republic A-10C Thunderbolt II",
+    "family": "A-10C",
+    "manufacturer": "USA / Fairchild Republic",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "3rd Gen / Legacy",
+    "status": "active",
+    "role": "Close air support (CAS)",
+    "generation": "3rd Gen / Legacy",
+    "notes": "Subsonic titanium bathtub, 30mm GAU-8 rotary cannon",
+    "airlines": [],
+    "airForces": [
+      "USA (USAF - 103-jet floor thru FY26",
+      "extended to 2030 at reduced fleet)"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Fairchild_Republic_A-10_Thunderbolt_II_-_32156159151.jpg/500px-Fairchild_Republic_A-10_Thunderbolt_II_-_32156159151.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "mcdonnell-douglas-av-8b-harrier-ii",
+    "name": "McDonnell Douglas AV-8B Harrier II",
+    "family": "AV-8B+ (Plus), EAV-8B",
+    "manufacturer": "USA / UK / McDonnell Douglas / BAe",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "3rd Gen / Legacy",
+    "status": "active",
+    "role": "STOVL attack",
+    "generation": "3rd Gen / Legacy",
+    "notes": "STOVL vectoring thrust; USMC retired final Harriers Jun 3, 2026",
+    "airlines": [],
+    "airForces": [
+      "Spain",
+      "Italy"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Boeing_AV-8B_Harrier_II%2C_Italy_-_Navy_JP7306232.jpg/500px-Boeing_AV-8B_Harrier_II%2C_Italy_-_Navy_JP7306232.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "northrop-f-5e-f-tiger-ii",
+    "name": "Northrop F-5E/F Tiger II",
+    "family": "F-5E/F, F-5M, F-5TH",
+    "manufacturer": "USA / Northrop",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "3rd Gen / Legacy",
+    "status": "active",
+    "role": "Light fighter / interceptor",
+    "generation": "3rd Gen / Legacy",
+    "notes": "Lightweight supersonic fighter; heavily modernized in Brazil/Thailand",
+    "airlines": [],
+    "airForces": [
+      "Brazil",
+      "Thailand",
+      "Taiwan",
+      "Chile",
+      "Iran"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/J-3005.jpg/500px-J-3005.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "mcdonnell-douglas-f-4-phantom-ii",
+    "name": "McDonnell Douglas F-4 Phantom II",
+    "family": "F-4E Terminator 2020, F-4E AUP",
+    "manufacturer": "USA / McDonnell Douglas",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "3rd Gen / Legacy",
+    "status": "active",
+    "role": "Fighter-bomber / interceptor",
+    "generation": "3rd Gen / Legacy",
+    "notes": "Twin-engine Mach 2.2 Cold War icon; South Korea retired in 2024",
+    "airlines": [],
+    "airForces": [
+      "Iran",
+      "Turkey",
+      "Greece"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/QF-4_Holloman_AFB.jpg/500px-QF-4_Holloman_AFB.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "grumman-f-14-tomcat",
+    "name": "Grumman F-14 Tomcat",
+    "family": "F-14A",
+    "manufacturer": "USA / Grumman",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "3rd Gen / Legacy",
+    "status": "active",
+    "role": "Heavy interceptor",
+    "generation": "3rd Gen / Legacy",
+    "notes": "Variable-sweep wing; limited serviceability under sanctions",
+    "airlines": [],
+    "airForces": [
+      "Iran"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/US_Navy_051105-F-5480T-005_An_F-14D_Tomcat_conducts_a_mission_over_the_Persian_Gulf-region.jpg/500px-US_Navy_051105-F-5480T-005_An_F-14D_Tomcat_conducts_a_mission_over_the_Persian_Gulf-region.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "sepecat-jaguar",
+    "name": "SEPECAT Jaguar",
+    "family": "Jaguar IS / IM / IB (Darin II/III)",
+    "manufacturer": "UK / France / HAL (license)",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "3rd Gen / Legacy",
+    "status": "active",
+    "role": "Deep penetration strike",
+    "generation": "3rd Gen / Legacy",
+    "notes": "Low-level twin-engine strike; phase-out slated late 2020s-2030s",
+    "airlines": [],
+    "airForces": [
+      "India (IAF - sole remaining operator",
+      "~153 aircraft)"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/French_Jaguar_A_of_EC_1-7_Provence_in_flight_over_the_Adriatic_Sea%2C_8_April_2003_%28DF-SD-05-05511%29.jpg/500px-French_Jaguar_A_of_EC_1-7_Provence_in_flight_over_the_Adriatic_Sea%2C_8_April_2003_%28DF-SD-05-05511%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "amx-international",
+    "name": "AMX International",
+    "family": "A-1M (AMX)",
+    "manufacturer": "Italy / Brazil / Embraer & Aeritalia",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "3rd Gen / Legacy",
+    "status": "active",
+    "role": "Subsonic strike / recce",
+    "generation": "3rd Gen / Legacy",
+    "notes": "Italy retired Apr 2024; Brazil's Poker Sqn flies remaining fleet",
+    "airlines": [],
+    "airForces": [
+      "Brazil (sole remaining operator",
+      "~10 aircraft",
+      "retiring end-2027)"
+    ],
+    "specs": {}
+  },
+  {
+    "slug": "dassault-mirage-f1",
+    "name": "Dassault Mirage F1",
+    "family": "F1MF2000, F1BQ/EQ, F1AZ",
+    "manufacturer": "France / Dassault Aviation",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "3rd Gen / Legacy",
+    "status": "active",
+    "role": "Interceptor / strike",
+    "generation": "3rd Gen / Legacy",
+    "notes": "Swept shoulder-wing (non-delta) supersonic fighter",
+    "airlines": [],
+    "airForces": [
+      "Morocco",
+      "Iran",
+      "Gabon",
+      "Libya",
+      "Congo"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/French_Air_Force_Mirage_F1_returns_to_it%27s_mission_after_receiving_fuel_from_a_KC-10_Extender.jpg/500px-French_Air_Force_Mirage_F1_returns_to_it%27s_mission_after_receiving_fuel_from_a_KC-10_Extender.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "dassault-mirage-iii-5",
+    "name": "Dassault Mirage III / 5",
+    "family": "Mirage IIIEP/EL, 5PA / ROSE I-III",
+    "manufacturer": "France / Dassault Aviation",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "3rd Gen / Legacy",
+    "status": "active",
+    "role": "Strike / recce / ALCM carrier",
+    "generation": "3rd Gen / Legacy",
+    "notes": "Modified for Ra'ad ALCM & stand-off precision munitions",
+    "airlines": [],
+    "airForces": [
+      "Pakistan (PAF - sole active military operator",
+      "~86+ active)"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Two_Mirage_III_of_the_Royal_Australian_Air_Force_1.JPEG/500px-Two_Mirage_III_of_the_Royal_Australian_Air_Force_1.JPEG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "iai-kfir",
+    "name": "IAI Kfir",
+    "family": "Kfir C.10 / C.12 / TC.12",
+    "manufacturer": "Israel / IAI",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "3rd Gen / Legacy",
+    "status": "active",
+    "role": "Multirole / strike",
+    "generation": "3rd Gen / Legacy",
+    "notes": "J79-powered Mirage 5 derivative; bridging until Gripen E/F arrives",
+    "airlines": [],
+    "airForces": [
+      "Colombia (sole military operator",
+      "retirement deadline Oct 2027)"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Colombian_Air_Force_Kfir_%28cropped%29.jpg/500px-Colombian_Air_Force_Kfir_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "sukhoi-su-25",
+    "name": "Sukhoi Su-25",
+    "family": "Su-25SM/SM3/UB",
+    "manufacturer": "Soviet Union / Sukhoi",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "3rd Gen / Legacy",
+    "status": "active",
+    "role": "Close air support",
+    "generation": "3rd Gen / Legacy",
+    "notes": "Heavily armored twin-engine subsonic CAS aircraft",
+    "airlines": [],
+    "airForces": [
+      "Russia",
+      "Ukraine",
+      "Belarus",
+      "North Korea",
+      "Peru"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Sukhoi_Su-25_of_the_Russian_Air_Force_landing_at_Vladivostok_%288683076150%29.jpg/500px-Sukhoi_Su-25_of_the_Russian_Air_Force_landing_at_Vladivostok_%288683076150%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "sukhoi-su-24",
+    "name": "Sukhoi Su-24",
+    "family": "Su-24M/M2/MR",
+    "manufacturer": "Soviet Union / Sukhoi",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "3rd Gen / Legacy",
+    "status": "active",
+    "role": "Tactical strike / recce",
+    "generation": "3rd Gen / Legacy",
+    "notes": "Variable-sweep wing all-weather strike",
+    "airlines": [],
+    "airForces": [
+      "Russia",
+      "Ukraine",
+      "Iran",
+      "Algeria"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Sukhoi_Su-24_inflight_Mishin-2.jpg/500px-Sukhoi_Su-24_inflight_Mishin-2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "sukhoi-su-22",
+    "name": "Sukhoi Su-22",
+    "family": "Su-22M3/M4/UM3K",
+    "manufacturer": "Soviet Union / Sukhoi",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "3rd Gen / Legacy",
+    "status": "active",
+    "role": "Fighter-bomber",
+    "generation": "3rd Gen / Legacy",
+    "notes": "Variable-sweep strike; Poland retired Sep 2025",
+    "airlines": [],
+    "airForces": [
+      "Vietnam",
+      "Iran",
+      "Angola",
+      "Libya"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Vietnamese_Su-22M4_with_Kh-25s.jpg/500px-Vietnamese_Su-22M4_with_Kh-25s.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "mikoyan-gurevich-mig-23",
+    "name": "Mikoyan-Gurevich MiG-23",
+    "family": "MiG-23ML/MLD/UB",
+    "manufacturer": "Soviet Union / MiG",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "3rd Gen / Legacy",
+    "status": "active",
+    "role": "Interceptor / fighter-bomber",
+    "generation": "3rd Gen / Legacy",
+    "notes": "Variable-sweep wing Mach 2.3 interceptor",
+    "airlines": [],
+    "airForces": [
+      "North Korea",
+      "Angola",
+      "Ethiopia",
+      "Libya",
+      "Sudan"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Mig-23-DNST8908431_JPG.jpg/500px-Mig-23-DNST8908431_JPG.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "mikoyan-gurevich-mig-21",
+    "name": "Mikoyan-Gurevich MiG-21",
+    "family": "MiG-21bis/UM",
+    "manufacturer": "Soviet Union / MiG",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "3rd Gen / Legacy",
+    "status": "active",
+    "role": "Light interceptor",
+    "generation": "3rd Gen / Legacy",
+    "notes": "Delta-wing point interceptor; India retired Sep 26, 2025",
+    "airlines": [],
+    "airForces": [
+      "North Korea",
+      "Angola",
+      "Cuba",
+      "Mali",
+      "Mozambique"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Croatian_MiG-21_%28cropped%29.jpg/500px-Croatian_MiG-21_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "chengdu-j-7-f-7",
+    "name": "Chengdu J-7 / F-7",
+    "family": "F-7PG, F-7BGI, F-7NI, F-7M",
+    "manufacturer": "China / CAC (AVIC)",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "3rd Gen / Legacy",
+    "status": "active",
+    "role": "Point interceptor",
+    "generation": "3rd Gen / Legacy",
+    "notes": "MiG-21 derivative; PLAAF retired end-2023",
+    "airlines": [],
+    "airForces": [
+      "Pakistan",
+      "Bangladesh",
+      "Iran",
+      "Myanmar",
+      "Nigeria (also North Korea",
+      "Sri Lanka)"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Bangladesh_Air_Force_F-7BGI_inflight.png/500px-Bangladesh_Air_Force_F-7BGI_inflight.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "shenyang-j-8",
+    "name": "Shenyang J-8",
+    "family": "J-8F, J-8II",
+    "manufacturer": "China / SAC (AVIC)",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "3rd Gen / Legacy",
+    "status": "active",
+    "role": "High-altitude interceptor",
+    "generation": "3rd Gen / Legacy",
+    "notes": "Twin-engine Mach 2.2 delta interceptor",
+    "airlines": [],
+    "airForces": [
+      "China"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/20220804_J-8II_Fighter_on_Display_at_Jinming_Service_Area_02_%28cropped%29.jpg/500px-20220804_J-8II_Fighter_on_Display_at_Jinming_Service_Area_02_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "shenyang-f-6-j-6",
+    "name": "Shenyang F-6 / J-6",
+    "family": "F-6 (MiG-19 copy)",
+    "manufacturer": "China / SAC",
+    "icaoTypeCode": "MIL",
+    "category": "fighter",
+    "bodyType": "3rd Gen / Legacy",
+    "status": "active",
+    "role": "Light fighter / strike",
+    "generation": "3rd Gen / Legacy",
+    "notes": "1950s-era twin-engine supersonic fighter",
+    "airlines": [],
+    "airForces": [
+      "North Korea"
+    ],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Shenyang_J-6_%28cropped%29.jpg/500px-Shenyang_J-6_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "boeing-737-max-7",
+    "name": "Boeing 737 MAX 7",
+    "manufacturer": "Commercial",
+    "icaoTypeCode": "B37M",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "developmental",
+    "notes": "FAA certified Aug 2026; first delivery to Southwest Dec 2026 ahead of Q1 2027 revenue service",
+    "airlines": [],
+    "airForces": [],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Alaska_737_Max_9.jpg/500px-Alaska_737_Max_9.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "boeing-737-max-10",
+    "name": "Boeing 737 MAX 10",
+    "manufacturer": "Commercial",
+    "icaoTypeCode": "B3XM",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "developmental",
+    "notes": "FAA certified Oct 20, 2026; first customer deliveries expected starting early 2027",
+    "airlines": [],
+    "airForces": [],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Alaska_737_Max_9.jpg/500px-Alaska_737_Max_9.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "boeing-777-9",
+    "name": "Boeing 777-9 (777X)",
+    "manufacturer": "Commercial",
+    "icaoTypeCode": "B779",
+    "category": "commercial_wide",
+    "bodyType": "Wide-body",
+    "status": "developmental",
+    "notes": "75% of certification flight tests completed Dec 2026; GE9X mid-seal redesign pushed EIS beyond 2027",
+    "airlines": [],
+    "airForces": [],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/777X_Roll-Out_%2840407373023%29_%28cropped%29.jpg/500px-777X_Roll-Out_%2840407373023%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "boeing-777-8f",
+    "name": "Boeing 777-8F",
+    "manufacturer": "Commercial",
+    "icaoTypeCode": "B778",
+    "category": "cargo",
+    "bodyType": "Freighter",
+    "status": "developmental",
+    "notes": "In development; FedEx and UPS placed orders Dec 2026 for 2030s delivery",
+    "airlines": [],
+    "airForces": [],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/777X_Roll-Out_%2840407373023%29_%28cropped%29.jpg/500px-777X_Roll-Out_%2840407373023%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "airbus-a350f",
+    "name": "Airbus A350F",
+    "manufacturer": "Commercial",
+    "icaoTypeCode": "UNKNOWN",
+    "category": "cargo",
+    "bodyType": "Freighter",
+    "status": "developmental",
+    "notes": "Prototype MSN700 completed maiden flight Sep 29, 2026",
+    "airlines": [],
+    "airForces": [],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/EGLF_-_Airbus_A350-941_-_F-WZNW.jpg/500px-EGLF_-_Airbus_A350-941_-_F-WZNW.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "yakovlev-mc-21-310",
+    "name": "Yakovlev MC-21-310",
+    "manufacturer": "Commercial",
+    "icaoTypeCode": "UNKNOWN",
+    "category": "commercial_narrow",
+    "bodyType": "Narrow-body",
+    "status": "developmental",
+    "notes": "Completed 115 of 301 revised certification flights as of Oct 2026",
+    "airlines": [],
+    "airForces": [],
+    "specs": {}
+  },
+  {
+    "slug": "yakovlev-sj-100",
+    "name": "Yakovlev SJ-100 (PD-8)",
+    "manufacturer": "Commercial",
+    "icaoTypeCode": "SU95",
+    "category": "commercial_regional",
+    "bodyType": "Regional Jet",
+    "status": "developmental",
+    "notes": "PD-8 engine certified Jun 2026; first production engines delivered Aug 2026 ahead of 2027 deliveries",
+    "airlines": [],
+    "airForces": [],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Sukhoi_Superjet_100_%285096752902%29_%28cropped%29.jpg/500px-Sukhoi_Superjet_100_%285096752902%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "ilyushin-il-114-300",
+    "name": "Ilyushin Il-114-300",
+    "manufacturer": "Commercial",
+    "icaoTypeCode": "I114",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "developmental",
+    "notes": "Received Russian type certification Jun 5, 2026; initial commercial service slated for 2027",
+    "airlines": [],
+    "airForces": [],
+    "specs": {}
+  },
+  {
+    "slug": "deutsche-aircraft-d328eco",
+    "name": "Deutsche Aircraft D328eco",
+    "manufacturer": "Commercial",
+    "icaoTypeCode": "UNKNOWN",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "developmental",
+    "notes": "Final assembly line opened Sep 2026; subsystem flight testing underway",
+    "airlines": [],
+    "airForces": [],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Sun-Air_Do-328.jpg/500px-Sun-Air_Do-328.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "embraer-e175-e2",
+    "name": "Embraer E175-E2",
+    "manufacturer": "Commercial",
+    "icaoTypeCode": "E275",
+    "category": "commercial_regional",
+    "bodyType": "Regional Jet",
+    "status": "developmental",
+    "notes": "Development pause extended 4 years in Feb 2025 due to US mainline scope clause weight limits",
+    "airlines": [],
+    "airForces": [],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Wider%C3%B8e%2C_LN-WEA%2C_Embraer_E190-E2_%40_HEL.jpg/500px-Wider%C3%B8e%2C_LN-WEA%2C_Embraer_E190-E2_%40_HEL.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "uzga-tvrs-44-ladoga",
+    "name": "UZGA TVRS-44 Ladoga",
+    "manufacturer": "Commercial",
+    "icaoTypeCode": "UNKNOWN",
+    "category": "commercial_regional",
+    "bodyType": "Turboprop",
+    "status": "developmental",
+    "notes": "Prototype stage; commercial service projected for 2029",
+    "airlines": [],
+    "airForces": [],
+    "specs": {}
+  },
+  {
+    "slug": "tai-kaan",
+    "name": "TAI KAAN (Turkey)",
+    "manufacturer": "Military",
+    "icaoTypeCode": "DEV",
+    "category": "fighter",
+    "bodyType": "5th Gen",
+    "status": "developmental",
+    "generation": "5th Gen",
+    "notes": "P1 prototype completed high-speed taxi trials Dec 2026; 20 Block 10 jets ordered for late-2028 deliveries",
+    "airlines": [],
+    "airForces": [],
+    "specs": {}
+  },
+  {
+    "slug": "hal-tejas-mk2",
+    "name": "HAL Tejas Mk2 (India)",
+    "manufacturer": "Military",
+    "icaoTypeCode": "DEV",
+    "category": "fighter",
+    "bodyType": "4.5 Gen",
+    "status": "developmental",
+    "generation": "4.5 Gen",
+    "notes": "GE F414-powered medium fighter; first flight targeted mid-2027",
+    "airlines": [],
+    "airForces": [],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Tejas_MKII.jpg/500px-Tejas_MKII.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "hal-ada-amca",
+    "name": "HAL / ADA AMCA (India)",
+    "manufacturer": "Military",
+    "icaoTypeCode": "DEV",
+    "category": "fighter",
+    "bodyType": "5th Gen",
+    "status": "developmental",
+    "generation": "5th Gen",
+    "notes": "Industry consortium selected in 2026 for 5 prototypes; first flight targeted 2028-2029",
+    "airlines": [],
+    "airForces": [],
+    "specs": {}
+  },
+  {
+    "slug": "sukhoi-su-75-checkmate",
+    "name": "Sukhoi Su-75 Checkmate (Russia)",
+    "manufacturer": "Military",
+    "icaoTypeCode": "DEV",
+    "category": "fighter",
+    "bodyType": "5th Gen",
+    "status": "developmental",
+    "generation": "5th Gen",
+    "notes": "Prototype on shop floor at KnAAZ as of Jun 2026; not yet flown",
+    "airlines": [],
+    "airForces": [],
+    "specs": {},
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/SU-75_prototype.jpg/500px-SU-75_prototype.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "gulfstream-g700",
+    "name": "Gulfstream G700",
+    "manufacturer": "Gulfstream Aerospace",
+    "icaoTypeCode": "GA7C",
+    "category": "private_jet",
+    "bodyType": "Business Jet",
+    "status": "active",
+    "role": "Ultra-long-range business jet",
+    "seatRange": "13-19",
+    "engines": "2x Rolls-Royce Pearl 700",
+    "airlines": [
+      "Qatar Executive"
+    ],
+    "airForces": [],
+    "specs": {
+      "maxSpeedKts": 516,
+      "cruiseSpeedKts": 488,
+      "rangeNm": 7750,
+      "serviceCeilingFt": 51000,
+      "lengthM": 33.48,
+      "wingspanOrRotorM": 31.39,
+      "mtowKg": 48807,
+      "capacityOrCrew": 19,
+      "engines": "2x Rolls-Royce Pearl 700",
+      "firstFlightYear": 2020
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/G-ULFS_Gulfstream_G650_CVT_05-05-16_%2827046023031%29_%28cropped%29.jpg/500px-G-ULFS_Gulfstream_G650_CVT_05-05-16_%2827046023031%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "bombardier-global-7500",
+    "name": "Bombardier Global 7500",
+    "manufacturer": "Bombardier Aviation",
+    "icaoTypeCode": "GL7T",
+    "category": "private_jet",
+    "bodyType": "Business Jet",
+    "status": "active",
+    "role": "Ultra-long-range business jet",
+    "seatRange": "12-19",
+    "engines": "2x GE Passport 20",
+    "airlines": [
+      "VistaJet",
+      "NetJets"
+    ],
+    "airForces": [],
+    "specs": {
+      "maxSpeedKts": 516,
+      "cruiseSpeedKts": 488,
+      "rangeNm": 7700,
+      "serviceCeilingFt": 51000,
+      "lengthM": 33.8,
+      "wingspanOrRotorM": 31.7,
+      "mtowKg": 52095,
+      "capacityOrCrew": 19,
+      "engines": "2x GE Passport 20",
+      "firstFlightYear": 2016
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/N182QS-Global7500-120823.png/500px-N182QS-Global7500-120823.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "cessna-citation-longitude",
+    "name": "Cessna Citation Longitude",
+    "manufacturer": "Textron Aviation",
+    "icaoTypeCode": "C700",
+    "category": "private_jet",
+    "bodyType": "Business Jet",
+    "status": "active",
+    "role": "Super-midsize business jet",
+    "seatRange": "8-12",
+    "engines": "2x Honeywell HTF7700L",
+    "airlines": [
+      "NetJets"
+    ],
+    "airForces": [],
+    "specs": {
+      "maxSpeedKts": 483,
+      "cruiseSpeedKts": 476,
+      "rangeNm": 3500,
+      "serviceCeilingFt": 45000,
+      "lengthM": 22.3,
+      "wingspanOrRotorM": 21,
+      "mtowKg": 17917,
+      "capacityOrCrew": 12,
+      "engines": "2x Honeywell HTF7700L",
+      "firstFlightYear": 2016
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/N336ML_%283_Nov_2023%29.jpg/500px-N336ML_%283_Nov_2023%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "dassault-falcon-8x",
+    "name": "Dassault Falcon 8X",
+    "manufacturer": "Dassault Aviation",
+    "icaoTypeCode": "FA8X",
+    "category": "private_jet",
+    "bodyType": "Business Jet",
+    "status": "active",
+    "role": "Trijet ultra-long-range business jet",
+    "seatRange": "12-16",
+    "engines": "3x Pratt & Whitney PW307D",
+    "airlines": [
+      "Executive Charter"
+    ],
+    "airForces": [
+      "French Air and Space Force"
+    ],
+    "specs": {
+      "maxSpeedKts": 512,
+      "cruiseSpeedKts": 488,
+      "rangeNm": 6450,
+      "serviceCeilingFt": 51000,
+      "lengthM": 24.46,
+      "wingspanOrRotorM": 26.29,
+      "mtowKg": 33113,
+      "capacityOrCrew": 16,
+      "engines": "3x PW307D",
+      "firstFlightYear": 2015
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/VQ-BGG%40PEK_%2820170314150921%29.jpg/500px-VQ-BGG%40PEK_%2820170314150921%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "pilatus-pc-21",
+    "name": "Pilatus PC-21",
+    "manufacturer": "Pilatus Aircraft",
+    "icaoTypeCode": "PC21",
+    "category": "training",
+    "bodyType": "Turboprop Trainer",
+    "status": "active",
+    "role": "Advanced military trainer",
+    "seatRange": "2",
+    "engines": "1x Pratt & Whitney PT6A-68B",
+    "airlines": [],
+    "airForces": [
+      "RAAF",
+      "French Air and Space Force",
+      "Swiss Air Force",
+      "Qatar Emiri Air Force"
+    ],
+    "specs": {
+      "maxSpeedKts": 370,
+      "cruiseSpeedKts": 325,
+      "rangeNm": 720,
+      "serviceCeilingFt": 38000,
+      "lengthM": 11.23,
+      "wingspanOrRotorM": 9.11,
+      "mtowKg": 4250,
+      "capacityOrCrew": 2,
+      "engines": "1x PT6A-68B",
+      "firstFlightYear": 2002
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Royal_Australian_Air_Force_%28A54-032%29_Pilatus_PC-21_taking_off_for_the_RAAF_Roulettes_display_at_the_2023_Australian_International_Airshow.jpg/500px-Royal_Australian_Air_Force_%28A54-032%29_Pilatus_PC-21_taking_off_for_the_RAAF_Roulettes_display_at_the_2023_Australian_International_Airshow.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "cessna-172-skyhawk",
+    "name": "Cessna 172 Skyhawk",
+    "manufacturer": "Textron Aviation",
+    "icaoTypeCode": "C172",
+    "category": "training",
+    "bodyType": "Piston Trainer",
+    "status": "active",
+    "role": "Primary flight trainer",
+    "seatRange": "4",
+    "engines": "1x Lycoming IO-360-L2A",
+    "airlines": [
+      "Flight Schools Worldwide"
+    ],
+    "airForces": [],
+    "specs": {
+      "maxSpeedKts": 124,
+      "cruiseSpeedKts": 122,
+      "rangeNm": 640,
+      "serviceCeilingFt": 14000,
+      "lengthM": 8.28,
+      "wingspanOrRotorM": 11,
+      "mtowKg": 1157,
+      "capacityOrCrew": 4,
+      "engines": "1x Lycoming IO-360",
+      "firstFlightYear": 1955
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Cessna_172S_Skyhawk_SP%2C_Private_JP6817606.jpg/500px-Cessna_172S_Skyhawk_SP%2C_Private_JP6817606.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "bae-systems-hawk",
+    "name": "BAE Systems Hawk",
+    "manufacturer": "BAE Systems",
+    "icaoTypeCode": "HAWK",
+    "category": "training",
+    "bodyType": "Jet Trainer",
+    "status": "active",
+    "role": "Advanced jet trainer / light attack",
+    "seatRange": "2",
+    "engines": "1x Rolls-Royce Adour",
+    "airlines": [],
+    "airForces": [
+      "RAF",
+      "IAF",
+      "RAAF"
+    ],
+    "specs": {
+      "maxSpeedKts": 555,
+      "cruiseSpeedKts": 470,
+      "rangeNm": 1360,
+      "serviceCeilingFt": 44500,
+      "lengthM": 12.43,
+      "wingspanOrRotorM": 9.94,
+      "mtowKg": 9100,
+      "capacityOrCrew": 2,
+      "engines": "1x RR Adour",
+      "firstFlightYear": 1974
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Hawk_-_RIAT_2011_%286122004254%29.jpg/500px-Hawk_-_RIAT_2011_%286122004254%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "beechcraft-t-6-texan-ii",
+    "name": "Beechcraft T-6 Texan II",
+    "manufacturer": "Textron Aviation Defense",
+    "icaoTypeCode": "TEX2",
+    "category": "training",
+    "bodyType": "Turboprop Trainer",
+    "status": "active",
+    "role": "Basic military pilot trainer",
+    "seatRange": "2",
+    "engines": "1x Pratt & Whitney PT6A-68",
+    "airlines": [],
+    "airForces": [
+      "USAF",
+      "US Navy",
+      "RAF"
+    ],
+    "specs": {
+      "maxSpeedKts": 316,
+      "cruiseSpeedKts": 270,
+      "rangeNm": 900,
+      "serviceCeilingFt": 31000,
+      "lengthM": 10.16,
+      "wingspanOrRotorM": 10.19,
+      "mtowKg": 3130,
+      "capacityOrCrew": 2,
+      "engines": "1x PT6A-68",
+      "firstFlightYear": 1998
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/T-6A_Texan_II.jpg/500px-T-6A_Texan_II.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "boeing-ah-64e-apache",
+    "name": "Boeing AH-64E Apache",
+    "manufacturer": "Boeing Defense",
+    "icaoTypeCode": "H64",
+    "category": "helicopter",
+    "bodyType": "Rotorcraft",
+    "status": "active",
+    "role": "Attack helicopter",
+    "seatRange": "2",
+    "engines": "2x GE T700-GE-701D",
+    "airlines": [],
+    "airForces": [
+      "US Army",
+      "IAF",
+      "British Army"
+    ],
+    "specs": {
+      "maxSpeedKts": 158,
+      "cruiseSpeedKts": 143,
+      "rangeNm": 257,
+      "serviceCeilingFt": 20000,
+      "lengthM": 17.73,
+      "wingspanOrRotorM": 14.63,
+      "mtowKg": 10433,
+      "capacityOrCrew": 2,
+      "engines": "2x GE T700-GE-701D",
+      "firstFlightYear": 1975
+    }
+  },
+  {
+    "slug": "sikorsky-uh-60-black-hawk",
+    "name": "Sikorsky UH-60 Black Hawk",
+    "manufacturer": "Sikorsky Aircraft",
+    "icaoTypeCode": "H60",
+    "category": "helicopter",
+    "bodyType": "Rotorcraft",
+    "status": "active",
+    "role": "Utility / tactical transport helicopter",
+    "seatRange": "11-14",
+    "engines": "2x GE T700-GE-701C",
+    "airlines": [],
+    "airForces": [
+      "US Army",
+      "USAF",
+      "RAAF"
+    ],
+    "specs": {
+      "maxSpeedKts": 159,
+      "cruiseSpeedKts": 152,
+      "rangeNm": 320,
+      "serviceCeilingFt": 19000,
+      "lengthM": 19.76,
+      "wingspanOrRotorM": 16.36,
+      "mtowKg": 9979,
+      "capacityOrCrew": 14,
+      "engines": "2x GE T700-GE-701C",
+      "firstFlightYear": 1974
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/National-Guard-UH-60-Black-Hawk-operations-at-Fort-McCoy.jpg/500px-National-Guard-UH-60-Black-Hawk-operations-at-Fort-McCoy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "boeing-ch-47-chinook",
+    "name": "Boeing CH-47 Chinook",
+    "manufacturer": "Boeing Vertol",
+    "icaoTypeCode": "H47",
+    "category": "helicopter",
+    "bodyType": "Rotorcraft",
+    "status": "active",
+    "role": "Heavy-lift tandem-rotor helicopter",
+    "seatRange": "33-55",
+    "engines": "2x Honeywell T55-GA-714A",
+    "airlines": [],
+    "airForces": [
+      "US Army",
+      "IAF",
+      "RAF",
+      "RAAF"
+    ],
+    "specs": {
+      "maxSpeedKts": 170,
+      "cruiseSpeedKts": 160,
+      "rangeNm": 400,
+      "serviceCeilingFt": 20000,
+      "lengthM": 30.1,
+      "wingspanOrRotorM": 18.29,
+      "mtowKg": 22680,
+      "capacityOrCrew": 55,
+      "engines": "2x Honeywell T55-GA-714A",
+      "firstFlightYear": 1961
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/CH-47_assigned_to_3rd_General_Support_Aviation_Battalion%2C_82nd_Combat_Aviation_Brigade.jpg/500px-CH-47_assigned_to_3rd_General_Support_Aviation_Battalion%2C_82nd_Combat_Aviation_Brigade.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+    "slug": "hal-lch-prachand",
+    "name": "HAL LCH Prachand",
+    "manufacturer": "Hindustan Aeronautics Limited",
+    "icaoTypeCode": "LCH",
+    "category": "helicopter",
+    "bodyType": "Rotorcraft",
+    "status": "active",
+    "role": "Light combat helicopter",
+    "seatRange": "2",
+    "engines": "2x HAL/Turbomeca Shakti",
+    "airlines": [],
+    "airForces": [
+      "IAF",
+      "Indian Army"
+    ],
+    "specs": {
+      "maxSpeedKts": 145,
+      "cruiseSpeedKts": 140,
+      "rangeNm": 297,
+      "serviceCeilingFt": 21300,
+      "lengthM": 15.8,
+      "wingspanOrRotorM": 13.2,
+      "mtowKg": 5800,
+      "capacityOrCrew": 2,
+      "engines": "2x HAL/Turbomeca Shakti",
+      "firstFlightYear": 2010
+    }
+  }
+]

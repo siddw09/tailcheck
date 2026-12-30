@@ -1,8 +1,8 @@
 import { connectToDatabase } from "@/lib/db/mongoose";
 import {
   AircraftModel,
-  type AircraftBodyType,
   type AircraftCategory,
+  type AircraftStatus,
   type IAircraftModel,
   type IAircraftSpecs,
 } from "@/lib/db/models/AircraftModel";
@@ -16,7 +16,9 @@ export type CatalogAircraftDto = Omit<
 export interface CatalogSearchParams {
   q?: string;
   category?: AircraftCategory;
-  bodyType?: AircraftBodyType;
+  categoryGroup?: "commercial";
+  status?: AircraftStatus;
+  bodyType?: string;
   airline?: string;
   airForce?: string;
   page?: number;
@@ -45,28 +47,42 @@ export interface CompareMetricRow {
   deltaPct: number | null;
 }
 
+export interface CompareAttributeRow {
+  label: string;
+  valueA: string;
+  valueB: string;
+}
+
 export interface CatalogCompareResponse {
   status: "ok";
   aircraftA: CatalogAircraftDto;
   aircraftB: CatalogAircraftDto;
   isCrossBodyType: boolean;
+  attributes: CompareAttributeRow[];
   metrics: CompareMetricRow[];
 }
 
-const PAGE_SIZE = 24;
+const PAGE_SIZE = 36;
 let dbUnavailableUntil = 0;
 
 function toDto(doc: IAircraftModel): CatalogAircraftDto {
   return {
     slug: doc.slug,
     name: doc.name,
+    ...(doc.family ? { family: doc.family } : {}),
     manufacturer: doc.manufacturer,
     icaoTypeCode: doc.icaoTypeCode,
     category: doc.category,
     bodyType: doc.bodyType,
-    airlines: [...doc.airlines],
-    airForces: [...doc.airForces],
-    specs: { ...doc.specs },
+    status: doc.status ?? "active",
+    ...(doc.role ? { role: doc.role } : {}),
+    ...(doc.generation ? { generation: doc.generation } : {}),
+    ...(doc.seatRange ? { seatRange: doc.seatRange } : {}),
+    ...(doc.engines ? { engines: doc.engines } : {}),
+    ...(doc.notes ? { notes: doc.notes } : {}),
+    airlines: [...(doc.airlines ?? [])],
+    airForces: [...(doc.airForces ?? [])],
+    specs: { ...(doc.specs ?? {}) },
     ...(doc.imageUrl ? { imageUrl: doc.imageUrl } : {}),
   };
 }
@@ -112,8 +128,25 @@ export function filterCatalogModels(
   }
 
   const filtered = models.filter((item) => {
+    if (params.status && item.status !== params.status) return false;
+
+    if (params.categoryGroup === "commercial") {
+      if (
+        item.category !== "commercial_narrow" &&
+        item.category !== "commercial_wide" &&
+        item.category !== "commercial_regional"
+      ) {
+        return false;
+      }
+    }
+
     if (params.category && item.category !== params.category) return false;
-    if (params.bodyType && item.bodyType !== params.bodyType) return false;
+    if (
+      params.bodyType &&
+      item.bodyType.toLowerCase() !== params.bodyType.toLowerCase()
+    ) {
+      return false;
+    }
 
     if (
       airlineFilter &&
@@ -130,7 +163,7 @@ export function filterCatalogModels(
     }
 
     if (q) {
-      const hay = `${item.name} ${item.manufacturer} ${item.icaoTypeCode} ${item.slug}`.toLowerCase();
+      const hay = `${item.name} ${item.family ?? ""} ${item.manufacturer} ${item.icaoTypeCode} ${item.slug} ${item.role ?? ""}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
 
@@ -179,34 +212,79 @@ export function buildComparisonPayload(
   aircraftA: CatalogAircraftDto,
   aircraftB: CatalogAircraftDto
 ): CatalogCompareResponse {
-  const metrics: CompareMetricRow[] = METRIC_DEFINITIONS.map((def) => {
-    const valueA = aircraftA.specs[def.key];
-    const valueB = aircraftB.specs[def.key];
-    const maxVal = Math.max(valueA, valueB, 1);
-    const pctA = Math.round((valueA / maxVal) * 1000) / 10;
-    const pctB = Math.round((valueB / maxVal) * 1000) / 10;
-    const deltaPct =
-      valueA > 0
-        ? Math.round(((valueB - valueA) / valueA) * 1000) / 10
-        : null;
+  const attributes: CompareAttributeRow[] = [
+    { label: "Body Type", valueA: aircraftA.bodyType, valueB: aircraftB.bodyType },
+    {
+      label: "Generation / Role",
+      valueA:
+        [aircraftA.generation, aircraftA.role].filter(Boolean).join(" · ") || "—",
+      valueB:
+        [aircraftB.generation, aircraftB.role].filter(Boolean).join(" · ") || "—",
+    },
+    {
+      label: "Engines",
+      valueA: aircraftA.engines ?? aircraftA.specs.engines ?? "—",
+      valueB: aircraftB.engines ?? aircraftB.specs.engines ?? "—",
+    },
+    {
+      label: "Seats / Capacity",
+      valueA:
+        aircraftA.seatRange ??
+        (aircraftA.specs.capacityOrCrew
+          ? String(aircraftA.specs.capacityOrCrew)
+          : "—"),
+      valueB:
+        aircraftB.seatRange ??
+        (aircraftB.specs.capacityOrCrew
+          ? String(aircraftB.specs.capacityOrCrew)
+          : "—"),
+    },
+    {
+      label: "Operators",
+      valueA:
+        [...aircraftA.airlines, ...aircraftA.airForces].slice(0, 4).join(", ") ||
+        "—",
+      valueB:
+        [...aircraftB.airlines, ...aircraftB.airForces].slice(0, 4).join(", ") ||
+        "—",
+    },
+    {
+      label: "Status",
+      valueA: aircraftA.status.replace(/_/g, " ").toUpperCase(),
+      valueB: aircraftB.status.replace(/_/g, " ").toUpperCase(),
+    },
+  ];
 
-    return {
+  const metrics: CompareMetricRow[] = [];
+  for (const def of METRIC_DEFINITIONS) {
+    const rawA = aircraftA.specs[def.key];
+    const rawB = aircraftB.specs[def.key];
+    if (typeof rawA !== "number" || typeof rawB !== "number") continue;
+
+    const maxVal = Math.max(rawA, rawB, 1);
+    const pctA = Math.round((rawA / maxVal) * 1000) / 10;
+    const pctB = Math.round((rawB / maxVal) * 1000) / 10;
+    const deltaPct =
+      rawA > 0 ? Math.round(((rawB - rawA) / rawA) * 1000) / 10 : null;
+
+    metrics.push({
       key: def.key,
       label: def.label,
       unit: def.unit,
-      valueA,
-      valueB,
+      valueA: rawA,
+      valueB: rawB,
       pctA,
       pctB,
       deltaPct,
-    };
-  });
+    });
+  }
 
   return {
     status: "ok",
     aircraftA,
     aircraftB,
-    isCrossBodyType: aircraftA.bodyType !== aircraftB.bodyType,
+    isCrossBodyType: aircraftA.category !== aircraftB.category,
+    attributes,
     metrics,
   };
 }
