@@ -8,6 +8,7 @@ export interface ILiveryOption {
   operatorCode: string;
   liveryName: string;
   primaryColor: string;
+  bellyColor?: string;
   accentColor: string;
   tailColor: string;
   engineColor: string;
@@ -37,6 +38,7 @@ const LiveryOptionSchema = new Schema<ILiveryOption>(
     operatorCode: { type: String, required: true, uppercase: true, trim: true },
     liveryName: { type: String, required: true, trim: true },
     primaryColor: { type: String, required: true, trim: true },
+    bellyColor: { type: String, trim: true },
     accentColor: { type: String, required: true, trim: true },
     tailColor: { type: String, required: true, trim: true },
     engineColor: { type: String, required: true, trim: true },

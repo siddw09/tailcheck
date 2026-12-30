@@ -173,14 +173,19 @@ function RealGlbAircraft({
       const matName = origMat?.name ?? "";
 
       if (meshCount <= 2) {
-        // Unified airframe mesh (e.g. A320neo / A350): apply livery palette with tail/accent band
+        // Unified airframe mesh (e.g. A320neo / A350 / A380): apply fuselage, belly, tail & accent band
         const mat = createLiveryMaterial(livery, wireframe, "primary");
+        mat.customProgramCacheKey = () =>
+          `tailcheck-livery-${size.y.toFixed(2)}-${size.z.toFixed(2)}-${center.y.toFixed(2)}`;
         mat.onBeforeCompile = (shader) => {
           shader.uniforms.uTailColor = {
             value: new THREE.Color(livery.tailColor),
           };
           shader.uniforms.uAccentColor = {
             value: new THREE.Color(livery.accentColor),
+          };
+          shader.uniforms.uBellyColor = {
+            value: new THREE.Color(livery.bellyColor ?? livery.primaryColor),
           };
           shader.uniforms.uEngineColor = {
             value: new THREE.Color(livery.engineColor),
@@ -201,11 +206,14 @@ function RealGlbAircraft({
               varying vec3 vLocalPos;
               uniform vec3 uTailColor;
               uniform vec3 uAccentColor;
+              uniform vec3 uBellyColor;
               uniform vec3 uEngineColor;`
             )
             .replace(
               "#include <color_fragment>",
               `#include <color_fragment>
+              float bellyFactor = smoothstep(${(center.y - size.y * 0.04).toFixed(3)}, ${(center.y - size.y * 0.14).toFixed(3)}, vLocalPos.y);
+              diffuseColor.rgb = mix(diffuseColor.rgb, uBellyColor, bellyFactor * 0.9);
               float tailFactor = smoothstep(${(size.z * 0.18).toFixed(3)}, ${(size.z * 0.34).toFixed(3)}, abs(vLocalPos.z)) * step(${(size.y * 0.08).toFixed(3)}, vLocalPos.y);
               diffuseColor.rgb = mix(diffuseColor.rgb, uTailColor, tailFactor);
               float band = smoothstep(0.03, 0.0, abs(vLocalPos.y - ${(center.y).toFixed(3)})) * 0.65;
@@ -240,6 +248,7 @@ interface Aircraft3DCanvasProps {
   preset: CameraPreset;
   wireframe?: boolean;
   studioBoost?: boolean;
+  preloadUrls?: string[];
 }
 
 export function Aircraft3DCanvas({
@@ -249,7 +258,13 @@ export function Aircraft3DCanvas({
   preset,
   wireframe = false,
   studioBoost = false,
+  preloadUrls = [],
 }: Aircraft3DCanvasProps) {
+  useEffect(() => {
+    for (const url of preloadUrls) {
+      if (url) useGLTF.preload(url);
+    }
+  }, [preloadUrls]);
   const [webglSupported] = useState(() => {
     if (typeof document === "undefined") return true;
     try {

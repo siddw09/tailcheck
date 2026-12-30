@@ -23,6 +23,7 @@ interface Aircraft3DLoaderProps {
   preset: CameraPreset;
   wireframe?: boolean;
   studioBoost?: boolean;
+  preloadUrls?: string[];
 }
 
 export function Aircraft3DLoader(props: Aircraft3DLoaderProps) {
