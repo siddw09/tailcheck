@@ -1,306 +1,239 @@
 # Tailcheck.io
 
-**Open-access, zero-authentication aviation lookup & live ADS-B tracking hub.**
+Open-access, zero-login aviation hub for avgeeks, planespotters, and ADS-B enthusiasts. Look up any tail registration or ICAO24 Mode-S hex, track live global air traffic on an interactive world radar, compare 195+ aircraft side by side, and inspect realistic 3D airline liveries right in the browser.
 
-[![Next.js 16.4.6](https://img.shields.io/badge/Next.js-16.4.6-000000?logo=nextdotjs)](https://nextjs.org/)
-[![TypeScript 5](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![MongoDB + Mongoose 9](https://img.shields.io/badge/MongoDB-Mongoose%209.12-47A248?logo=mongodb&logoColor=white)](https://mongoosejs.com/)
-[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Vitest 5.1](https://img.shields.io/badge/Vitest-5.1-6E9F18?logo=vitest&logoColor=white)](https://vitest.dev/)
-[![Playwright 1.65](https://img.shields.io/badge/Playwright-1.65-2EAD33?logo=playwright&logoColor=white)](https://playwright.dev/)
-
-> **Project Status:** Currently in **production phase (`v0.0.4`)** — the public production deployment link will be live soon.
-
-![Tailcheck.io Live Aircraft Dossier](public/images/screenshot-dark-live.jpg)
+**Live Demo:** Coming soon  
+**Repository:** [github.com/siddw09/tailcheck](https://github.com/siddw09/tailcheck)
 
 ---
 
-## Table of Contents
+## Key Features
 
-- [What is Tailcheck.io?](#what-is-tailcheckio)
-- [Features](#features)
-- [Try These Aircraft](#try-these-aircraft)
-- [Architecture & How It Works](#architecture--how-it-works)
-- [Codebase Guide](#codebase-guide)
-- [API Reference](#api-reference)
-- [Getting Started (Local Development)](#getting-started-local-development)
-- [Testing & Verification](#testing--verification)
-- [Deployment (Vercel & Docker)](#deployment-vercel--docker)
-- [Contributing](#contributing)
-- [Data Sources & Credits](#data-sources--credits)
-
----
-
-## What is Tailcheck.io?
-
-**Tailcheck.io** is an open-access web platform built for aviation enthusiasts (avgeeks), planespotters, ADS-B hobbyists, and researchers. Every feature is **100% public with zero login walls, cookies, or user accounts**.
-
-It combines:
-1. **Registration & ICAO24 Mode-S Hex Lookup** — Resolve any aircraft tail number or 6-character hex code into operator, country, manufacturer, model, ICAO type designator, and attributed spotter photography.
-2. **Military & Unlisted Airframe Fallback** — When civil registries return `404` for military jets, transports, or unlisted helicopters, Tailcheck falls back to a seeded ICAO24 hex-allocation block table to identify the country and military branch.
-3. **Live ADS-B Tracking & Expanded Airframe Dossier** — Plot airborne aircraft on an interactive MapLibre GL JS mini-map with live altitude, ground speed, heading, squawk, great-circle route progress, ETA, airframe age, airline tail logo, and recent flight history.
+- **Interactive 3D Earth Globe Hero & Live World Radar (`/`):**
+  - Lazy-loaded rotating 3D Earth globe (`three` / `@react-three/fiber`) with stylized continents, graticule grid, atmospheric rim glow, and 7 orbiting miniature aircraft along tilted great-circle arcs (adapts to Light & Dark mode without hijacking page scroll).
+  - Scroll down to `#live-radar` (or `/live`, which redirects to `/`) for a unified multi-aircraft world radar feed powered by server-side `adsb.lol` aggregation, interactive MapLibre GL JS markers, route arcs, and a zero-reroute slide-in aircraft dossier showing operator, tail logo, type, departure/destination airport names, ETA, altitude, speed, and heading.
+  - Instant **Tail Number & ICAO24 Mode-S Hex Lookup** (`/aircraft/[query]`) with MongoDB read-through caching, **Planespotters.net photography** with mandatory photographer attribution, and an **ICAO24 hex-allocation prefix fallback** when civil registries return `404` for military or unlisted airframes.
+- **Universal Aircraft Directory & Side-by-Side Comparison (`/catalog` & `/compare`):**
+  - **195 aircraft models** imported from curated CSV datasets in `data/` plus supplemental categories covering **Commercial (Narrow-Body, Wide-Body, Regional)**, **Cargo / Freighters**, **Fighter / Combat Jets**, **Developmental / Upcoming**, **Private Jets**, **Training Planes**, and **Helicopters**.
+  - **180/195 real aircraft thumbnails** resolved from Wikipedia/Wikimedia (`upload.wikimedia.org` / `thumb.wikimedia.org`) with clean category SVG silhouette fallbacks for the remaining 15 models.
+  - Side-by-side comparison matrix comparing CSV attributes (body type, generation/role, engines, seats, operators, status) alongside horizontal performance & dimension bars with percentage deltas.
+- **Interactive 3D Aircraft Livery Viewer (`/3d`):**
+  - Real glTF 2.0 `.glb` meshes loaded lazily via `next/dynamic(..., { ssr: false })` inside a studio `<Environment>` with ACES Filmic tone mapping and camera presets (`3/4 Hero`, `Side Profile`, `Top Ortho`, `Nose Head-on`), wireframe toggle, and studio lighting boost.
+  - Categorized aircraft selector (`Fighter Jets`, `Narrow-Body`, `Wide-Body`, `Private Jets`, `Cargo`, `Training Planes`, `Helicopters`) displaying `JetBrains Mono` ICAO type codes.
+  - **5 preloaded realistic liveries per aircraft (25 total)** across **Airbus A320neo**, **Airbus A350-900**, **Airbus A380-800**, **Boeing 777-300ER**, and **Dassault Rafale**, painted onto each airliner's real UV atlas via a procedural 2D Canvas livery painter (`liveryTexture.ts`) with glossy white fuselages, satin grey wings, cockpit masks, cabin windows, airline titles, tail artwork, and painted engine cowlings.
+  - Supports automatic drop-in overrides when you place custom assets at `public/textures/<modelSlug>-<liveryId>.png` or `public/models/<modelSlug>-<liveryId>.glb`.
+- **Responsive Light/Dark UI & Upcoming Roadmap:**
+  - Works across desktop, tablet (`768×1024`), and mobile (`390×844`) with a solid horizontal top navbar, `44×44px` mobile hamburger drawer & theme toggle, `100dvh` viewport locks, horizontally scrollable filter/livery strips, and a portaled `ComingSoonModal` for upcoming modules: **Airport Feed**, **Wikipedia**, and **Engines Feed**.
+- **Public & Server-Proxied:** Zero authentication, zero session cookies, and zero client-side upstream aviation API calls. All external requests run inside Next.js Route Handlers with Zod 4 validation, rate limiting, and security headers via `src/proxy.ts` and `next.config.ts`.
 
 ---
 
-## Features
+## Tech Stack
 
-### v0.0.1 — Registration & ICAO24 Hex Lookup (Shipped)
-- **Universal Search & Auto-Normalization:** Accepts both 6-character ICAO24 hex codes (e.g., `4010EE`, `0x4010EE`, `AE01CE`) and tail registrations (e.g., `G-EZBZ`, `VT-JRA`, `N12345`). Inputs are trimmed, uppercased, stripped of `0x`, and validated against strict allowlists (`[0-9A-F]{6}` for hex, `[A-Z0-9-]{2,12}` for registration).
-- **Civil Registry Identification:** Queries `hexdb.io` server-side to resolve registration ↔ hex, airline/operator, ICAO operator code, country of registry, manufacturer, model, and ICAO type code.
-- **Attributed Spotter Photography:** Fetches aircraft photos from `Planespotters.net` (hex lookup first, registration fallback) and renders every photo inside a 16:10 frame with mandatory `Photo © {photographer}` credit linking to the original Planespotters page. Falls back gracefully to a vector silhouette if no photo exists or the upstream times out.
-- **Military / Unlisted Airframe Fallback:** Uses a seeded MongoDB collection (`icao_allocation_prefixes`) covering major civil and military Mode-S blocks (USAF, RAF, German Air Force, RAAF, India, etc.) to display meaningful country and military-branch metadata even when civil databases return `404`.
-- **MongoDB Read-Through Cache:** Caches `found` lookups for **7 days**, `partial_hex_match` for **24 hours**, and `not_found` for **6 hours** via MongoDB TTL indexes—keeping cached responses fast and protecting free upstream API quotas.
-- **Recent Lookups History:** Persists the visitor's last 6 lookups locally in `localStorage` (`tailcheck_recent`) with quick-access chips and a one-click `Clear` button.
+Exact dependency versions from [package.json](package.json):
 
-### v0.0.2 — Live ADS-B Tracking & Airframe Dossier (Shipped — `v0.0.2`)
-- **Interactive Live Mini-Map:** Dynamically loaded (`ssr: false`) MapLibre GL JS map using OpenFreeMap vector styles that automatically adapt to **Light** and **Dark** mode. Displays the rotated aircraft heading marker, origin-to-destination dashed great-circle arc, and floating monospace telemetry chips (`ALT`, `GS`, `HDG`, `SQK`).
-- **Live Flight Progress & ETA:** Enriches active callsigns via `adsbdb.com` and our seeded `airports` collection to display departure/arrival ICAO & IATA codes, city names, elapsed progress percentage bar, current UTC time, and Haversine great-circle ETA.
-- **15-Second Visibility-Aware Polling:** Automatically refreshes live ADS-B telemetry every 15 seconds while `document.visibilityState === "visible"`, and pauses when the tab is hidden.
-- **Dedicated Live Radar Tracker (`/live`):** Unlocked in the sidebar for hex-focused live radar lookups.
-- **Airframe Age & Airline Tail Logo:** Computes airframe age (`Built {year} · {age} yrs`) from ADS-B manufacture year data and pairs ICAO operator codes (`EZY`, `AIC`, `BAW`, etc.) with airline tail logos.
-- **Recent Flights History:** Stores and displays up to 5 recent flight legs per hex code in MongoDB (`flight_history_caches`, 15-minute TTL).
-- **Grounded / Offline Fallback:** Cleanly switches to an `ON GROUND / NO ADS-B` badge when an aircraft is not transmitting while preserving static airframe details and cached flight history.
-
-### Shipped Modules (v0.0.3 – v0.0.4)
-- **v0.0.3 — Universal Aircraft Directory & Comparison Engine (`v0.0.3`):** Searchable encyclopedia of commercial airliners, fighter jets, military aircraft, and helicopters with Airline / Air Force filters and side-by-side spec comparison.
-- **v0.0.4 — Interactive 3D Aircraft Livery Viewer (`v0.0.4`):** Lazy-loaded Three.js / React Three Fiber 3D viewport with real `.glb` aircraft models and swappable airline/air-force liveries.
+| Layer | Package / Tool | Version |
+| --- | --- | --- |
+| Framework | Next.js (App Router, Turbopack, `output: 'standalone'`) | `16.4.6` |
+| UI Runtime | React / React DOM | `^19.0.0` |
+| Language | TypeScript | `^5.7.0` |
+| Styling | Tailwind CSS / `@tailwindcss/postcss` | `^4.0.0` |
+| Icons | `lucide-react` | `^1.79.0` |
+| Database & ODM | MongoDB + Mongoose | `9.12.3` |
+| Validation | Zod | `4.6.7` |
+| Interactive Maps | MapLibre GL JS | `^6.20.0` |
+| 3D Engine | Three.js / React Three Fiber / Drei | `^0.187.0` / `^9.8.2` / `^10.7.9` |
+| Seed Runner | `tsx` | `^4.19.0` |
+| Unit & Integration Tests | Vitest (`happy-dom`) | `5.1.0` |
+| E2E Tests | Playwright | `1.65.1` |
 
 ---
 
-## Try These Aircraft
+## Data Sources & Attribution
 
-Once the app is running, try these lookups from the home page (`/`), `/live`, or `/aircraft/{query}`:
-
-| Query | Type | Aircraft / Operator | What It Demonstrates |
-|---|---|---|---|
-| `G-EZBZ` or `4010EE` | Commercial Narrow-body | easyJet UK — Airbus A319-111 | Full civil metadata, Planespotters photo, and frequent European live ADS-B flights |
-| `VT-JRA` or `8015F7` | Commercial Wide-body | Air India — Airbus A350-900 | Registration ↔ hex resolution, India registry block, international long-haul tracking |
-| `40621D` | Commercial Wide-body | British Airways — Boeing 777 | Direct hex lookup & transatlantic live route telemetry |
-| `AE01CE` | Military | USAF / US Military — KC-135R | `partial_hex_match` military fallback card when civil registry returns 404 |
-
-> **Tip for seeing live airborne flights:** Major European, Middle Eastern, and Indian carriers such as **easyJet (`EZY`)**, **Ryanair (`RYR`)**, **British Airways (`BAW`)**, **Lufthansa (`DLH`)**, **Emirates (`UAE`)**, **Turkish Airlines (`THY`)**, and **Air India (`AIC`)** almost always have aircraft airborne around the clock. Look up any active registration or ICAO24 hex code from these fleets to see the live mini-map and ETA progress bar in action.
+- **[hexdb.io](https://hexdb.io/)** — ICAO24 hex ↔ tail registration lookup, operator, manufacturer, and aircraft type metadata (proxied server-side).
+- **[Planespotters.net](https://www.planespotters.net/)** — Aircraft spotter photography API. Every image displays mandatory **`Photo © {photographer}`** attribution linking to the original photo page.
+- **[adsb.lol](https://adsb.lol/)** — Live ADS-B aircraft position telemetry (`/v2/hex/{hex}`) and global multi-hub radar feeds (`/v2/point/{lat}/{lon}/{dist}`).
+- **[adsbdb.com](https://www.adsbdb.com/)** — Callsign origin/destination route enrichment.
+- **[OpenFreeMap](https://openfreemap.org/)** — Free vector basemap styles (`positron` light & `dark` themes) rendered with MapLibre GL JS.
+- **[OurAirports](https://ourairports.com/)** — Open airport coordinates, ICAO/IATA codes, and timezone seed data.
+- **Wikimedia / Wikipedia** — Aircraft catalog thumbnails hosted on `upload.wikimedia.org` / `thumb.wikimedia.org`.
+- **3D Aircraft Meshes (`public/models/`):**
+  - `a320neo.glb`, `a350.glb`, `a380.glb` — `amvlab/aircraft-models` (**CC BY 4.0**)
+  - `b777.glb` — `Flightradar24/fr24-3d-models` (`b773.glb`, converted to glTF 2.0 via `gltf-pipeline`, **GPL-2.0**)
+  - `rafale.glb` — `olive11000/rafale-3D` (`Rafale-v1.glb`, community open-source GLB)
 
 ---
 
-## Architecture & How It Works
-
-Tailcheck.io is built as a **Next.js 16.4.6 App Router** monolith acting as both the UI layer and a **Backend-for-Frontend (BFF) Caching Proxy**. Because community aviation APIs enforce rate limits and lack uniform CORS headers, **the browser never calls upstream APIs directly**—all external requests run server-side and cache in MongoDB.
-
-### Lookup Flow (`/aircraft/[query]` & `GET /api/v1/aircraft/lookup`)
+## Project Structure
 
 ```text
-Browser
-  │  1. Navigates to /aircraft/[query] (SSR) or calls GET /api/v1/aircraft/lookup?q=...
-  ▼
-Next.js 16 Server (Node.js Runtime)
-  ├── normalizeQuery()        → Validates & classifies as "hex" or "registration" (Zod 4)
-  ├── checkRateLimit()        → IP sliding-window limiter (30 req/min/IP on lookup)
-  └── lookupAircraft()
-        ├── 1. Check MongoDB `aircraft_caches`
-        │     └── HIT → Return cached document immediately (0 upstream calls)
-        └── 2. MISS → Call server-only upstream adapters (5s AbortSignal.timeout)
-              ├── hexdb.io (/reg-hex?reg=... & /api/v1/aircraft/{hex})
-              ├── api.planespotters.net (/pub/photos/hex/{hex} or /reg/{reg})
-              └── hex-allocation.ts (MongoDB `icao_allocation_prefixes` fallback)
-              → Upsert `aircraft_caches` with TTL → Return normalized response
+tailcheck/
+├── data/                        # Curated CSV datasets (airliners, fighters, developmental, top airlines)
+├── e2e/                         # Playwright E2E suites (desktop, mobile 390×844, tablet 768×1024)
+├── public/
+│   ├── images/                  # Static branding & aircraft image folder (public/images/aircraft/)
+│   ├── models/                  # glTF 2.0 aircraft meshes (a320neo, a350, a380, b777, rafale)
+│   ├── maplibre-gl-worker.mjs   # Self-hosted MapLibre Web Worker
+│   └── theme-init.js            # Pre-hydration Light/Dark theme initializer
+├── src/
+│   ├── proxy.ts                 # Next.js 16 proxy convention (no middleware.ts)
+│   ├── app/
+│   │   ├── page.tsx             # Landing page: 3D Earth globe hero + #live-radar
+│   │   ├── live/page.tsx        # Redirects to /
+│   │   ├── aircraft/[query]/    # Full airframe detail dossier & live tracking view
+│   │   ├── catalog/page.tsx     # Universal 195-model aircraft directory
+│   │   ├── compare/page.tsx     # Side-by-side aircraft comparison matrix
+│   │   ├── 3d/page.tsx          # Interactive 3D aircraft livery viewer
+│   │   └── api/v1/              # Server-side Route Handlers
+│   │       ├── health/          # GET /api/v1/health
+│   │       ├── aircraft/        # lookup, live-feed, [hex]/live
+│   │       ├── catalog/         # aircraft, compare
+│   │       └── liveries/        # list & [modelSlug]
+│   ├── components/
+│   │   ├── home/                # LandingHero, RotatingGlobeHero, RotatingGlobeLoader
+│   │   ├── radar/               # LiveRadarWorkspace, WorldRadarMap, WorldRadarMapLoader
+│   │   ├── aircraft/            # IdentityCard, PhotoCard, LiveMiniMap, LiveFlightCard, fallbacks
+│   │   ├── catalog/             # AircraftThumbnail, CompareWorkbench
+│   │   ├── viewer3d/            # Aircraft3DCanvas, Aircraft3DLoader, ModelSelectorDropdown, liveryTexture
+│   │   ├── layout/              # AppShell, TopNav, ThemeToggle, ComingSoonModal, Footer
+│   │   └── ui/                  # AppLogo
+│   └── lib/
+│       ├── aviation/            # Lookup/live/feed/catalog/livery services & upstream adapters
+│       ├── db/
+│       │   ├── models/          # Mongoose 9 schemas (AircraftCache, IcaoAllocationPrefix, Airport,
+│       │   │                    #   AirlineAsset, FlightHistoryCache, AircraftModel, LiveryAsset)
+│       │   ├── mongoose.ts      # globalThis cached connection singleton
+│       │   ├── seed-*.ts        # Idempotent MongoDB seed scripts
+│       │   └── *.json           # Generated aircraft catalog & resolved Wikipedia image map
+│       ├── env.ts               # Zod 4 environment validation
+│       ├── rate-limit.ts        # Per-IP API rate limiting
+│       └── recent-lookups.ts    # Client-side localStorage lookup history
+├── next.config.ts               # standalone output, security headers, allowedDevOrigins, image hosts
+├── .env.example                 # Environment variable template
+└── package.json
 ```
 
-### Live Tracking Flow (`GET /api/v1/aircraft/[hex]/live`)
-
-```text
-Browser (AircraftLiveDossier / /live)
-  │  Polls every 15s while tab is visible
-  ▼
-Next.js Route Handler (/api/v1/aircraft/[hex]/live)
-  ├── checkRateLimit()        → 60 req/min/IP sliding window
-  └── getLiveAircraftData()
-        ├── 1. adsb.lol (/v2/hex/{hex})        → Live lat, lon, alt, gs, track, squawk, callsign, year
-        ├── 2. adsbdb.com (/v0/callsign/{cs})  → Origin & destination ICAO/IATA codes
-        ├── 3. MongoDB `airports`              → Lat/lon/city/timezone lookup for route & Haversine ETA
-        ├── 4. MongoDB `airline_assets`        → Operator tail logo & display name
-        └── 5. MongoDB `flight_history_caches` → Read/upsert recent flight legs (15-min TTL)
-```
+*Note: Local workflow folders such as `docs/` and `scripts/` are gitignored and not committed to the public repository.*
 
 ---
 
-## Codebase Guide
+## API Routes
 
-```text
-src/
-├── proxy.ts                              # Next.js 16 request boundary (security headers)
-├── app/
-│   ├── layout.tsx                        # Root layout, Inter + JetBrains Mono fonts, theme init
-│   ├── page.tsx                          # Home page (zero-scroll split hero + search + recent lookups)
-│   ├── live/page.tsx                     # Dedicated Live Radar Tracker page (/live)
-│   ├── aircraft/[query]/page.tsx         # Server Component aircraft dossier page
-│   └── api/v1/
-│       ├── health/route.ts               # GET /api/v1/health (liveness + MongoDB ping)
-│       └── aircraft/
-│           ├── lookup/route.ts           # GET /api/v1/aircraft/lookup?q=...
-│           └── [hex]/live/route.ts       # GET /api/v1/aircraft/[hex]/live
-├── components/
-│   ├── layout/
-│   │   ├── AppShell.tsx                  # Fixed top navbar + left sidebar + content frame
-│   │   ├── SidebarNav.tsx                # Navigation links (v1/v2 active, v3/v4 locked badges)
-│   │   └── ThemeToggle.tsx               # Light/Dark mode toggle synced with localStorage
-│   └── aircraft/
-│       ├── SearchBar.tsx                 # Client-side validation, normalization, submit navigation
-│       ├── RecentLookups.tsx             # Client-side localStorage recent lookup chips
-│       ├── RecentRecorder.tsx            # Records successful lookups into localStorage
-│       ├── IdentityCard.tsx              # Registration, hex, operator, tail logo, airframe age, live pill
-│       ├── PhotoCard.tsx                 # 16:10 Planespotters photo + mandatory Photo © attribution
-│       ├── SpecStrip.tsx                 # 4-column technical metadata strip
-│       ├── MilitaryFallbackCard.tsx      # Fallback card for partial_hex_match military/unlisted hexes
-│       ├── NotFoundCard.tsx              # Empty-state card with format tips and quick examples
-│       ├── AircraftLiveDossier.tsx       # Client orchestrator for 15s visibility-aware live polling
-│       ├── LiveMiniMap.tsx               # MapLibre GL JS map (OpenFreeMap styles, route arc, marker)
-│       ├── LiveMiniMapLoader.tsx         # next/dynamic (ssr: false) wrapper for LiveMiniMap
-│       ├── LiveFlightCard.tsx            # Callsign, DEP→ARR progress bar, UTC time, ETA, telemetry grid
-│       └── RecentFlightsCard.tsx         # 5-row recent flight legs table
-└── lib/
-    ├── env.ts                            # Zod 4 environment variable validation
-    ├── rate-limit.ts                     # In-memory IP sliding-window rate limiter
-    ├── recent-lookups.ts                 # localStorage helper for recent searches
-    ├── utils.ts                          # Classname merge helper
-    ├── db/
-    │   ├── mongoose.ts                   # globalThis.__mongooseCache singleton (maxPoolSize: 10)
-    │   ├── seed-prefixes.ts              # Idempotent ICAO24 country & military hex block seeder
-    │   ├── seed-v2-data.ts               # Idempotent airports & airline assets seeder
-    │   └── models/
-    │       ├── AircraftCache.ts          # Cached lookup results + TTL index
-    │       ├── IcaoAllocationPrefix.ts   # Country & military hex allocation ranges
-    │       ├── Airport.ts                # Airport ICAO/IATA, coordinates, city, timezone
-    │       ├── AirlineAsset.ts           # ICAO operator code → airline name & tail logo
-    │       └── FlightHistoryCache.ts     # Recent flights cache per hex (15-min TTL)
-    └── aviation/
-        ├── normalize.ts                  # Pure query sanitizer & hex/registration classifier
-        ├── hex-allocation.ts             # MongoDB hex range resolver
-        ├── lookup-service.ts             # Cache-first v1 lookup orchestration
-        ├── live-service.ts               # v2 live ADS-B + route + Haversine ETA orchestration
-        └── adapters/
-            ├── hexdb.ts                  # hexdb.io adapter (Zod 4 validated)
-            ├── planespotters.ts          # api.planespotters.net adapter (User-Agent + Zod 4)
-            ├── adsblol.ts                # api.adsb.lol/v2/hex adapter
-            └── adsbdb.ts                 # api.adsbdb.com/v0/callsign adapter
-```
+| Method & Path | Description |
+| --- | --- |
+| `GET /api/v1/health` | Health check endpoint reporting app and MongoDB status |
+| `GET /api/v1/aircraft/lookup?q=<reg\|hex>` | Lookup by tail registration or 6-char ICAO24 hex with cache & prefix fallback |
+| `GET /api/v1/aircraft/live-feed` | Multi-hub global airborne ADS-B feed (server-cached) |
+| `GET /api/v1/aircraft/[hex]/live` | Live telemetry, route enrichment, airport coords, ETA & airframe details |
+| `GET /api/v1/catalog/aircraft` | Search/filter/paginate the 195-model aircraft directory |
+| `GET /api/v1/catalog/compare?a=<slug>&b=<slug>` | Side-by-side attributes, numeric metrics, and `%` deltas |
+| `GET /api/v1/liveries` | List all 3D aircraft models and their preloaded liveries |
+| `GET /api/v1/liveries/[modelSlug]` | Fetch livery options and custom asset overrides for a single 3D model |
 
 ---
 
-## API Reference
-
-All endpoints are public (no authentication required) and validate inputs/outputs with **Zod 4.6.7**.
-
-### `GET /api/v1/health`
-Checks application liveness and MongoDB connectivity.
-```json
-{ "ok": true, "db": "connected", "timestamp": "2026-11-28T15:00:00.000Z" }
-```
-
-### `GET /api/v1/aircraft/lookup?q={query}`
-Resolves an ICAO24 hex code or tail registration. Rate-limited to **30 req/min/IP**.
-- `200 OK` (`status: "found"` or `status: "partial_hex_match"`)
-- `400 Bad Request` (`status: "invalid_input"`)
-- `404 Not Found` (`status: "not_found"`)
-- `429 Too Many Requests` (`status: "rate_limited"`)
-
-### `GET /api/v1/aircraft/{hex}/live`
-Returns live ADS-B telemetry, route origin/destination, progress %, ETA, airframe age, airline tail logo, and recent flights for a valid 6-character ICAO24 hex code. Rate-limited to **60 req/min/IP**.
-- `200 OK` (`isLive: true` with `position` & `flight`, or `isLive: false` when on ground/offline)
-- `400 Bad Request` (invalid 6-character hex)
-- `429 Too Many Requests` (`status: "rate_limited"`)
-
----
-
-## Getting Started (Local Development)
-
-### Prerequisites
-- **Node.js** `22.12+`
-- **MongoDB** (MongoDB Atlas cluster or local Docker container, e.g., `docker run -d -p 27017:27017 mongo:7`)
+## Local Setup & Seeding
 
 ### 1. Clone & Install
+
 ```bash
-git clone https://github.com/avgksid/tailcheck.git
+git clone https://github.com/siddw09/tailcheck.git
 cd tailcheck
 npm install
 ```
 
 ### 2. Configure Environment Variables
-Create `.env.local` in the project root:
-```env
-NODE_ENV=development
-MONGODB_URI=mongodb://127.0.0.1:27017/tailcheck
-NEXT_PUBLIC_APP_URL=http://localhost:3000
-UPSTREAM_TIMEOUT_MS=5000
-```
 
-### 3. Seed Reference Data
-Run both idempotent seed scripts to populate ICAO24 country/military hex blocks, airports, and airline assets:
+Copy `.env.example` to `.env.local` and fill in your values (never commit `.env.local`):
+
 ```bash
-npm run db:seed
-npm run db:seed:v2
+cp .env.example .env.local
 ```
 
-### 4. Start the Dev Server
+| Variable | Example / Default | Purpose |
+| --- | --- | --- |
+| `NODE_ENV` | `development` | Runtime mode (`development` / `production`) |
+| `MONGODB_URI` | `mongodb://127.0.0.1:27017/tailcheck` | MongoDB local or Atlas connection string |
+| `NEXT_PUBLIC_APP_URL` | `http://localhost:3000` | Public base URL of the app |
+| `UPSTREAM_TIMEOUT_MS` | `5000` | Timeout in ms for server-side upstream aviation API requests |
+| `PORT` | `3000` | HTTP server port |
+
+### 3. Seed MongoDB
+
+All seed scripts are idempotent (safe to re-run). When loading variables from `.env.local` via `tsx`, pass `--env-file=.env.local`:
+
+```bash
+# Using npm scripts (when MONGODB_URI is already exported in your shell)
+npm run db:seed       # ICAO24 country & military hex-allocation prefixes
+npm run db:seed:v2    # Airports (OurAirports) & airline assets
+npm run db:seed:v3    # 195-model aircraft catalog + resolved image URLs
+npm run db:seed:v4    # 5 3D aircraft models × 5 realistic liveries (25 total)
+
+# Or directly with .env.local loaded
+npx tsx --env-file=.env.local src/lib/db/seed-prefixes.ts
+npx tsx --env-file=.env.local src/lib/db/seed-v2-data.ts
+npx tsx --env-file=.env.local src/lib/db/seed-aircraft-catalog.ts
+npx tsx --env-file=.env.local src/lib/db/seed-liveries.ts
+```
+
+### 4. Run Locally
+
 ```bash
 npm run dev
 ```
-Open [http://localhost:3000](http://localhost:3000) in your browser and verify health at [http://localhost:3000/api/v1/health](http://localhost:3000/api/v1/health).
 
----
+Open `http://localhost:3000`. To test on a phone over your local Wi-Fi or hotspot:
 
-## Testing & Verification
+```bash
+npm run dev -- -H 0.0.0.0
+```
 
-Run the full verification suite:
+`next.config.ts` already allows `10.187.0.28`, `10.*.*.*`, and `192.168.*.*` in `allowedDevOrigins`.
+
+### 5. Scripts & Verification
 
 ```bash
 npm run typecheck    # TypeScript check (tsc --noEmit)
-npm run lint         # ESLint check
-npm run test         # Vitest unit & integration tests (56 tests)
-npm run build        # Production standalone build
-npm run test:e2e     # Playwright end-to-end suite (9 tests)
+npm run lint         # ESLint check (eslint .)
+npm run test         # Vitest unit & integration tests
+npm run test:watch   # Vitest watch mode
+npm run build        # Production build (Next.js standalone)
+npm run start        # Start built server
+npm run test:e2e     # Playwright end-to-end tests (desktop, mobile & tablet)
 ```
 
 ---
 
-## Deployment (Vercel & Docker)
+## Deployment
 
-Tailcheck.io is configured with `output: "standalone"` in `next.config.ts` so it deploys seamlessly to **Vercel** today and can be moved to a **Node 22 Docker/VPS** setup anytime without code changes.
+### Vercel + MongoDB Atlas
 
-### Vercel Environment Variables
-| Variable | Scope | Example / Notes |
-|---|---|---|
-| `MONGODB_URI` | Server-only | `mongodb+srv://...` (Atlas connection string) |
-| `NEXT_PUBLIC_APP_URL` | Public | `https://tailcheck.io` |
-| `UPSTREAM_TIMEOUT_MS` | Server-only | `5000` |
-
-### Post-Deploy Checklist
-1. Run `npm run db:seed` and `npm run db:seed:v2` against your production MongoDB Atlas database.
-2. Verify `GET /api/v1/health` returns `{ "ok": true, "db": "connected" }`.
-3. Test `/aircraft/G-EZBZ`, `/aircraft/4010EE`, `/aircraft/AE01CE`, and `/live` in production.
+1. Create a MongoDB Atlas cluster and copy its connection string into `MONGODB_URI`.
+2. Run the four seed commands above against your Atlas `MONGODB_URI` so prefixes, airports, aircraft catalog models, and 3D liveries are populated.
+3. Import the repository into [Vercel](https://vercel.com/) and configure the environment variables:
+   - `MONGODB_URI`
+   - `NEXT_PUBLIC_APP_URL` (your deployed Vercel URL)
+   - `UPSTREAM_TIMEOUT_MS` (`5000`)
+4. Deploy with the default Next.js build (`npm run build`).
+5. After deploy, verify `GET /api/v1/health`, sample lookups (e.g., `G-EZBZ`, `VT-JRA`, `4010EE`, `AE01CE`), `/catalog`, `/compare`, and `/3d`.
 
 ---
 
-## Contributing
+## Contributing & Contact
 
-Contributions are very welcome! Tailcheck.io is currently in its **production phase**, and we'd love help expanding airport/airline coverage, improving UI polish, adding tests, or preparing upcoming v3/v4 features.
+Contributions are warmly welcomed—especially new aircraft data rows in `data/`, verified local aircraft photos (`public/images/aircraft/<slug>.jpg`), realistic 3D livery textures (`public/textures/<modelSlug>-<liveryId>.png`), or open-licensed `.glb` models (`public/models/`).
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feat/your-feature`)
-3. Make your changes and verify all checks pass:
-   ```bash
-   npm run typecheck && npm run lint && npm run test && npm run build
-   ```
-4. Open a Pull Request describing what you changed and why.
+1. **Fork** the repository on GitHub.
+2. Create a **feature branch**: `git checkout -b add-new-aircraft-data`
+3. Make your changes and run `npm run typecheck && npm run lint && npm run test`.
+4. **Open a Pull Request** describing what you added or fixed (include source attribution & license info for any images or 3D meshes).
 
-> Please respect the project's core rules: keep all upstream aviation API calls server-side, never introduce login walls or auth cookies, and always preserve `Photo © {photographer}` attribution on Planespotters images.
+- **Author:** Siddhesh Waghmare — [@siddw09](https://github.com/siddw09)
+- **Issues & PRs:** [github.com/siddw09/tailcheck/issues](https://github.com/siddw09/tailcheck/issues)
 
 ---
 
-## Data Sources & Credits
+## License
 
-- **[hexdb.io](https://hexdb.io/)** — Aircraft Mode-S hex ↔ registration, type, and operator metadata
-- **[Planespotters.net](https://www.planespotters.net/)** — Community aircraft photography & photographer attribution
-- **[adsb.lol](https://www.adsb.lol/)** — Free community live ADS-B telemetry feed
-- **[adsbdb.com](https://www.adsbdb.com/)** — Callsign origin/destination route enrichment
-- **[OpenFreeMap](https://openfreemap.org/)** — Free vector basemap styles for MapLibre GL JS
-- **[OurAirports](https://ourairports.com/)** — Open airport coordinate and ICAO/IATA reference data
+No `LICENSE` file is currently committed in this repository. Until a formal license file (e.g., MIT) is added, please check with the repository owner before redistributing code. Third-party 3D meshes and external aviation APIs remain under their respective licenses listed in [Data Sources & Attribution](#data-sources--attribution).
