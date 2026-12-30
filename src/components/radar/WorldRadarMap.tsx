@@ -25,11 +25,84 @@ function getBasemapStyleUrl(isDark: boolean): string {
     : "https://tiles.openfreemap.org/styles/positron";
 }
 
-function buildPlaneSvg(isSelected: boolean, isDark: boolean): string {
-  const fill = isSelected ? "#10B981" : isDark ? "#60A5FA" : "#1D4ED8";
-  const stroke = isSelected ? "#FFFFFF" : isDark ? "#0F172A" : "#FFFFFF";
-  const size = isSelected ? 26 : 18;
-  return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="${fill}" stroke="${stroke}" stroke-width="1.4"><path d="M12 2l2.6 7.5L21 12l-6.4 2L13 21l-1-1.5L11 21l-1.6-7L3 12l6.4-2.5z"/></svg>`;
+const HELICOPTER_TYPES = new Set([
+  "H60", "UH60", "H64", "AH64", "H47", "CH47", "EC35", "EC45", "EC55",
+  "EC75", "AS50", "AS55", "AS65", "B06", "B407", "B412", "B429", "R22",
+  "R44", "R66", "S76", "S92", "A139", "AW39", "A109", "A169", "MI8", "MI17",
+]);
+
+const LIGHT_GA_TYPES = new Set([
+  "C150", "C152", "C172", "C182", "C206", "C208", "C210", "PA18", "PA28",
+  "PA32", "PA34", "PA44", "PA46", "SR20", "SR22", "DA20", "DA40", "DA42",
+  "DA62", "BE36", "BE58", "M20P", "PC12", "TBM7", "TBM8", "TBM9", "RV7", "RV10",
+]);
+
+function buildPlaneSvg(
+  isSelected: boolean,
+  typeCode?: string | null
+): string {
+  const code = (typeCode ?? "").toUpperCase();
+  const fill = isSelected ? "#F97316" : "#FACC15";
+  const stroke = isSelected ? "#FFFFFF" : "#111827";
+  const strokeW = isSelected ? "1.6" : "1.5";
+  const shadow = isSelected
+    ? "drop-shadow(0 0 6px rgba(249,115,22,0.75)) drop-shadow(0 1px 2px rgba(0,0,0,0.55))"
+    : "drop-shadow(0 1px 2px rgba(0,0,0,0.45))";
+
+  if (HELICOPTER_TYPES.has(code)) {
+    const size = isSelected ? 24 : 20;
+    return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" style="filter:${shadow}" aria-hidden="true">
+      <line x1="3" y1="10" x2="21" y2="10" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/>
+      <line x1="12" y1="2" x2="12" y2="18" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/>
+      <path d="M12 4.5c1.8 0 3 1.7 3 4.2 0 2.1-.9 3.6-2 4.3V19l2 1.2v1.2l-3-.8-3 .8v-1.2L11 19v-6c-1.1-.7-2-2.2-2-4.3 0-2.5 1.2-4.2 3-4.2z" fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}" stroke-linejoin="round"/>
+    </svg>`;
+  }
+
+  if (LIGHT_GA_TYPES.has(code)) {
+    const size = isSelected ? 22 : 18;
+    return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" style="filter:${shadow}" aria-hidden="true">
+      <path d="M12 2.2c.7 0 1.2 1.2 1.3 3.4l.1 3.4 8.2 1.1v1.8l-8.2.5-.2 5.4 3.1 1.6v1.3l-4.3-1-4.3 1v-1.3l3.1-1.6-.2-5.4-8.2-.5v-1.8l8.2-1.1.1-3.4c.1-2.2.6-3.4 1.3-3.4z" fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}" stroke-linejoin="round"/>
+    </svg>`;
+  }
+
+  // Minimalist FlightRadar24-style top-down jet silhouette (nose straight up = 0° North)
+  const size = isSelected ? 26 : 22;
+  return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" style="filter:${shadow}" aria-hidden="true">
+    <path d="M12 1.5c.8 0 1.4 1.4 1.5 3.8l.1 3.7 8.4 4.8v1.9l-8.3-2.5-.2 5.1 2.8 2v1.4L12 20.5l-4.3 1.2v-1.4l2.8-2-.2-5.1-8.3 2.5v-1.9L10.4 9l.1-3.7c.1-2.4.7-3.8 1.5-3.8z" fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}" stroke-linejoin="round"/>
+  </svg>`;
+}
+
+function applyMarkerAppearance(
+  el: HTMLElement,
+  isSelected: boolean,
+  heading: number,
+  typeCode?: string | null
+) {
+  el.style.zIndex = isSelected ? "30" : "5";
+  el.style.borderRadius = "9999px";
+  el.style.width = isSelected ? "34px" : "24px";
+  el.style.height = isSelected ? "34px" : "24px";
+  el.style.boxShadow = isSelected
+    ? "0 0 0 2px #111827, 0 0 0 6px rgba(249, 115, 22, 0.28)"
+    : "none";
+  el.style.background = isSelected ? "rgba(249, 115, 22, 0.14)" : "transparent";
+
+  let icon = el.querySelector<HTMLSpanElement>("[data-plane-icon]");
+  if (!icon) {
+    icon = document.createElement("span");
+    icon.setAttribute("data-plane-icon", "true");
+    icon.style.display = "inline-flex";
+    icon.style.alignItems = "center";
+    icon.style.justifyContent = "center";
+    icon.style.transition = "transform 180ms ease-out";
+    el.appendChild(icon);
+  }
+  icon.style.transform = `rotate(${heading}deg)`;
+  const nextSvg = buildPlaneSvg(isSelected, typeCode);
+  if (icon.dataset.svgKey !== `${isSelected}:${typeCode ?? ""}`) {
+    icon.innerHTML = nextSvg;
+    icon.dataset.svgKey = `${isSelected}:${typeCode ?? ""}`;
+  }
 }
 
 export function WorldRadarMap({
@@ -103,7 +176,6 @@ export function WorldRadarMap({
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
-    const isDark = document.documentElement.classList.contains("dark");
     const activeSet = new Set<string>();
 
     const allItems: LiveFeedAircraft[] = [...aircraft];
@@ -136,10 +208,7 @@ export function WorldRadarMap({
       const existing = markersRef.current.get(ac.icaoHex);
       if (existing) {
         existing.setLngLat([lon, lat]);
-        const el = existing.getElement();
-        el.style.zIndex = isSelected ? "20" : "5";
-        el.style.transform = `rotate(${heading}deg)`;
-        el.innerHTML = buildPlaneSvg(isSelected, isDark);
+        applyMarkerAppearance(existing.getElement(), isSelected, heading, ac.type);
         continue;
       }
 
@@ -150,16 +219,13 @@ export function WorldRadarMap({
         `Select aircraft ${ac.callsign ?? ac.registration ?? ac.icaoHex}`
       );
       el.setAttribute("data-testid", `map-marker-${ac.icaoHex}`);
-      el.style.background = "transparent";
       el.style.border = "none";
       el.style.padding = "0";
       el.style.cursor = "pointer";
       el.style.display = "flex";
       el.style.alignItems = "center";
       el.style.justifyContent = "center";
-      el.style.zIndex = isSelected ? "20" : "5";
-      el.style.transform = `rotate(${heading}deg)`;
-      el.innerHTML = buildPlaneSvg(isSelected, isDark);
+      applyMarkerAppearance(el, isSelected, heading, ac.type);
       el.addEventListener("click", (ev) => {
         ev.stopPropagation();
         onSelectRef.current(ac);

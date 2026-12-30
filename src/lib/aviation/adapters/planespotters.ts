@@ -5,7 +5,7 @@ import type { IAircraftPhoto } from "@/lib/db/models/AircraftCache";
 const UPSTREAM_TIMEOUT_MS = env.UPSTREAM_TIMEOUT_MS;
 const HEX_PATTERN = /^[0-9A-F]{6}$/;
 const SAFE_QUERY_PATTERN = /^[A-Z0-9-]{2,12}$/;
-const PLANESPOTTERS_USER_AGENT = "Tailcheck.io/1.0 (+https://tailcheck.io)";
+const PLANESPOTTERS_USER_AGENT = "Tailcheck.io/0.1 (+https://github.com/siddw09)";
 
 const httpsUrlSchema = z
   .string()

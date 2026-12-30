@@ -293,7 +293,10 @@ export async function lookupAircraft(
 
   // Civil lookup returned nothing: try military/country hex block fallback for hex queries
   if (normalized.queryType === "hex") {
-    const allocation = await resolveHexAllocation(normalized.query);
+    const [allocation, photo] = await Promise.all([
+      resolveHexAllocation(normalized.query),
+      fetchPlanespottersPhoto(normalized.query, null),
+    ]);
     if (allocation) {
       const record = {
         lookupKey: normalized.lookupKey,
@@ -303,6 +306,7 @@ export async function lookupAircraft(
         country: allocation.country,
         countryCode: allocation.countryCode,
         isMilitary: allocation.isMilitary,
+        photo: photo ?? undefined,
         source: "icao_prefix_fallback" as const,
         expiresAt: new Date(Date.now() + PARTIAL_HEX_TTL_MS),
       };

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import {
   Search,
@@ -16,6 +16,7 @@ import {
   ChevronUp,
 } from "lucide-react";
 import { WorldRadarMapLoader } from "./WorldRadarMapLoader";
+import type { AircraftPhotoResponse } from "@/lib/aviation/photo-service";
 import type {
   LiveFeedAircraft,
   LiveFeedResponse,
@@ -57,7 +58,13 @@ export function LiveRadarWorkspace() {
   const [liveResult, setLiveResult] = useState<LiveAircraftResponse | null>(
     null
   );
+  const [photoResult, setPhotoResult] = useState<AircraftPhotoResponse | null>(
+    null
+  );
+  const [photoLoading, setPhotoLoading] = useState(false);
+  const [failedPhotoUrl, setFailedPhotoUrl] = useState<string | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
+  const requestIdRef = useRef(0);
 
   const loadFeed = useCallback(async () => {
     setFeedLoading(true);
@@ -84,51 +91,159 @@ export function LiveRadarWorkspace() {
     return () => clearTimeout(t);
   }, [loadFeed]);
 
-  const loadAircraftDetails = useCallback(async (query: string) => {
-    setDetailLoading(true);
-    setLookupResult(null);
-    setLiveResult(null);
+  const fetchPhotoTiered = useCallback(
+    async (params: {
+      hex?: string | null;
+      reg?: string | null;
+      type?: string | null;
+    }): Promise<AircraftPhotoResponse | null> => {
+      const sp = new URLSearchParams();
+      if (params.hex) sp.set("hex", params.hex);
+      if (params.reg) sp.set("reg", params.reg);
+      if (params.type) sp.set("type", params.type);
+      if (!sp.toString()) return null;
 
-    try {
-      const lookupRes = await fetch(
-        `/api/v1/aircraft/lookup?q=${encodeURIComponent(query)}`,
-        { cache: "no-store" }
-      );
-      const lookupJson = (await lookupRes.json()) as LookupResponse;
-      setLookupResult(lookupJson);
+      try {
+        const res = await fetch(`/api/v1/aircraft/photo?${sp.toString()}`, {
+          cache: "no-store",
+        });
+        if (!res.ok) return null;
+        return (await res.json()) as AircraftPhotoResponse;
+      } catch {
+        return null;
+      }
+    },
+    []
+  );
 
-      const hexToPoll =
-        lookupJson.status !== "not_found" && lookupJson.aircraft.icaoHex
-          ? lookupJson.aircraft.icaoHex
-          : /^[0-9A-F]{6}$/.test(query)
-            ? query
-            : null;
+  const loadAircraftDetails = useCallback(
+    async (
+      query: string,
+      hint?: { hex?: string | null; reg?: string | null; type?: string | null }
+    ) => {
+      const reqId = ++requestIdRef.current;
+      setDetailLoading(true);
+      setPhotoLoading(true);
+      setLookupResult(null);
+      setLiveResult(null);
+      setPhotoResult(null);
+      setFailedPhotoUrl(null);
 
-      if (hexToPoll) {
-        const liveRes = await fetch(
-          `/api/v1/aircraft/${encodeURIComponent(hexToPoll)}/live`,
-          { cache: "no-store" }
-        );
-        if (liveRes.ok) {
-          const liveJson = (await liveRes.json()) as LiveAircraftResponse;
-          if (liveJson.status === "ok") {
-            setLiveResult(liveJson);
+      // Fire server-side 3-tier photo lookup immediately in parallel with telemetry
+      const initialHex = hint?.hex ?? (/^[0-9A-F]{6}$/.test(query) ? query : null);
+      const initialReg = hint?.reg ?? (!/^[0-9A-F]{6}$/.test(query) ? query : null);
+      const initialType = hint?.type ?? null;
+      const initialPhotoPromise = fetchPhotoTiered({
+        hex: initialHex,
+        reg: initialReg,
+        type: initialType,
+      }).then((res) => {
+        if (requestIdRef.current === reqId && res) {
+          setPhotoResult(res);
+          if (res.photo || res.modelFallback) {
+            setPhotoLoading(false);
           }
         }
+        return res;
+      });
+
+      try {
+        const lookupRes = await fetch(
+          `/api/v1/aircraft/lookup?q=${encodeURIComponent(query)}`,
+          { cache: "no-store" }
+        );
+        const lookupJson = (await lookupRes.json()) as LookupResponse;
+        if (requestIdRef.current !== reqId) return;
+        setLookupResult(lookupJson);
+
+        const matched =
+          lookupJson.status !== "not_found" ? lookupJson.aircraft : null;
+
+        const hexToPoll =
+          matched?.icaoHex ??
+          initialHex ??
+          null;
+
+        const livePromise = hexToPoll
+          ? fetch(`/api/v1/aircraft/${encodeURIComponent(hexToPoll)}/live`, {
+              cache: "no-store",
+            })
+              .then(async (liveRes) => {
+                if (!liveRes.ok) return null;
+                const liveJson = (await liveRes.json()) as LiveAircraftResponse;
+                if (requestIdRef.current === reqId && liveJson.status === "ok") {
+                  setLiveResult(liveJson);
+                  return liveJson;
+                }
+                return null;
+              })
+              .catch(() => null)
+          : Promise.resolve(null);
+
+        const [firstPhoto, liveJson] = await Promise.all([
+          initialPhotoPromise,
+          livePromise,
+        ]);
+        if (requestIdRef.current !== reqId) return;
+
+        // If lookup or live returned richer identifiers and we don't have a Planespotters photo yet, retry once
+        const enrichedHex = liveJson?.icaoHex ?? matched?.icaoHex ?? initialHex;
+        const enrichedReg =
+          matched?.registration ?? initialReg;
+        const enrichedType =
+          matched?.icaoTypeCode ?? initialType;
+
+        const hasNewHints =
+          (enrichedHex && enrichedHex !== initialHex) ||
+          (enrichedReg && enrichedReg !== initialReg) ||
+          (enrichedType && enrichedType !== initialType);
+
+        if ((!firstPhoto || !firstPhoto.photo) && hasNewHints) {
+          const retryPhoto = await fetchPhotoTiered({
+            hex: enrichedHex,
+            reg: enrichedReg,
+            type: enrichedType,
+          });
+          if (requestIdRef.current !== reqId) return;
+          if (
+            retryPhoto &&
+            (retryPhoto.photo || (!firstPhoto?.modelFallback && retryPhoto.modelFallback))
+          ) {
+            setPhotoResult(retryPhoto);
+          }
+        } else if (!firstPhoto && matched?.photo) {
+          setPhotoResult({
+            status: "ok",
+            source: "planespotters",
+            cached: true,
+            photo: matched.photo,
+            modelFallback: null,
+          });
+        }
+      } catch {
+        if (requestIdRef.current === reqId) {
+          setSearchError("Unable to reach aircraft lookup service.");
+        }
+      } finally {
+        if (requestIdRef.current === reqId) {
+          setDetailLoading(false);
+          setPhotoLoading(false);
+        }
       }
-    } catch {
-      setSearchError("Unable to reach aircraft lookup service.");
-    } finally {
-      setDetailLoading(false);
-    }
-  }, []);
+    },
+    [fetchPhotoTiered]
+  );
 
   const handleSelectFeedAircraft = useCallback(
     (item: LiveFeedAircraft) => {
       setSearchError(null);
       setSearchInput(item.registration ?? item.icaoHex);
       setSelectedSummary(item);
-      void loadAircraftDetails(item.icaoHex);
+      void loadAircraftDetails(item.icaoHex, {
+        hex: item.icaoHex,
+        reg: item.registration,
+        type: item.type,
+      });
     },
     [loadAircraftDetails]
   );
@@ -150,26 +265,33 @@ export function LiveRadarWorkspace() {
         a.registration === cleaned ||
         a.callsign === cleaned
     );
-    setSelectedSummary(
-      matchInFeed ?? {
-        icaoHex: /^[0-9A-F]{6}$/.test(cleaned) ? cleaned : "",
-        callsign: null,
-        registration: /^[0-9A-F]{6}$/.test(cleaned) ? null : cleaned,
-        type: null,
-        lat: 0,
-        lon: 0,
-        altFt: 0,
-        speedKts: 0,
-        heading: 0,
-      }
-    );
-    void loadAircraftDetails(cleaned);
+    const summary: LiveFeedAircraft = matchInFeed ?? {
+      icaoHex: /^[0-9A-F]{6}$/.test(cleaned) ? cleaned : "",
+      callsign: null,
+      registration: /^[0-9A-F]{6}$/.test(cleaned) ? null : cleaned,
+      type: null,
+      lat: 0,
+      lon: 0,
+      altFt: 0,
+      speedKts: 0,
+      heading: 0,
+    };
+    setSelectedSummary(summary);
+    void loadAircraftDetails(cleaned, {
+      hex: summary.icaoHex || null,
+      reg: summary.registration,
+      type: summary.type,
+    });
   };
 
   const handleClosePanel = () => {
+    requestIdRef.current += 1;
     setSelectedSummary(null);
     setLookupResult(null);
     setLiveResult(null);
+    setPhotoResult(null);
+    setPhotoLoading(false);
+    setFailedPhotoUrl(null);
     setSearchError(null);
   };
 
@@ -366,50 +488,110 @@ export function LiveRadarWorkspace() {
             </div>
 
             <div className="flex-1 overflow-y-auto p-4 space-y-4">
-              {detailLoading && !matchedAircraft && !liveResult ? (
-                <p className="py-8 text-center font-mono text-xs text-on-surface-variant">
-                  Loading aircraft dossier...
-                </p>
-              ) : (
-                <>
-                  {/* Photo Card (if available) */}
-                  {matchedAircraft?.photo ? (
+              {/* 3-Tier Aircraft Photo (Planespotters Hex -> Reg -> Catalog Model Fallback -> Skeleton/Silhouette) */}
+              {(() => {
+                const spotterPhoto =
+                  photoResult?.photo ?? matchedAircraft?.photo ?? null;
+                const modelPhoto = photoResult?.modelFallback ?? null;
+                const spotterValid =
+                  spotterPhoto && spotterPhoto.largeUrl !== failedPhotoUrl;
+                const modelValid =
+                  modelPhoto && modelPhoto.imageUrl !== failedPhotoUrl;
+
+                if (spotterValid) {
+                  return (
                     <div className="rounded-lg border border-surface-variant overflow-hidden bg-surface-container-low">
-                      <div className="relative aspect-[16/10] w-full">
-                        <Image
-                          src={matchedAircraft.photo.largeUrl}
+                      <div className="relative aspect-[16/10] w-full bg-surface-container">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={spotterPhoto.largeUrl}
                           alt={
-                            matchedAircraft.registration ??
-                            matchedAircraft.icaoHex ??
-                            "Aircraft"
+                            matchedAircraft?.registration ??
+                            selectedSummary.registration ??
+                            activeHex ??
+                            "Aircraft photo"
                           }
-                          fill
-                          sizes="400px"
-                          className="object-cover"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onError={() =>
+                            setFailedPhotoUrl(spotterPhoto.largeUrl)
+                          }
+                          className="w-full h-full object-cover"
                         />
                       </div>
                       <div className="px-3 py-1.5 bg-surface-container-lowest border-t border-surface-variant flex items-center justify-between text-[11px] text-on-surface-variant">
                         <a
-                          href={matchedAircraft.photo.link}
+                          href={spotterPhoto.link}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 hover:text-primary"
                         >
-                          <span>
-                            Photo © {matchedAircraft.photo.photographer}
-                          </span>
+                          <span>Photo © {spotterPhoto.photographer}</span>
                           <ExternalLink className="w-3 h-3" />
                         </a>
                       </div>
                     </div>
-                  ) : (
-                    <div className="rounded-lg border border-surface-variant bg-surface-container-low p-4 flex items-center gap-3 text-on-surface-variant">
-                      <Plane className="w-5 h-5 shrink-0" />
-                      <span className="text-xs">
-                        No spotter photo available yet
-                      </span>
+                  );
+                }
+
+                if (photoLoading) {
+                  return (
+                    <div
+                      aria-label="Loading aircraft photo"
+                      className="rounded-lg border border-surface-variant overflow-hidden bg-surface-container-low"
+                    >
+                      <div className="aspect-[16/10] w-full bg-surface-container animate-pulse flex items-center justify-center">
+                        <Plane className="w-6 h-6 text-on-surface-variant/40" />
+                      </div>
+                      <div className="px-3 py-2 bg-surface-container-lowest border-t border-surface-variant">
+                        <div className="h-3 w-36 rounded bg-surface-container animate-pulse" />
+                      </div>
                     </div>
-                  )}
+                  );
+                }
+
+                if (modelValid) {
+                  return (
+                    <div className="rounded-lg border border-surface-variant overflow-hidden bg-surface-container-low">
+                      <div className="relative aspect-[16/10] w-full bg-surface-container">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={modelPhoto.imageUrl}
+                          alt={`Representative ${modelPhoto.name}`}
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onError={() => setFailedPhotoUrl(modelPhoto.imageUrl)}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div className="px-3 py-1.5 bg-surface-container-lowest border-t border-surface-variant flex items-center justify-between text-[11px] text-on-surface-variant">
+                        <span className="inline-flex items-center gap-1.5 font-medium">
+                          <span className="px-1.5 py-0.5 rounded bg-surface-container font-mono text-[9px] uppercase tracking-wider text-primary">
+                            Model Ref
+                          </span>
+                          <span>Representative {modelPhoto.name} photo</span>
+                        </span>
+                      </div>
+                    </div>
+                  );
+                }
+
+                return (
+                  <div className="rounded-lg border border-surface-variant bg-surface-container-low p-5 flex flex-col items-center justify-center gap-2 text-on-surface-variant">
+                    <Plane className="w-7 h-7 text-on-surface-variant/55" />
+                    <span className="text-xs">
+                      No spotter photo available yet
+                    </span>
+                  </div>
+                );
+              })()}
+
+              {detailLoading && !matchedAircraft && !liveResult ? (
+                <p className="py-4 text-center font-mono text-xs text-on-surface-variant">
+                  Loading aircraft dossier...
+                </p>
+              ) : (
+                <>
 
                   {/* Identity: Airline, Callsign, Registration, Hex */}
                   <div className="rounded-lg border border-surface-variant p-3.5 space-y-3 bg-surface-container-lowest">
