@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  allowedDevOrigins: ["192.168.0.107", "localhost", "127.0.0.1"],
+  allowedDevOrigins: ["172.16.120.161", "localhost", "[IP_ADDRESS]"],
   images: {
     remotePatterns: [
       {
