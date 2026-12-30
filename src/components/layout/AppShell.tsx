@@ -11,7 +11,7 @@ export function AppShell({ children }: AppShellProps) {
   return (
     <div className="min-h-screen bg-background text-on-surface">
       {/* Fixed Horizontal Top Navbar (56px / h-14) */}
-      <header className="fixed top-0 left-0 w-full z-50 h-14 bg-surface-container-lowest/95 backdrop-blur border-b border-surface-variant">
+      <header className="fixed top-0 left-0 w-full z-50 h-14 bg-white dark:bg-surface-container-lowest border-b border-surface-variant">
         <div className="h-14 w-full max-w-[1600px] mx-auto px-4 md:px-6 flex items-center justify-between gap-3">
           {/* Left: Logo + Wordmark */}
           <Link href="/" className="flex items-center gap-2 group shrink-0">

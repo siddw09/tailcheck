@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { X, Sparkles } from "lucide-react";
 
 export interface ComingSoonFeature {
@@ -14,23 +15,39 @@ interface ComingSoonModalProps {
   onClose: () => void;
 }
 
+const emptySubscribe = () => () => {};
+
 export function ComingSoonModal({ feature, onClose }: ComingSoonModalProps) {
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+
   useEffect(() => {
     if (!feature) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         onClose();
       }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [feature, onClose]);
 
-  if (!feature) return null;
+  if (!mounted || !feature) return null;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-on-background/40 backdrop-blur-xs"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/45 backdrop-blur-sm p-4"
       onClick={onClose}
       role="presentation"
     >
@@ -39,7 +56,7 @@ export function ComingSoonModal({ feature, onClose }: ComingSoonModalProps) {
         aria-modal="true"
         aria-labelledby="coming-soon-title"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-xl bg-surface-container-lowest border border-surface-variant shadow-xl overflow-hidden"
+        className="w-full max-w-md rounded-xl bg-surface-container-lowest border border-surface-variant shadow-2xl overflow-hidden"
       >
         <div className="px-5 py-3.5 bg-surface-container-low border-b border-surface-variant flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
@@ -79,6 +96,7 @@ export function ComingSoonModal({ feature, onClose }: ComingSoonModalProps) {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
