@@ -231,7 +231,7 @@ export default function LiveryViewerPage() {
 
         {/* Floating Bottom Airline Livery Dock */}
         <div className="relative z-20 w-full flex flex-col items-center gap-1.5 pb-4 px-4 sm:px-6 pointer-events-none">
-          <div className="w-full max-w-4xl bg-surface-container-lowest/95 backdrop-blur-md border border-surface-variant rounded-full px-4 sm:px-5 py-2 shadow-lg flex items-center gap-3 pointer-events-auto">
+          <div className="w-full max-w-5xl bg-surface-container-lowest/95 backdrop-blur-md border border-surface-variant rounded-full px-4 sm:px-5 py-2 shadow-lg flex items-center gap-3 pointer-events-auto">
             <div className="hidden sm:flex items-center gap-2 pr-3 border-r border-surface-variant shrink-0">
               <Palette className="w-4 h-4 text-on-surface-variant" />
               <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant">

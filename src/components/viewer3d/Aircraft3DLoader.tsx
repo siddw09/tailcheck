@@ -1,7 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import type { AirframeShape, ILiveryOption } from "@/lib/db/models/LiveryAsset";
+import type { AirframeShape } from "@/lib/db/models/LiveryAsset";
+import type { LiveryOptionDto } from "@/lib/aviation/livery-service";
 import type { CameraPreset } from "./Aircraft3DCanvas";
 
 const DynamicAircraft3DCanvas = dynamic(
@@ -19,7 +20,7 @@ const DynamicAircraft3DCanvas = dynamic(
 interface Aircraft3DLoaderProps {
   meshUrl: string;
   shape: AirframeShape;
-  livery: ILiveryOption;
+  livery: LiveryOptionDto;
   preset: CameraPreset;
   wireframe?: boolean;
   studioBoost?: boolean;
