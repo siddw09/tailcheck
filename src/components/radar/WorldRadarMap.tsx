@@ -61,10 +61,16 @@ export function WorldRadarMap({
       center: [35, 28],
       zoom: 2.1,
       minZoom: 1.2,
+      cooperativeGestures: true,
       attributionControl: false,
     });
 
     mapRef.current = map;
+
+    const resizeObserver = new ResizeObserver(() => {
+      map.resize();
+    });
+    resizeObserver.observe(containerRef.current);
 
     const handleThemeChange = () => {
       const darkNow = document.documentElement.classList.contains("dark");
@@ -74,6 +80,7 @@ export function WorldRadarMap({
 
     const markers = markersRef.current;
     return () => {
+      resizeObserver.disconnect();
       window.removeEventListener("tailcheck-theme-change", handleThemeChange);
       for (const marker of markers.values()) {
         marker.remove();
@@ -246,7 +253,7 @@ export function WorldRadarMap({
   }, [selectedHex, selectedPosition, origin, destination]);
 
   return (
-    <div className="relative w-full h-full min-h-[420px] bg-surface-container">
+    <div className="relative w-full h-full min-h-[240px] bg-surface-container">
       <div
         ref={containerRef}
         className="w-full h-full"

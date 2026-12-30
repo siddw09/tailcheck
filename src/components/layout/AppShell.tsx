@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ThemeToggle } from "./ThemeToggle";
 import { TopNav } from "./TopNav";
+import { Footer } from "./Footer";
 import { AppLogo } from "@/components/ui/AppLogo";
 
 interface AppShellProps {
@@ -38,8 +39,11 @@ export function AppShell({ children }: AppShellProps) {
         </div>
       </header>
 
-      {/* Full-Width Main Content Offset */}
-      <div className="pt-14 min-h-screen">{children}</div>
+      {/* Full-Width Main Content Offset + Global Footer */}
+      <div className="pt-14 min-h-screen flex flex-col">
+        <div className="flex-1">{children}</div>
+        <Footer />
+      </div>
     </div>
   );
 }
