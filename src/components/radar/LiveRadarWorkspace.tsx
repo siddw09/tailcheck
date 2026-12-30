@@ -12,6 +12,8 @@ import {
   ExternalLink,
   Plane,
   ArrowLeft,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react";
 import { WorldRadarMapLoader } from "./WorldRadarMapLoader";
 import type {
@@ -46,6 +48,7 @@ export function LiveRadarWorkspace() {
   const [feedLoading, setFeedLoading] = useState(true);
   const [searchInput, setSearchInput] = useState("");
   const [searchError, setSearchError] = useState<string | null>(null);
+  const [mobileFeedOpen, setMobileFeedOpen] = useState(true);
 
   // Selected aircraft state (zero rerouting — stays on /)
   const [selectedSummary, setSelectedSummary] =
@@ -198,33 +201,35 @@ export function LiveRadarWorkspace() {
   const topList = feed.slice(0, FEED_LIST_COUNT);
 
   return (
-    <main className="flex flex-col h-[calc(100vh-3.5rem)] w-full overflow-hidden bg-background">
+    <main className="flex flex-col min-h-[calc(100dvh-3.5rem)] lg:h-[calc(100dvh-3.5rem)] w-full overflow-x-hidden lg:overflow-hidden bg-background">
       {/* Top Bar: REG / HEX Search Input */}
-      <div className="flex-none px-4 md:px-6 py-2.5 bg-surface-container-lowest border-b border-surface-variant">
+      <div className="flex-none px-3 sm:px-4 md:px-6 py-2.5 bg-surface-container-lowest border-b border-surface-variant">
         <form
           onSubmit={handleSearchSubmit}
-          className="max-w-[1600px] mx-auto flex flex-col sm:flex-row sm:items-center gap-2"
+          className="max-w-[1600px] mx-auto flex flex-col gap-1.5"
         >
-          <div className="relative flex-1 max-w-xl flex items-center">
-            <Search className="w-4 h-4 text-on-surface-variant absolute left-3 pointer-events-none" />
-            <input
-              type="text"
-              value={searchInput}
-              onChange={(e) => {
-                setSearchInput(e.target.value);
-                if (searchError) setSearchError(null);
-              }}
-              aria-label="REG or HEX aircraft search"
-              placeholder="Search REG / HEX (e.g. VT-JRA, G-EZBZ, 4010EE, AE01CE)"
-              className="w-full h-9 pl-9 pr-3 rounded-lg bg-surface-container-low border border-surface-variant font-mono text-xs uppercase text-on-surface placeholder:normal-case placeholder:text-on-surface-variant/65 focus:outline-none focus:ring-2 focus:ring-primary"
-            />
+          <div className="flex items-center gap-2">
+            <div className="relative flex-1 min-w-0 max-w-xl flex items-center">
+              <Search className="w-4 h-4 text-on-surface-variant absolute left-3 pointer-events-none" />
+              <input
+                type="text"
+                value={searchInput}
+                onChange={(e) => {
+                  setSearchInput(e.target.value);
+                  if (searchError) setSearchError(null);
+                }}
+                aria-label="REG or HEX aircraft search"
+                placeholder="Search REG / HEX (e.g. VT-JRA, 4010EE)"
+                className="w-full h-10 sm:h-9 pl-9 pr-3 rounded-lg bg-surface-container-low border border-surface-variant font-mono text-xs uppercase text-on-surface placeholder:normal-case placeholder:text-on-surface-variant/65 focus:outline-none focus:ring-2 focus:ring-primary"
+              />
+            </div>
+            <button
+              type="submit"
+              className="h-10 sm:h-9 px-4 rounded-lg bg-primary hover:bg-primary-container text-on-primary text-xs font-semibold transition-colors shrink-0 cursor-pointer"
+            >
+              Search
+            </button>
           </div>
-          <button
-            type="submit"
-            className="h-9 px-4 rounded-lg bg-primary hover:bg-primary-container text-on-primary text-xs font-semibold transition-colors shrink-0 cursor-pointer"
-          >
-            Search
-          </button>
 
           {searchError && (
             <p className="font-mono text-xs text-error" role="alert">
@@ -234,29 +239,49 @@ export function LiveRadarWorkspace() {
         </form>
       </div>
 
-      {/* Main Split Workspace: Default (Left List + Map) ↔ Selected (Expanded Map + Right Info Panel) */}
-      <div className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
-        {/* Default State Left Column: Refresh + 6-7 Live Aircraft Cards */}
+      {/* Main Split Workspace: Mobile stacks Map -> Live Frames toggle bar; Desktop shows Left List -> Map */}
+      <div className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-x-hidden lg:overflow-hidden">
+        {/* Default State Live Aircraft List (Mobile: below map with collapsible bar; Desktop: left column) */}
         {!isSelected && (
-          <aside className="flex-none lg:w-80 bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-surface-variant flex flex-col max-h-60 lg:max-h-none overflow-hidden">
-            <div className="px-4 py-2.5 bg-surface-container-low border-b border-surface-variant flex items-center justify-between gap-2">
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant">
+          <aside className="order-2 lg:order-1 flex-none w-full lg:w-80 bg-surface-container-lowest border-t lg:border-t-0 lg:border-r border-surface-variant flex flex-col lg:h-full overflow-hidden">
+            {/* Mobile Toggle + Refresh Bar */}
+            <div className="px-3 sm:px-4 py-2 bg-surface-container-low border-b border-surface-variant flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => setMobileFeedOpen((prev) => !prev)}
+                aria-expanded={mobileFeedOpen}
+                className="lg:hidden inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-surface-variant font-mono text-xs font-semibold text-on-surface cursor-pointer"
+              >
+                <span>Live Frames ({topList.length})</span>
+                {mobileFeedOpen ? (
+                  <ChevronUp className="w-4 h-4 text-on-surface-variant" />
+                ) : (
+                  <ChevronDown className="w-4 h-4 text-on-surface-variant" />
+                )}
+              </button>
+
+              <span className="hidden lg:inline font-mono text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant">
                 Live Airborne Feed
               </span>
+
               <button
                 type="button"
                 onClick={() => void loadFeed()}
                 disabled={feedLoading}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-container-lowest border border-surface-variant hover:border-primary text-xs font-medium text-on-surface hover:text-primary transition-colors cursor-pointer disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-0 px-3 lg:px-2.5 py-1.5 lg:py-1 rounded-lg lg:rounded-md bg-surface-container-lowest border border-surface-variant hover:border-primary text-xs font-medium text-on-surface hover:text-primary transition-colors cursor-pointer disabled:opacity-60"
               >
                 <RefreshCw
-                  className={`w-3 h-3 ${feedLoading ? "animate-spin" : ""}`}
+                  className={`w-3.5 h-3.5 lg:w-3 lg:h-3 ${feedLoading ? "animate-spin" : ""}`}
                 />
                 <span>Refresh</span>
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-2.5 space-y-2">
+            <div
+              className={`${
+                mobileFeedOpen ? "block" : "hidden"
+              } lg:block lg:flex-1 lg:overflow-y-auto p-3 lg:p-2.5 space-y-2`}
+            >
               {feedLoading && topList.length === 0 ? (
                 <p className="px-2 py-6 text-center font-mono text-xs text-on-surface-variant">
                   Fetching live aircraft...
@@ -272,7 +297,7 @@ export function LiveRadarWorkspace() {
                     type="button"
                     data-testid={`feed-card-${item.icaoHex}`}
                     onClick={() => handleSelectFeedAircraft(item)}
-                    className="w-full text-left p-3 rounded-lg bg-surface-container-low/60 hover:bg-surface-container border border-surface-variant hover:border-primary/50 transition-colors cursor-pointer space-y-1.5"
+                    className="w-full min-h-[56px] text-left p-3 rounded-lg bg-surface-container-low/60 hover:bg-surface-container border border-surface-variant hover:border-primary/50 transition-colors cursor-pointer space-y-1.5"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono text-sm font-semibold text-on-surface tabular-nums">
@@ -296,7 +321,13 @@ export function LiveRadarWorkspace() {
         )}
 
         {/* World Radar Map Canvas */}
-        <div className="flex-1 min-h-[340px] min-w-0 relative">
+        <div
+          className={`order-1 lg:order-2 w-full lg:flex-1 min-w-0 relative ${
+            isSelected
+              ? "h-[40dvh] min-h-[240px] lg:h-full"
+              : "h-[52dvh] min-h-[280px] lg:h-full"
+          }`}
+        >
           <WorldRadarMapLoader
             aircraft={feed}
             selectedHex={activeHex}
@@ -307,26 +338,28 @@ export function LiveRadarWorkspace() {
           />
         </div>
 
-        {/* Selected State Right-Side Info Column */}
+        {/* Selected State Right-Side Info Column (Mobile: Slide-Up Sheet / Full-Width Card) */}
         {isSelected && (
           <aside
             data-testid="selected-aircraft-panel"
-            className="flex-none lg:w-[400px] xl:w-[420px] bg-surface-container-lowest border-t lg:border-t-0 lg:border-l border-surface-variant flex flex-col max-h-[50vh] lg:max-h-none overflow-hidden"
+            className="order-3 flex-none w-full lg:w-[400px] xl:w-[420px] -mt-3 lg:mt-0 relative z-20 rounded-t-2xl lg:rounded-none bg-surface-container-lowest border-t lg:border-t-0 lg:border-l border-surface-variant shadow-xl lg:shadow-none flex flex-col lg:h-full overflow-hidden"
           >
-            <div className="px-4 py-2.5 bg-surface-container-low border-b border-surface-variant flex items-center justify-between gap-2">
+            <div className="lg:hidden mx-auto mt-2 mb-1 h-1 w-10 rounded-full bg-surface-variant" />
+            <div className="px-4 py-2 bg-surface-container-low border-b border-surface-variant flex items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={handleClosePanel}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-on-surface-variant hover:text-primary cursor-pointer"
+                className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-0 px-1 text-xs font-semibold text-primary lg:text-on-surface-variant hover:text-primary cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Back to Live Feed</span>
+                <span className="lg:hidden">Back to Map</span>
+                <span className="hidden lg:inline">Back to Live Feed</span>
               </button>
               <button
                 type="button"
                 onClick={handleClosePanel}
                 aria-label="Close aircraft panel"
-                className="w-7 h-7 rounded-md flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface cursor-pointer"
+                className="w-10 h-10 lg:w-7 lg:h-7 rounded-md flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>

@@ -68,7 +68,7 @@ export default function LiveryViewerPage() {
 
   return (
     <AppShell>
-      <main className="relative flex flex-col w-full h-[calc(100vh-3.5rem)] bg-surface overflow-hidden select-none">
+      <main className="relative flex flex-col w-full h-[calc(100dvh-56px)] bg-surface overflow-hidden select-none">
         {/* CAD Coordinate Grid Backdrop */}
         <div
           aria-hidden="true"
@@ -83,7 +83,7 @@ export default function LiveryViewerPage() {
         {/* Corner Technical Coordinate Readouts */}
         <div
           aria-hidden="true"
-          className="hidden lg:flex flex-col gap-0.5 absolute left-6 top-1/4 font-mono text-[10px] text-outline tracking-wider pointer-events-none"
+          className="hidden md:flex flex-col gap-0.5 absolute left-6 top-1/4 font-mono text-[10px] text-outline tracking-wider pointer-events-none"
         >
           <span>GRID_X: +044.2081</span>
           <span>GRID_Y: -012.9830</span>
@@ -91,7 +91,7 @@ export default function LiveryViewerPage() {
         </div>
         <div
           aria-hidden="true"
-          className="hidden lg:flex flex-col gap-0.5 items-end absolute right-6 top-1/3 font-mono text-[10px] text-outline tracking-wider pointer-events-none"
+          className="hidden md:flex flex-col gap-0.5 items-end absolute right-6 top-1/3 font-mono text-[10px] text-outline tracking-wider pointer-events-none"
         >
           <span>DATUM: WGS-84 / STUDIO</span>
           <span>MESH: GLTF 2.0 BINARY</span>
@@ -99,10 +99,10 @@ export default function LiveryViewerPage() {
         </div>
 
         {/* Floating Top Bar Controls */}
-        <div className="relative z-20 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 pt-4 pointer-events-none">
+        <div className="relative z-20 flex flex-col md:flex-row md:flex-wrap md:items-center md:justify-between gap-2 sm:gap-3 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
           {/* Top-Left: Model Switcher & Telemetry Badge */}
-          <div className="flex flex-wrap items-center gap-2.5 pointer-events-auto">
-            <div className="bg-surface-container-lowest/95 backdrop-blur-md border border-surface-variant rounded-xl px-3 py-1.5 shadow-sm flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2 pointer-events-auto w-full md:w-auto">
+            <div className="w-full md:w-auto bg-surface-container-lowest/95 backdrop-blur-md border border-surface-variant rounded-xl px-3 py-1.5 shadow-sm flex items-center justify-between md:justify-start gap-2.5">
               <ModelSelectorDropdown
                 assets={assets}
                 selectedSlug={selectedSlug}
@@ -110,12 +110,12 @@ export default function LiveryViewerPage() {
               />
 
               {currentAsset && (
-                <>
+                <div className="flex items-center gap-2 shrink-0">
                   <div className="h-4 w-px bg-surface-variant" />
                   <span className="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-mono text-[10px] font-semibold uppercase tracking-wider">
                     {currentAsset.airframeShape.replace("_", "-")}
                   </span>
-                </>
+                </div>
               )}
             </div>
 
@@ -128,14 +128,14 @@ export default function LiveryViewerPage() {
           </div>
 
           {/* Top-Right: Camera Angle Presets & Studio Tool Toggles */}
-          <div className="flex items-center gap-2 pointer-events-auto">
-            <div className="bg-surface-container-lowest/95 backdrop-blur-md border border-surface-variant rounded-xl p-1 shadow-sm flex items-center gap-1">
+          <div className="flex items-center gap-2 pointer-events-auto w-full md:w-auto">
+            <div className="w-full md:w-auto bg-surface-container-lowest/95 backdrop-blur-md border border-surface-variant rounded-xl p-1 shadow-sm flex items-center gap-1 overflow-x-auto no-scrollbar whitespace-nowrap">
               {CAMERA_PRESETS.map((preset) => (
                 <button
                   key={preset.id}
                   type="button"
                   onClick={() => setCameraPreset(preset.id)}
-                  className={`px-2.5 sm:px-3 py-1.5 rounded-lg font-mono text-[10px] font-semibold transition-colors ${
+                  className={`shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg font-mono text-[10px] font-semibold transition-colors ${
                     cameraPreset === preset.id
                       ? "bg-primary-container text-on-primary shadow-sm"
                       : "text-on-surface-variant hover:bg-surface-container"
@@ -230,8 +230,8 @@ export default function LiveryViewerPage() {
         </div>
 
         {/* Floating Bottom Airline Livery Dock */}
-        <div className="relative z-20 w-full flex flex-col items-center gap-1.5 pb-4 px-4 sm:px-6 pointer-events-none">
-          <div className="w-full max-w-5xl bg-surface-container-lowest/95 backdrop-blur-md border border-surface-variant rounded-full px-4 sm:px-5 py-2 shadow-lg flex items-center gap-3 pointer-events-auto">
+        <div className="relative z-20 w-full flex flex-col items-center gap-1.5 pb-3 sm:pb-4 px-3 sm:px-6 pointer-events-none">
+          <div className="w-full max-w-5xl bg-surface-container-lowest/95 backdrop-blur-md border border-surface-variant rounded-full px-3 sm:px-5 py-1.5 sm:py-2 shadow-lg flex items-center gap-2 sm:gap-3 pointer-events-auto">
             <div className="hidden sm:flex items-center gap-2 pr-3 border-r border-surface-variant shrink-0">
               <Palette className="w-4 h-4 text-on-surface-variant" />
               <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant">
@@ -239,7 +239,7 @@ export default function LiveryViewerPage() {
               </span>
             </div>
 
-            <div className="flex items-center gap-1.5 overflow-x-auto py-0.5 flex-1">
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 flex-1">
               {(currentAsset?.liveries ?? []).map((livery) => {
                 const isActive = currentLivery?.id === livery.id;
                 return (
@@ -247,7 +247,7 @@ export default function LiveryViewerPage() {
                     key={livery.id}
                     type="button"
                     onClick={() => setSelectedLiveryId(livery.id)}
-                    className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs whitespace-nowrap transition-colors ${
+                    className={`shrink-0 flex items-center gap-2 min-h-[44px] sm:min-h-0 px-3.5 sm:px-3 py-1.5 rounded-full text-xs whitespace-nowrap transition-colors ${
                       isActive
                         ? "bg-surface-container text-primary font-semibold border border-primary/40"
                         : "text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"

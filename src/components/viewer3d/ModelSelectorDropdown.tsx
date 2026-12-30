@@ -112,7 +112,7 @@ export function ModelSelectorDropdown({
         <div
           role="listbox"
           aria-label="3D aircraft models grouped by category"
-          className="absolute left-0 top-full mt-2 w-72 max-h-96 overflow-y-auto rounded-xl bg-surface-container-lowest border border-surface-variant shadow-xl py-2 z-50"
+          className="absolute left-0 top-full mt-2 w-72 max-w-[calc(100vw-2rem)] max-h-96 overflow-y-auto rounded-xl bg-surface-container-lowest border border-surface-variant shadow-xl py-2 z-50"
         >
           {grouped.map((group) => {
             if (group.items.length === 0) {

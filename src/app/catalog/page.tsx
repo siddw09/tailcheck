@@ -134,7 +134,7 @@ export default function CatalogPage() {
 
   return (
     <AppShell>
-      <main className="max-w-[1440px] mx-auto pb-24">
+      <main className="max-w-[1440px] mx-auto pb-24 overflow-x-hidden">
         {/* Top Filter & Selector Bar */}
         <section className="w-full px-4 sm:px-6 py-4 bg-surface-container-low border-b border-surface-variant space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -156,8 +156,8 @@ export default function CatalogPage() {
             </Link>
           </div>
 
-          {/* Primary Category Tabs */}
-          <div className="flex flex-wrap items-center gap-1.5">
+          {/* Primary Category Tabs (single horizontal scroll row on mobile) */}
+          <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 whitespace-nowrap">
             {TOP_TABS.map((tab) => (
               <button
                 key={tab.id}
@@ -166,7 +166,7 @@ export default function CatalogPage() {
                   setTopTab(tab.id);
                   setPage(1);
                 }}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                className={`shrink-0 min-h-[38px] sm:min-h-0 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                   topTab === tab.id
                     ? "bg-primary-container text-on-primary shadow-sm"
                     : "bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container border border-surface-variant"
@@ -179,7 +179,7 @@ export default function CatalogPage() {
 
           {/* Commercial Sub-Tabs */}
           {topTab === "commercial" && (
-            <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+            <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 pt-0.5 overflow-x-auto no-scrollbar pb-1 whitespace-nowrap">
               {COMMERCIAL_SUB_TABS.map((sub) => (
                 <button
                   key={sub.id}
@@ -188,7 +188,7 @@ export default function CatalogPage() {
                     setCommercialSub(sub.id);
                     setPage(1);
                   }}
-                  className={`px-2.5 py-1 rounded font-mono text-[11px] transition-colors cursor-pointer ${
+                  className={`shrink-0 px-2.5 py-1 rounded font-mono text-[11px] transition-colors cursor-pointer ${
                     commercialSub === sub.id
                       ? "bg-primary-fixed text-on-primary-fixed font-semibold"
                       : "bg-surface-container-lowest border border-surface-variant text-on-surface-variant hover:text-primary"
@@ -201,8 +201,8 @@ export default function CatalogPage() {
           )}
 
           {/* Search + Airline & Air Force Dropdowns */}
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative flex-1 min-w-[220px] sm:max-w-sm">
+          <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2">
+            <div className="relative w-full sm:flex-1 sm:min-w-[220px] sm:max-w-sm">
               <Search className="w-3.5 h-3.5 text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
@@ -213,11 +213,11 @@ export default function CatalogPage() {
                 }}
                 aria-label="Search aircraft by name"
                 placeholder="Search aircraft, maker, ICAO..."
-                className="w-full h-9 pl-8 pr-3 rounded-lg bg-surface-container-lowest border border-surface-variant text-xs text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:ring-2 focus:ring-primary"
+                className="w-full h-10 sm:h-9 pl-8 pr-3 rounded-lg bg-surface-container-lowest border border-surface-variant text-xs text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
 
-            <div className="relative">
+            <div className="relative w-full sm:w-auto">
               <select
                 aria-label="Filter by Airline"
                 value={airline}
@@ -225,7 +225,7 @@ export default function CatalogPage() {
                   setAirline(e.target.value);
                   setPage(1);
                 }}
-                className="appearance-none h-9 pl-3 pr-8 rounded-lg bg-surface-container-lowest border border-surface-variant text-xs text-on-surface cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary"
+                className="appearance-none w-full sm:w-auto h-10 sm:h-9 pl-3 pr-8 rounded-lg bg-surface-container-lowest border border-surface-variant text-xs text-on-surface cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary"
               >
                 <option value="">Airline: All Carriers</option>
                 {(data?.facets.airlines ?? []).map((a) => (
@@ -237,7 +237,7 @@ export default function CatalogPage() {
               <ChevronDown className="w-3.5 h-3.5 text-on-surface-variant absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
 
-            <div className="relative">
+            <div className="relative w-full sm:w-auto">
               <select
                 aria-label="Filter by Country Air Force"
                 value={airForce}
@@ -245,7 +245,7 @@ export default function CatalogPage() {
                   setAirForce(e.target.value);
                   setPage(1);
                 }}
-                className="appearance-none h-9 pl-3 pr-8 rounded-lg bg-surface-container-lowest border border-surface-variant text-xs text-on-surface cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary"
+                className="appearance-none w-full sm:w-auto h-10 sm:h-9 pl-3 pr-8 rounded-lg bg-surface-container-lowest border border-surface-variant text-xs text-on-surface cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary"
               >
                 <option value="">Air Force: Global</option>
                 {(data?.facets.airForces ?? []).map((af) => (
@@ -259,15 +259,15 @@ export default function CatalogPage() {
           </div>
 
           {/* Quick Preset Chips */}
-          <div className="flex flex-wrap items-center gap-2 pt-0.5">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-on-surface-variant">
+          <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 pt-0.5 overflow-x-auto no-scrollbar pb-1 whitespace-nowrap">
+            <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-on-surface-variant">
               Presets:
             </span>
             {QUICK_PRESETS.map((preset) => (
               <Link
                 key={preset.label}
                 href={`/compare?a=${preset.a}&b=${preset.b}`}
-                className="px-2.5 py-1 rounded bg-surface-container-lowest border border-surface-variant hover:border-primary font-mono text-[11px] text-on-surface-variant hover:text-primary transition-colors"
+                className="shrink-0 px-2.5 py-1 rounded bg-surface-container-lowest border border-surface-variant hover:border-primary font-mono text-[11px] text-on-surface-variant hover:text-primary transition-colors"
               >
                 {preset.label}
               </Link>
@@ -311,7 +311,7 @@ export default function CatalogPage() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {(data?.items ?? []).map((item) => {
                 const isSelected = selectedForCompare.some(
                   (s) => s.slug === item.slug
@@ -330,7 +330,7 @@ export default function CatalogPage() {
                         src={item.imageUrl}
                         alt={item.name}
                         category={item.category}
-                        className="aspect-[16/9] w-full"
+                        className="aspect-[16/10] w-full"
                       />
 
                       <div className="flex items-start justify-between gap-2">

@@ -93,7 +93,7 @@ export function CompareWorkbench({
   const b = comparison?.aircraftB;
 
   return (
-    <main className="max-w-[1440px] mx-auto pb-12">
+    <main className="max-w-[1440px] mx-auto pb-12 overflow-x-hidden">
       {/* Top Preset & Header Bar */}
       <section className="w-full px-4 sm:px-6 py-4 bg-surface-container-low border-b border-surface-variant space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -126,8 +126,8 @@ export function CompareWorkbench({
         </div>
 
         {/* Presets */}
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-on-surface-variant">
+        <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto no-scrollbar pb-1 whitespace-nowrap">
+          <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-on-surface-variant">
             Presets:
           </span>
           {PRESETS.map((preset) => {
@@ -140,7 +140,7 @@ export function CompareWorkbench({
                   setSlugA(preset.a);
                   setSlugB(preset.b);
                 }}
-                className={`px-2.5 py-1 rounded font-mono text-[11px] transition-colors cursor-pointer ${
+                className={`shrink-0 px-2.5 py-1 rounded font-mono text-[11px] transition-colors cursor-pointer ${
                   active
                     ? "bg-primary-fixed text-on-primary-fixed font-semibold"
                     : "bg-surface-container-lowest border border-surface-variant text-on-surface-variant hover:text-primary"
@@ -155,9 +155,9 @@ export function CompareWorkbench({
 
       {/* Dual Side-by-Side Comparison Header */}
       <section className="px-4 sm:px-6 pt-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Left Card: Cobalt Indicator */}
-          <div className="rounded-xl bg-surface-container-lowest border border-surface-variant overflow-hidden flex flex-col">
+          <div className="rounded-xl bg-surface-container-lowest border border-surface-variant overflow-hidden flex flex-col min-w-0">
             <div className="w-full h-1.5 bg-primary-container" />
             <div className="p-5 space-y-4">
               <div className="flex items-center justify-between gap-2">
@@ -195,14 +195,14 @@ export function CompareWorkbench({
                   src={a.imageUrl}
                   alt={a.name}
                   category={a.category}
-                  className="aspect-[16/9] w-full"
+                  className="aspect-[16/10] w-full"
                 />
               )}
             </div>
           </div>
 
           {/* Right Card: Slate Indicator */}
-          <div className="rounded-xl bg-surface-container-lowest border border-surface-variant overflow-hidden flex flex-col">
+          <div className="rounded-xl bg-surface-container-lowest border border-surface-variant overflow-hidden flex flex-col min-w-0">
             <div className="w-full h-1.5 bg-inverse-surface" />
             <div className="p-5 space-y-4">
               <div className="flex items-center justify-between gap-2">
@@ -240,7 +240,7 @@ export function CompareWorkbench({
                   src={b.imageUrl}
                   alt={b.name}
                   category={b.category}
-                  className="aspect-[16/9] w-full"
+                  className="aspect-[16/10] w-full"
                 />
               )}
             </div>
@@ -342,27 +342,27 @@ export function CompareWorkbench({
                     </span>
                   </div>
 
-                  <div className="md:col-span-7 flex flex-col gap-1.5">
-                    <div className="flex items-center gap-3">
-                      <div className="flex-1 h-2.5 bg-surface-container-low rounded-full overflow-hidden">
+                  <div className="md:col-span-7 flex flex-col gap-1.5 min-w-0">
+                    <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                      <div className="flex-1 min-w-0 h-2.5 bg-surface-container-low rounded-full overflow-hidden">
                         <div
                           className="h-full bg-primary-container rounded-full transition-all duration-500"
                           style={{ width: `${row.pctA}%` }}
                         />
                       </div>
-                      <span className="w-28 text-right font-mono text-xs font-medium tabular-nums text-on-surface">
+                      <span className="w-20 sm:w-28 shrink-0 text-right font-mono text-[11px] sm:text-xs font-medium tabular-nums text-on-surface">
                         {row.valueA.toLocaleString()} {row.unit}
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-3">
-                      <div className="flex-1 h-2.5 bg-surface-container-low rounded-full overflow-hidden">
+                    <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                      <div className="flex-1 min-w-0 h-2.5 bg-surface-container-low rounded-full overflow-hidden">
                         <div
                           className="h-full bg-inverse-surface rounded-full transition-all duration-500"
                           style={{ width: `${row.pctB}%` }}
                         />
                       </div>
-                      <span className="w-28 text-right font-mono text-xs font-medium tabular-nums text-on-surface">
+                      <span className="w-20 sm:w-28 shrink-0 text-right font-mono text-[11px] sm:text-xs font-medium tabular-nums text-on-surface">
                         {row.valueB.toLocaleString()} {row.unit}
                       </span>
                     </div>
