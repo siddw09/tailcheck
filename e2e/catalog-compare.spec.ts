@@ -5,7 +5,10 @@ test.describe("Tailcheck.io v3 Aircraft Directory & Comparison", () => {
     page,
   }) => {
     await page.goto("/");
-    await page.getByRole("link", { name: "Search & Compare" }).click();
+    await page
+      .getByRole("navigation", { name: "Primary navigation" })
+      .getByRole("link", { name: "Search & Compare" })
+      .click();
     await expect(page).toHaveURL(/\/catalog$/);
 
     await expect(

@@ -19,6 +19,14 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  const items = await listLiveryAssets();
-  return NextResponse.json({ status: "ok", items }, { status: 200 });
+  try {
+    const items = await listLiveryAssets();
+    return NextResponse.json({ status: "ok", items }, { status: 200 });
+  } catch (err) {
+    console.error("[api/v1/liveries] Failed:", err);
+    return NextResponse.json(
+      { status: "error", error: "Unable to load 3D livery assets." },
+      { status: 500 }
+    );
+  }
 }

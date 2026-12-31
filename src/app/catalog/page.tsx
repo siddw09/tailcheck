@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import {
   Search,
@@ -76,8 +76,10 @@ export default function CatalogPage() {
   const [selectedForCompare, setSelectedForCompare] = useState<
     CatalogAircraftDto[]
   >([]);
+  const requestIdRef = useRef(0);
 
   const fetchCatalog = useCallback(async () => {
+    const reqId = ++requestIdRef.current;
     setLoading(true);
     try {
       const sp = new URLSearchParams();
@@ -100,13 +102,15 @@ export default function CatalogPage() {
       const res = await fetch(`/api/v1/catalog/aircraft?${sp.toString()}`, {
         cache: "no-store",
       });
-      if (!res.ok) return;
+      if (!res.ok || requestIdRef.current !== reqId) return;
       const json = (await res.json()) as CatalogSearchResponse;
-      if (json.status === "ok") {
+      if (requestIdRef.current === reqId && json.status === "ok") {
         setData(json);
       }
     } finally {
-      setLoading(false);
+      if (requestIdRef.current === reqId) {
+        setLoading(false);
+      }
     }
   }, [query, topTab, commercialSub, airline, airForce, page]);
 

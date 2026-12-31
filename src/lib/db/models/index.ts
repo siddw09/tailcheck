@@ -1,4 +1,5 @@
 export * from "./AircraftCache";
+export * from "./AircraftPhotoCache";
 export * from "./IcaoAllocationPrefix";
 export * from "./Airport";
 export * from "./AirlineAsset";

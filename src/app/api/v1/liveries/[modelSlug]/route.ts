@@ -43,16 +43,27 @@ export async function GET(
     );
   }
 
-  const asset = await getLiveryAssetBySlug(parsed.data);
-  if (!asset) {
+  try {
+    const asset = await getLiveryAssetBySlug(parsed.data);
+    if (!asset) {
+      return NextResponse.json(
+        {
+          status: "not_found",
+          error: "3D livery asset not found for this aircraft model.",
+        },
+        { status: 404 }
+      );
+    }
+
+    return NextResponse.json({ status: "ok", asset }, { status: 200 });
+  } catch (err) {
+    console.error("[api/v1/liveries/[modelSlug]] Failed:", err);
     return NextResponse.json(
       {
-        status: "not_found",
-        error: "3D livery asset not found for this aircraft model.",
+        status: "error",
+        error: "Unable to load 3D livery asset.",
       },
-      { status: 404 }
+      { status: 500 }
     );
   }
-
-  return NextResponse.json({ status: "ok", asset }, { status: 200 });
 }

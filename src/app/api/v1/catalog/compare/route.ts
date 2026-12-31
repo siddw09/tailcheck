@@ -49,16 +49,27 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  const comparison = await compareCatalogModels(parsed.data.a, parsed.data.b);
-  if (!comparison) {
+  try {
+    const comparison = await compareCatalogModels(parsed.data.a, parsed.data.b);
+    if (!comparison) {
+      return NextResponse.json(
+        {
+          status: "not_found",
+          error: "One or both aircraft models were not found.",
+        },
+        { status: 404 }
+      );
+    }
+
+    return NextResponse.json(comparison, { status: 200 });
+  } catch (err) {
+    console.error("[api/v1/catalog/compare] Failed:", err);
     return NextResponse.json(
       {
-        status: "not_found",
-        error: "One or both aircraft models were not found.",
+        status: "error",
+        error: "Unable to compare aircraft models.",
       },
-      { status: 404 }
+      { status: 500 }
     );
   }
-
-  return NextResponse.json(comparison, { status: 200 });
 }

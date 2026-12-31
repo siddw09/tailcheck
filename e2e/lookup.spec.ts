@@ -12,14 +12,17 @@ test.describe("Tailcheck.io v1 Lookup Flow", () => {
     await page.goto("/");
 
     await expect(page).toHaveTitle(/Tailcheck\.io/);
+    const primaryNav = page.getByRole("navigation", {
+      name: "Primary navigation",
+    });
     await expect(
-      page.getByRole("link", { name: "Live Radar & Lookup" })
+      primaryNav.getByRole("link", { name: "Live Radar & Lookup" })
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: "Search & Compare" })
+      primaryNav.getByRole("link", { name: "Search & Compare" })
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: "3D Liveries" })
+      primaryNav.getByRole("link", { name: "3D Liveries" })
     ).toBeVisible();
 
     // Coming Soon modal opens & closes cleanly on Esc

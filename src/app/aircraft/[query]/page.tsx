@@ -18,7 +18,36 @@ export default async function AircraftDetailPage({
   params,
 }: AircraftDetailPageProps) {
   const { query } = await params;
-  const decoded = decodeURIComponent(query);
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(query);
+  } catch {
+    return (
+      <AppShell>
+        <div className="border-b border-surface-variant bg-surface-container-lowest/95 backdrop-blur px-4 sm:px-6 py-3">
+          <div className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center gap-3">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-on-surface-variant hover:text-primary shrink-0"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Back</span>
+            </Link>
+            <div className="flex-1">
+              <SearchBar initialQuery="" compact />
+            </div>
+          </div>
+        </div>
+
+        <main className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+          <NotFoundCard
+            query={query}
+            message="Malformed aircraft query encoding. Enter a valid registration or 6-character ICAO24 hex."
+          />
+        </main>
+      </AppShell>
+    );
+  }
   const normalized = normalizeAircraftQuery(decoded);
 
   if (!normalized.ok) {
@@ -56,9 +85,11 @@ export default async function AircraftDetailPage({
       err
     );
     serviceError =
-      err instanceof Error
-        ? err.message
-        : "Unable to reach aircraft registry or database.";
+      process.env.NODE_ENV === "production"
+        ? "Please try again shortly."
+        : err instanceof Error
+          ? err.message
+          : "Unable to reach aircraft registry or database.";
   }
 
   return (
